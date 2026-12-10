@@ -38,5 +38,19 @@
   "source_name": "RBI विज्ञापन / समाचार",
   "source_url": "https://opportunities.rbi.org.in",
   "order": 6,
-  "ours": []
+  "ours": [],
+  "links": [
+    {
+      "label": "आधिकारिक अधिसूचना (PDF)",
+      "url": "https://rbidocs.rbi.org.in/rdocs/Content/PDFs/DARODR04122026A37D848FD2444868BB31132061902C99.PDF"
+    },
+    {
+      "label": "ऑनलाइन आवेदन",
+      "url": "https://ibpsreg.ibps.in/rbiocsgaug26/"
+    },
+    {
+      "label": "भर्ती विज्ञापन पेज (RBI)",
+      "url": "https://opportunities.rbi.org.in/Scripts/bs_viewcontent.aspx?Id=5241"
+    }
+  ]
 }
