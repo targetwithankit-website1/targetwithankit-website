@@ -244,6 +244,7 @@ nav a.login{background:linear-gradient(135deg,#e8324f,var(--red2));color:#fff;ma
 .tabs button[aria-pressed=true]{background:var(--navy);border-color:var(--navy);color:#fff}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:20px}
 .cc{background:#fff;border-radius:20px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 14px 32px -22px rgba(19,49,92,.65);transition:transform .15s,box-shadow .15s}
+.cimg{display:block;position:relative;aspect-ratio:16/9;background:#f3f5fa;overflow:hidden}.cimg img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .3s}.cc:hover .cimg img{transform:scale(1.04)}.cimg .new{top:10px;left:10px;box-shadow:0 2px 6px rgba(0,0,0,.25)}.clab{display:block;width:max-content;font-size:12px;font-weight:800;color:var(--mute,#5b6b82);background:#f1f4f9;border-radius:6px;padding:1px 8px;margin-bottom:6px}
 .cc:hover{transform:translateY(-4px);box-shadow:0 22px 40px -22px rgba(19,49,92,.7)}
 .ctop{position:relative;height:156px;padding:14px 16px;overflow:hidden}
 .ctop::before{content:"";position:absolute;right:-20px;bottom:-60px;width:190px;height:190px;border-radius:50%;background:rgba(255,255,255,.7)}
@@ -456,7 +457,7 @@ const A='https://app.targetwithankit.com';
 /* teacher photos: g = Gargi Ma'am (शिक्षक भर्ती), a = Ankit Sir (बाकी सब) */
 const T={g:['assets/gargi-maam.webp',"Gargi Ma'am"],a:['assets/ankit-sir.webp','Ankit Sir']};
 const CATS={16:['शिक्षक भर्ती','linear-gradient(135deg,#FFE3E8,#FFF3EA)','g'],17:['प्रतियोगी','linear-gradient(135deg,#EAF5FF,#d7eaff)','a'],20:['सैनिक स्कूल','linear-gradient(135deg,#E3F0FF,#fff4cc)','a'],18:['विशेष','linear-gradient(135deg,#FFF6DC,#FFF3EA)','a']};
-/* [id, slug, name, category, price, new?] — नया बैच जोड़ने के लिए यहाँ एक लाइन जोड़ें */
+/* [id, slug, name, category, price, new?, image] — नया बैच जोड़ने के लिए यहाँ एक लाइन जोड़ें */
 const courses=[
  [200,'mp-tet-3-level-12-combo-batch','MP TET वर्ग 3 (नर्मदा बैच) Level 1+2 कॉम्बो',16,699,0],
  [199,'mp-tet-3-l-2','MP TET वर्ग 3 (नर्मदा बैच) Level 2',16,599,0],
@@ -492,7 +493,7 @@ const tk=document.getElementById('tick'),tb=tk.innerHTML+tItems;tk.innerHTML=tb+
 /* courses */
 const grid=document.getElementById('courseGrid'),tabs=document.getElementById('tabs');
 let cur='all';
-const drawCourses=()=>{grid.innerHTML=courses.filter(c=>cur==='all'||String(c[3])===cur).map(c=>{const [lab,bg,t]=CATS[c[3]];const [img,tn]=T[t];return `<article class="cc"><div class="ctop" style="background:${bg}"><small>${esc(lab)}</small>${c[5]?'<span class="new">नया</span>':''}<img src="${img}" alt="" loading="lazy"><em>${esc(tn)}</em></div><div class="cname">${esc(c[2])}</div><div class="cbody"><span class="price">${rs(c[4])}</span><a class="btn b-red join" href="${esc(cUrl(c))}">अभी जुड़ें</a></div></article>`}).join('')};
+const drawCourses=()=>{grid.innerHTML=courses.filter(c=>cur==='all'||String(c[3])===cur).map(c=>{const [lab,bg,t]=CATS[c[3]];const [img,tn]=T[t];if(c[6])return `<article class="cc"><a class="cimg" href="${esc(cUrl(c))}"><img src="${esc(c[6])}" alt="${esc(c[2])}" loading="lazy" width="800" height="450" onerror="this.remove()">${c[5]?'<span class="new">नया</span>':''}</a><div class="cname"><small class="clab">${esc(lab)}</small>${esc(c[2])}</div><div class="cbody"><span class="price">${rs(c[4])}</span><a class="btn b-red join" href="${esc(cUrl(c))}">अभी जुड़ें</a></div></article>`;return `<article class="cc"><div class="ctop" style="background:${bg}"><small>${esc(lab)}</small>${c[5]?'<span class="new">नया</span>':''}<img src="${img}" alt="" loading="lazy"><em>${esc(tn)}</em></div><div class="cname">${esc(c[2])}</div><div class="cbody"><span class="price">${rs(c[4])}</span><a class="btn b-red join" href="${esc(cUrl(c))}">अभी जुड़ें</a></div></article>`}).join('')};
 const tabList=[['all','सभी']].concat(Object.entries(CATS).filter(([k])=>courses.some(c=>String(c[3])===k)).map(([k,v])=>[k,v[0]]));
 tabs.innerHTML=tabList.map(([k,l])=>`<button type="button" data-k="${k}" aria-pressed="${k==='all'}">${esc(l)}</button>`).join('');
 tabs.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;cur=b.dataset.k;tabs.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));drawCourses()});

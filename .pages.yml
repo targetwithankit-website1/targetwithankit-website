@@ -164,6 +164,7 @@ content:
           values: [शिक्षक भर्ती, प्रतियोगी, सैनिक स्कूल, विशेष]
       - { name: price, label: "कीमत (₹)", type: number }
       - { name: new, label: "‘नया’ का निशान", type: boolean }
+      - { name: image, label: "बैच का ग्राफ़िक (ऐप वाली फोटो का लिंक या अपलोड)", type: image }
       - { name: hidden, label: छिपाएँ, type: boolean }
 
   - name: tests

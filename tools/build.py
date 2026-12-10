@@ -481,7 +481,7 @@ else:
     idx = idx.replace('<a class="wa"', BUB + '\n<a class="wa"', 1)
 
 CATID={"शिक्षक भर्ती":16,"प्रतियोगी":17,"सैनिक स्कूल":20,"विशेष":18}
-_c = ",\n".join("["+",".join([str(int(c["id"])), json.dumps(c["slug"],ensure_ascii=False), json.dumps(c["name"],ensure_ascii=False), str(CATID.get(c["category"],17)), str(int(c["price"])), "1" if c.get("new") else "0"])+"]" for c in COURSES if not c.get("hidden"))
+_c = ",\n".join("["+",".join([str(int(c["id"])), json.dumps(c["slug"],ensure_ascii=False), json.dumps(c["name"],ensure_ascii=False), str(CATID.get(c["category"],17)), str(int(c["price"])), "1" if c.get("new") else "0", json.dumps(str(c.get("image") or ""))])+"]" for c in COURSES if not c.get("hidden"))
 _t = ",\n".join("["+",".join([str(int(t["id"])), json.dumps(t["slug"],ensure_ascii=False), json.dumps(t["name"],ensure_ascii=False), str(int(t["price"])), json.dumps("g" if t.get("teacher","").startswith("Gargi") else "a")])+"]" for t in TESTS if not t.get("hidden"))
 idx = re.sub(r"const courses=\[.*?\n\];", lambda m: "const courses=[\n"+_c+"\n];", idx, count=1, flags=re.S)
 idx = re.sub(r"const tests=\[.*?\n\];", lambda m: "const tests=[\n"+_t+"\n];", idx, count=1, flags=re.S)

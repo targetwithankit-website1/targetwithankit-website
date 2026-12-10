@@ -1,82 +1,101 @@
 [
-  {
-    "id": 200,
-    "slug": "mp-tet-3-level-12-combo-batch",
-    "name": "MP TET वर्ग 3 (नर्मदा बैच) Level 1+2 कॉम्बो",
-    "category": "शिक्षक भर्ती",
-    "price": 699,
-    "new": false
-  },
-  {
-    "id": 199,
-    "slug": "mp-tet-3-l-2",
-    "name": "MP TET वर्ग 3 (नर्मदा बैच) Level 2",
-    "category": "शिक्षक भर्ती",
-    "price": 599,
-    "new": false
-  },
-  {
-    "id": 198,
-    "slug": "mp-tet-3-l-1",
-    "name": "MP TET वर्ग 3 (नर्मदा बैच) Level 1",
-    "category": "शिक्षक भर्ती",
-    "price": 599,
-    "new": false
-  },
-  {
-    "id": 197,
-    "slug": "supertet-recorded-batch",
-    "name": "SUPER TET ज्ञानदीप बैच (रिकॉर्डेड)",
-    "category": "शिक्षक भर्ती",
-    "price": 999,
-    "new": true
-  },
-  {
-    "id": 195,
-    "slug": "pc3-195",
-    "name": "UPSI 2026 (दरोगा बैच 2.0)",
-    "category": "प्रतियोगी",
-    "price": 699,
-    "new": true
-  },
-  {
-    "id": 194,
-    "slug": "up-tet-20-level-1-2-combo",
-    "name": "UP TET 2.0 Level 1 & 2 कॉम्बो (योगदान बैच)",
-    "category": "शिक्षक भर्ती",
-    "price": 699,
-    "new": false
-  },
-  {
-    "id": 193,
-    "slug": "up-tet-20-level-2",
-    "name": "UP TET 2.0 Level 2 (योगदान बैच)",
-    "category": "शिक्षक भर्ती",
-    "price": 599,
-    "new": true
-  },
-  {
-    "id": 192,
-    "slug": "up-tet-20-level-1",
-    "name": "UP TET 2.0 Level 1 (योगदान बैच)",
-    "category": "शिक्षक भर्ती",
-    "price": 599,
-    "new": true
-  },
-  {
-    "id": 191,
-    "slug": "rankers-batch",
-    "name": "सैनिक स्कूल RANKERS बैच",
-    "category": "सैनिक स्कूल",
-    "price": 1499,
-    "new": true
-  },
-  {
-    "id": 190,
-    "slug": "upsssc-2026-foundation-batch",
-    "name": "UPSSSC 2026 फाउंडेशन बैच",
-    "category": "प्रतियोगी",
-    "price": 699,
-    "new": false
-  }
+ {
+  "id": 201,
+  "slug": "up-police-2027",
+  "name": "UP POLICE 2027 (प्रहार बैच)",
+  "category": "प्रतियोगी",
+  "price": 499,
+  "new": true,
+  "image": "https://appx-content-v2.classx.co.in/paid_course3/2026-12-10-0.5739053471288894.png"
+ },
+ {
+  "id": 200,
+  "slug": "mp-tet-3-level-12-combo-batch",
+  "name": "MP TET वर्ग 3 (नर्मदा बैच) Level 1+2 कॉम्बो",
+  "category": "शिक्षक भर्ती",
+  "price": 699,
+  "new": false,
+  "image": "https://appx-content-v2.classx.co.in/paid_course3/2026-12-09-0.40663146980092946.jpeg"
+ },
+ {
+  "id": 199,
+  "slug": "mp-tet-3-l-2",
+  "name": "MP TET वर्ग 3 (नर्मदा बैच) Level 2",
+  "category": "शिक्षक भर्ती",
+  "price": 599,
+  "new": false,
+  "image": "https://appx-content-v2.classx.co.in/paid_course3/2026-12-09-0.007513943103487963.jpeg"
+ },
+ {
+  "id": 198,
+  "slug": "mp-tet-3-l-1",
+  "name": "MP TET वर्ग 3 (नर्मदा बैच) Level 1",
+  "category": "शिक्षक भर्ती",
+  "price": 599,
+  "new": false,
+  "image": "https://appx-content-v2.classx.co.in/paid_course3/2026-12-09-0.3620151785961314.jpeg"
+ },
+ {
+  "id": 197,
+  "slug": "supertet-recorded-batch",
+  "name": "SUPER TET ज्ञानदीप बैच (रिकॉर्डेड)",
+  "category": "शिक्षक भर्ती",
+  "price": 999,
+  "new": true,
+  "image": "https://appx-content-v2.classx.co.in/paid_course3/2026-12-08-0.8707960613451982.png"
+ },
+ {
+  "id": 195,
+  "slug": "pc3-195",
+  "name": "UPSI 2026 (दरोगा बैच 2.0)",
+  "category": "प्रतियोगी",
+  "price": 699,
+  "new": true,
+  "image": "https://appx-content-v2.classx.co.in/paid_course3/2026-12-04-0.775829504241211.png"
+ },
+ {
+  "id": 194,
+  "slug": "up-tet-20-level-1-2-combo",
+  "name": "UP TET 2.0 Level 1 & 2 कॉम्बो (योगदान बैच)",
+  "category": "शिक्षक भर्ती",
+  "price": 699,
+  "new": false,
+  "image": "https://appx-content-v2.classx.co.in/paid_course3/2026-12-07-0.9212895068465344.jpeg"
+ },
+ {
+  "id": 193,
+  "slug": "up-tet-20-level-2",
+  "name": "UP TET 2.0 Level 2 (योगदान बैच)",
+  "category": "शिक्षक भर्ती",
+  "price": 599,
+  "new": true,
+  "image": "https://appx-content-v2.classx.co.in/paid_course3/2026-12-07-0.7573472115704397.jpeg"
+ },
+ {
+  "id": 192,
+  "slug": "up-tet-20-level-1",
+  "name": "UP TET 2.0 Level 1 (योगदान बैच)",
+  "category": "शिक्षक भर्ती",
+  "price": 599,
+  "new": true,
+  "image": "https://appx-content-v2.classx.co.in/paid_course3/2026-12-07-0.6042448110718628.jpeg"
+ },
+ {
+  "id": 191,
+  "slug": "rankers-batch",
+  "name": "सैनिक स्कूल RANKERS बैच",
+  "category": "सैनिक स्कूल",
+  "price": 1499,
+  "new": true,
+  "image": "https://appx-content-v2.classx.co.in/paid_course3/2026-11-04-0.39529797840304126.jpeg"
+ },
+ {
+  "id": 190,
+  "slug": "upsssc-2026-foundation-batch",
+  "name": "UPSSSC 2026 फाउंडेशन बैच",
+  "category": "प्रतियोगी",
+  "price": 699,
+  "new": false,
+  "hidden": true
+ }
 ]
