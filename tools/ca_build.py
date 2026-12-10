@@ -89,6 +89,100 @@ def build(OUT, SITE, APP, UPDATED, UPDATED_HI, page, crumbs, ld):
             art["image"] = IMG[slug][0]
         open(f"{OUT}/ca/{slug}.html","w").write(html_)
 
+    # ---------- auto SEO pages: daily, monthly, category ----------
+    os.makedirs(OUT + "/current-affairs", exist_ok=True)
+    CSLUG = {"राष्ट्रीय": "national", "अंतरराष्ट्रीय": "international", "अर्थव्यवस्था व बैंकिंग": "economy-banking", "योजना व पहल": "schemes",
+             "नियुक्ति": "appointments", "पुरस्कार": "awards", "रक्षा": "defence", "विज्ञान व तकनीक": "science-tech", "खेल": "sports",
+             "रिपोर्ट व सूचकांक": "reports-indices", "पर्यावरण": "environment", "स्वास्थ्य": "health", "शिक्षा": "education", "राज्य": "states",
+             "पुस्तकें": "books", "महत्वपूर्ण दिवस": "important-days", "निधन": "obituaries"}
+    MON_EN = {"01": "january", "02": "february", "03": "march", "04": "april", "05": "may", "06": "june", "07": "july", "08": "august",
+              "09": "september", "10": "october", "11": "november", "12": "december"}
+    seo_urls = []  # (path, lastmod)
+    SCSS = """<style>.blk{background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px 18px;margin:14px 0}
+.blk h3{font-size:20px;margin:0 0 6px}.blk h3 a{color:var(--navy);text-decoration:none}.blk h3 a:hover{color:var(--red)}
+.blk em{font-style:normal;font-size:12px;font-weight:800;background:var(--sky);color:var(--navy);border-radius:6px;padding:1px 8px}
+.blk ol{margin:8px 0 0;padding-left:22px}.blk li{margin:3px 0;font-size:16.5px}
+.lnk{display:flex;flex-wrap:wrap;gap:8px}.lnk a{background:var(--peach);border-radius:10px;padding:6px 12px;font-weight:700;color:var(--navy);text-decoration:none}.lnk a:nth-child(3n+2){background:var(--sky)}.lnk a:hover{color:var(--red)}
+.live{display:inline-flex;align-items:center;gap:5px;background:#D7193A;color:#fff;font:800 13px/1.4 "Mukta",sans-serif;border-radius:6px;padding:1px 9px}</style>"""
+
+    def block(x, pref):
+        pts = "".join(f"<li>{E(t)}</li>" for t in x[4])
+        return f'<article class="blk"><em>{E(x[2])}</em><h3><a href="{pref}ca/{x[0]}.html">{E(x[3])}</a></h3><ol>{pts}</ol></article>'
+
+    months = sorted({d[:7] for d in dates}, reverse=True)
+    def mlabel(ym):
+        y, m = ym.split("-"); return f"{MON[m]} {y}"
+    cats_links = lambda pref: '<div class="lnk">' + "".join(f'<a href="{pref}current-affairs/c-{CSLUG[c]}.html">{E(c)}</a>' for c in cats_used if c in CSLUG) + '</div>'
+    days_links = lambda pref, ds: '<div class="lnk">' + "".join(f'<a href="{pref}current-affairs/{d}.html">{hdate(d)}</a>' for d in ds) + '</div>'
+    mon_links = lambda pref: '<div class="lnk">' + "".join(f'<a href="{pref}current-affairs/{ym}.html">{mlabel(ym)}</a>' for ym in months) + '</div>'
+
+    # daily pages
+    for i, d in enumerate(dates):
+        its = [x for x in order if x[1] == d]
+        p = "../"
+        ch, cj = crumbs([("होम", "index.html"), ("करंट अफेयर्स", "current-affairs.html"), (hdate(d), None)], p)
+        nb = []
+        if i + 1 < len(dates): nb.append(f'<a class="btn b-line" href="{dates[i+1]}.html">← {hdate(dates[i+1])}</a>')
+        if i > 0: nb.append(f'<a class="btn b-line" href="{dates[i-1]}.html">{hdate(dates[i-1])} →</a>')
+        lv = '<span class="live">LIVE</span> ' if d == today else ''
+        y, m, dd = d.split("-")
+        body = f'''{SCSS}<div class="hero-in"><div class="wrap">{ch}<h1>{hdate(d)} करंट अफेयर्स हिंदी में</h1>
+<p class="lead">{hdate(d)} की {len(its)} महत्वपूर्ण ख़बरें — हर ख़बर के परीक्षा-उपयोगी पॉइंट्स एक ही पेज पर। UPTET, SUPER TET, UPSSSC, UP Police, SSC, रेलवे व बैंक परीक्षाओं के लिए।</p>
+<div class="meta">{lv}<span>{len(its)} ख़बरें</span></div></div></div>
+<main class="wrap" style="max-width:920px">{"".join(block(x, p) for x in its)}
+<div class="meta" style="gap:10px;margin:22px 0">{"".join(nb)}</div>
+<h2>विषयवार करंट अफेयर्स</h2>{cats_links(p)}
+<h2>मासिक करंट अफेयर्स</h2>{mon_links(p)}
+<div class="ctab" style="margin-top:24px;background:linear-gradient(100deg,var(--pink),var(--peach));border-radius:18px;padding:18px 20px;display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:center"><b style="color:var(--navy);font-size:18px">आज की ख़बरों पर क्विज़ दें</b><a class="btn b-red" href="../current-affairs.html#quiz">क्विज़ शुरू करें →</a></div>
+</main>'''
+        il = {"@context": "https://schema.org", "@type": "ItemList", "itemListElement": [{"@type": "ListItem", "position": j + 1, "url": f"{SITE}/ca/{x[0]}.html", "name": x[3]} for j, x in enumerate(its)]}
+        desc = f"{hdate(d)} करंट अफेयर्स हिंदी में: " + "; ".join(x[3] for x in its[:4])
+        open(f"{OUT}/current-affairs/{d}.html", "w").write(page(f"current-affairs/{d}.html",
+            f"{hdate(d)} करंट अफेयर्स हिंदी में ({int(dd)} {MON_EN[m].title()} {y} Current Affairs) | Target with Ankit", desc[:300], body, [cj, il], "current-affairs.html", p,
+            search=f"Hindi daily current affairs page for {d} from Target with Ankit: all news of the day with numbered exam points, links to category and monthly pages."))
+        seo_urls.append((f"current-affairs/{d}.html", d))
+
+    # monthly pages
+    for ym in months:
+        ds = [d for d in dates if d.startswith(ym)]
+        p = "../"
+        ch, cj = crumbs([("होम", "index.html"), ("करंट अफेयर्स", "current-affairs.html"), (mlabel(ym), None)], p)
+        secs = "".join(f'<h2><a href="{d}.html" style="color:inherit">{hdate(d)}</a></h2><ul class="rowsx">' + "".join(f'<li><a href="../ca/{x[0]}.html"><em>{E(x[2])}</em> {E(x[3])}</a></li>' for x in order if x[1] == d) + '</ul>' for d in ds)
+        n = sum(1 for x in order if x[1][:7] == ym)
+        body = f'''{SCSS}<style>.rowsx{{list-style:none;padding:0;margin:0;background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden}}.rowsx li+li{{border-top:1px solid var(--line)}}.rowsx a{{display:block;padding:11px 16px;color:var(--navy);font-weight:700;text-decoration:none}}.rowsx a:hover{{background:var(--peach);color:var(--red)}}.rowsx em{{font-style:normal;font-size:12px;background:var(--sky);border-radius:6px;padding:1px 8px}}</style>
+<div class="hero-in"><div class="wrap">{ch}<h1>{mlabel(ym)} करंट अफेयर्स — मासिक संग्रह</h1>
+<p class="lead">{mlabel(ym)} की सभी {n} ख़बरें तिथिवार — मासिक रिवीज़न और परीक्षा से पहले दोहराने के लिए।</p></div></div>
+<main class="wrap" style="max-width:920px">{secs}<h2>विषयवार</h2>{cats_links(p)}<h2>अन्य महीने</h2>{mon_links(p)}</main>'''
+        open(f"{OUT}/current-affairs/{ym}.html", "w").write(page(f"current-affairs/{ym}.html",
+            f"{mlabel(ym)} करंट अफेयर्स हिंदी में — मासिक संग्रह | Target with Ankit",
+            f"{mlabel(ym)} के सभी करंट अफेयर्स हिंदी में — {n} ख़बरें तिथिवार, परीक्षा-उपयोगी पॉइंट्स के साथ। मासिक रिवीज़न के लिए।", body, [cj], "current-affairs.html", p,
+            search=f"Hindi monthly current affairs compilation for {ym} from Target with Ankit: date-wise headline lists."))
+        seo_urls.append((f"current-affairs/{ym}.html", max(ds)))
+
+    # category pages
+    for c in cats_used:
+        if c not in CSLUG: continue
+        its = [x for x in order if x[2] == c]
+        p = "../"
+        ch, cj = crumbs([("होम", "index.html"), ("करंट अफेयर्स", "current-affairs.html"), (c, None)], p)
+        body = f'''{SCSS}<div class="hero-in"><div class="wrap">{ch}<h1>{E(c)} करंट अफेयर्स 2026</h1>
+<p class="lead">{E(c)} से जुड़ी सभी ताज़ा ख़बरें — नई से पुरानी क्रम में, हर ख़बर के परीक्षा-उपयोगी पॉइंट्स के साथ।</p><div class="meta"><span>{len(its)} ख़बरें</span></div></div></div>
+<main class="wrap" style="max-width:920px">{"".join(block(x, p) for x in its[:40])}<h2>अन्य विषय</h2>{cats_links(p)}<h2>तिथिवार</h2>{days_links(p, dates[:14])}</main>'''
+        open(f"{OUT}/current-affairs/c-{CSLUG[c]}.html", "w").write(page(f"current-affairs/c-{CSLUG[c]}.html",
+            f"{c} करंट अफेयर्स 2026 हिंदी में | Target with Ankit",
+            f"{c} करंट अफेयर्स हिंदी में — " + "; ".join(x[3] for x in its[:3]), body, [cj], "current-affairs.html", p,
+            search=f"Hindi current affairs category page '{c}' from Target with Ankit: news blocks with exam points."))
+        seo_urls.append((f"current-affairs/c-{CSLUG[c]}.html", its[0][1]))
+
+    # Google News sitemap (last 2 days)
+    news_items = [x for x in order if x[1] in dates[:2]]
+    ns = ('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:news="http://www.google.com/schemas/sitemap-news/0.9">\n'
+          + "".join(f'  <url><loc>{SITE}/ca/{x[0]}.html</loc><news:news><news:publication><news:name>Target with Ankit</news:name><news:language>hi</news:language></news:publication><news:publication_date>{x[1]}</news:publication_date><news:title>{E(x[3])}</news:title></news:news></url>\n' for x in news_items)
+          + '</urlset>\n')
+    open(OUT + "/news-sitemap.xml", "w").write(ns)
+    SEO_LINKS = (f'<section style="margin-top:34px"><h2>तिथिवार करंट अफेयर्स</h2>{days_links("", dates[:10])}'
+                 f'<h2>विषयवार करंट अफेयर्स</h2>{cats_links("")}<h2>मासिक करंट अफेयर्स</h2>{mon_links("")}</section>')
+
     # ---------- landing ----------
     ch, cj = crumbs([("होम","index.html"),("करंट अफेयर्स",None)])
     chips = '<button type="button" data-c="all" aria-pressed="true">सभी</button>' + "".join(f'<button type="button" data-c="{E(c)}" aria-pressed="false">{E(c)}</button>' for c in cats_used)
@@ -129,6 +223,7 @@ def build(OUT, SITE, APP, UPDATED, UPDATED_HI, page, crumbs, ld):
 <div class="chips" id="chips" role="group" aria-label="विषय से छाँटें">{chips}</div>
 <div class="jump" aria-label="तिथि पर जाएँ">{jump}<a href="#quiz">क्विज़</a></div></div></div></div>
 <main class="wrap" style="max-width:1000px">{groups}<p class="empty" id="empty">कोई ख़बर नहीं मिली — दूसरा शब्द या विषय चुनें।</p>
+{SEO_LINKS}
 <section class="qwrap" id="quiz"><h2>करंट अफेयर्स क्विज़</h2><form onsubmit="return false"><div class="qgrid">{quiz}</div><p><button class="btn b-red" type="button" id="qcheck">उत्तर जाँचें</button></p><p id="qscore" style="font-weight:800;color:var(--navy);font-size:20px" aria-live="polite"></p></form></section>
 </main>
 <script>{{
@@ -166,5 +261,5 @@ document.getElementById('qcheck').addEventListener('click',()=>{{let sc=0;docume
 <div class="cagrid">{"".join(f'<a href="ca/{x[0]}.html"><em>{E(x[2])}</em>{E(x[3])}</a>' for x in top)}</div>
 </div></section>
 <!--CA-END-->'''
-    sitemap_urls = [f"ca/{x[0]}.html" for x in order]
+    sitemap_urls = [(f"ca/{x[0]}.html", x[1], 0.7, "monthly") for x in order] + [(u, lm, 0.75, "daily") for u, lm in seo_urls]
     return band, sitemap_urls

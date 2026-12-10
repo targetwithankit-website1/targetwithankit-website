@@ -28,3 +28,20 @@ jobs:
           path: site
       - id: deployment
         uses: actions/deploy-pages@v4
+      - name: नए पेज सर्च इंजनों को बताएँ (IndexNow)
+        continue-on-error: true
+        run: |
+          sleep 45
+          python3 - <<'PY'
+          import json, urllib.request
+          KEY = "8f3c1b7e2a9d4c6f0b5e7a1d3c9f2e64"
+          urls = json.load(open("site/indexnow-urls.json"))[:9000]
+          body = json.dumps({"host": "targetwithankit.com", "key": KEY,
+                             "keyLocation": f"https://targetwithankit.com/{KEY}.txt", "urlList": urls}).encode()
+          req = urllib.request.Request("https://api.indexnow.org/indexnow", data=body,
+                                       headers={"Content-Type": "application/json; charset=utf-8"})
+          try:
+              print("IndexNow:", urllib.request.urlopen(req, timeout=30).status, len(urls), "URLs")
+          except Exception as e:
+              print("IndexNow error:", e)
+          PY
