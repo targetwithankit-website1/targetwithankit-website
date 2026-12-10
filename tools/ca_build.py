@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 """Current-affairs pages: landing (one-line list, LIVE, filters, quiz) + one detail page per news + bubble/home band."""
 import json, os, re, html
-from ca_data import CA, QUIZ, CATS
+from ca_data import CA, QUIZ, CATS, IMG
 
 E = html.escape
 MON = dict(zip(["01","02","03","04","05","06","07","08","09","10","11","12"],["जनवरी","फरवरी","मार्च","अप्रैल","मई","जून","जुलाई","अगस्त","सितंबर","अक्टूबर","नवंबर","दिसंबर"]))
@@ -23,6 +23,24 @@ BUBBLE_CSS = """<style>
 </style>"""
 def bubble(prefix=""):
     return BUBBLE_CSS + f'<a class="cab" href="{prefix}current-affairs.html" aria-label="करंट अफेयर्स — आज की ख़बरें"><span>करंट</span><b>अफेयर्स</b><i>LIVE</i></a>'
+
+CAT_COL = ["#1E6FB8","#D7193A","#0f8a4b","#6a3fb5","#c2410c","#0b7a75","#13315C","#b0123a","#a15c00"]
+def figure(slug, cat, prefix=""):
+    """Photo with credit if available; otherwise a category illustration (no stock photos of people)."""
+    if slug in IMG:
+        url, credit, link = IMG[slug]
+        src = url if url.startswith("http") else prefix + url.lstrip("/")
+        cap = E(credit) if credit else ""
+        if link: cap = f'<a href="{E(link)}" rel="nofollow noopener" target="_blank">{cap or "चित्र स्रोत"}</a>'
+        return f'<figure class="caimg"><img src="{E(src)}" alt="{E(cat)} — प्रतीकात्मक चित्र" loading="lazy" decoding="async" referrerpolicy="no-referrer"><figcaption>{cap}</figcaption></figure>'
+    col = CAT_COL[sum(map(ord, cat)) % len(CAT_COL)]
+    return f'<div class="cabn" style="--k:{col}" aria-hidden="true"><b>{E(cat)}</b><span>करंट अफेयर्स · Target with Ankit</span></div>'
+
+FIG_CSS = """.caimg{margin:18px 0 0;border-radius:18px;overflow:hidden;background:#eef3fa;border:1px solid var(--line)}.caimg img{width:100%;aspect-ratio:16/9;object-fit:cover}
+.caimg figcaption{font-size:12px;color:var(--mute);padding:6px 12px}.caimg figcaption a{color:var(--mute)}
+.cabn{margin:18px 0 0;border-radius:18px;aspect-ratio:16/6;min-height:120px;display:flex;flex-direction:column;justify-content:flex-end;padding:18px 22px;color:#fff;position:relative;overflow:hidden;background:linear-gradient(120deg,var(--k),#13315C)}
+.cabn::before,.cabn::after{content:"";position:absolute;border-radius:50%;background:rgba(255,255,255,.12)}.cabn::before{width:240px;height:240px;right:-60px;top:-90px}.cabn::after{width:140px;height:140px;right:120px;bottom:-70px}
+.cabn b{font:600 clamp(34px,6vw,56px)/1 "Teko","Mukta",sans-serif;position:relative}.cabn span{font-size:14px;opacity:.85;position:relative}"""
 
 def build(OUT, SITE, APP, UPDATED, UPDATED_HI, page, crumbs, ld):
     os.makedirs(OUT+"/ca", exist_ok=True)
@@ -50,11 +68,11 @@ def build(OUT, SITE, APP, UPDATED, UPDATED_HI, page, crumbs, ld):
 .pnav{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:26px}.pn{background:var(--peach);border-radius:14px;padding:12px 16px;text-decoration:none;color:var(--mute);font-size:14px}.pn b{color:var(--navy);font-size:16px}.pn.r{text-align:right;background:var(--sky)}
 .same{display:grid;gap:8px}.same a{display:flex;gap:10px;align-items:baseline;background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 14px;text-decoration:none;color:var(--navy);font-weight:700}.same a:hover{border-color:var(--red)}.same em{flex:none;font-style:normal;font-size:12px;background:var(--sky);border-radius:6px;padding:0 7px;color:var(--navy)}
 .ctab{margin-top:28px;background:linear-gradient(100deg,var(--pink),var(--peach));border-radius:18px;padding:18px 20px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}.ctab b{color:var(--navy);font-size:18px}
-@media(max-width:600px){.pnav{grid-template-columns:1fr}.pn.r{text-align:left}}</style>"""
+@media(max-width:600px){.pnav{grid-template-columns:1fr}.pn.r{text-align:left}}"""+FIG_CSS+"""</style>"""
         body = f'''{css}<div class="hero-in"><div class="wrap">{ch}
 <div class="meta" style="margin-top:6px">{live}<span class="tagc">{E(cat)}</span><span>{hdate(d)}</span></div>
 <h1 style="margin-top:12px;font-size:clamp(32px,4.4vw,50px)">{E(title)}</h1></div></div>
-<main class="wrap" style="max-width:900px">
+<main class="wrap" style="max-width:900px">{figure(slug, cat, p)}
 <h2>परीक्षा के लिए मुख्य बिंदु</h2><ol class="pts">{pts_html}</ol>
 <div class="pnav">{nav}</div>
 {('<h2>इसी दिन की अन्य ख़बरें</h2><div class="same">'+same_html+'</div>') if same else ''}
@@ -66,6 +84,9 @@ def build(OUT, SITE, APP, UPDATED, UPDATED_HI, page, crumbs, ld):
         desc = f"{hdate(d)} करंट अफेयर्स: {title}। " + "; ".join(pts[:3])
         html_ = page(f"ca/{slug}.html", f"{title} | करंट अफेयर्स {hdate(d)} | Target with Ankit", desc[:300], body, [cj, art], "current-affairs.html", p,
             search=f"Hindi current-affairs detail page from Target with Ankit for {d}: one news item with category tag, numbered exam points, previous/next links and same-day news list. Light coaching-site design like a revision note.")
+        if slug in IMG and IMG[slug][0].startswith("http"):
+            html_ = html_.replace(f'<meta property="og:image" content="{SITE}/assets/logo.jpg">', f'<meta property="og:image" content="{E(IMG[slug][0])}">').replace('<meta name="twitter:card" content="summary">','<meta name="twitter:card" content="summary_large_image">')
+            art["image"] = IMG[slug][0]
         open(f"{OUT}/ca/{slug}.html","w").write(html_)
 
     # ---------- landing ----------

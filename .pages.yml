@@ -56,6 +56,11 @@ content:
         type: string
         list: true
         required: true
+      - name: image
+        label: "फोटो (अपलोड करें या लिंक दें — सिर्फ़ फ्री लाइसेंस/अपनी फोटो)"
+        type: image
+      - { name: image_credit, label: "फोटो का क्रेडिट (जैसे: फोटो: नाम, CC BY 4.0)", type: string }
+      - { name: image_link, label: "फोटो का स्रोत लिंक", type: string }
       - name: priority
         label: क्रम (बड़ा नंबर = ऊपर दिखेगी)
         type: number
@@ -69,7 +74,7 @@ content:
     path: data/vacancies
     filename: "{primary}.json"
     view:
-      fields: [short, status, key]
+      fields: [short, status, cat, key]
     fields:
       - name: slug
         label: पहचान (अंग्रेज़ी में, जैसे uptet-2026)
@@ -81,9 +86,26 @@ content:
         required: true
         options:
           values:
-            - { value: open, label: "आवेदन जारी" }
-            - { value: exam, label: "परीक्षा जल्द" }
-            - { value: closed, label: "आवेदन बंद / परिणाम प्रतीक्षित" }
+            - { value: open, label: "ऑनलाइन फॉर्म — आवेदन जारी" }
+            - { value: upcoming, label: "जल्द आवेदन" }
+            - { value: exam, label: "एडमिट कार्ड / परीक्षा" }
+            - { value: key, label: "आंसर की" }
+            - { value: result, label: "रिज़ल्ट" }
+            - { value: closed, label: "आवेदन बंद / प्रतीक्षित" }
+      - name: cat
+        label: श्रेणी
+        type: select
+        required: true
+        options:
+          values:
+            - { value: up, label: "UP सरकारी नौकरी" }
+            - { value: teaching, label: "शिक्षक भर्ती" }
+            - { value: police, label: "पुलिस भर्ती" }
+            - { value: defence, label: "सेना / अग्निवीर" }
+            - { value: ssc, label: "SSC" }
+            - { value: railway, label: "रेलवे" }
+            - { value: bank, label: "बैंक" }
+            - { value: admission, label: "प्रवेश / एडमिशन" }
       - { name: short, label: "छोटा नाम (जैसे UPTET 2026)", type: string, required: true }
       - { name: title, label: पूरा शीर्षक, type: string, required: true }
       - { name: key, label: "मुख्य बात (जैसे अंतिम तिथि 23 दिसंबर 2026)", type: string, required: true }
