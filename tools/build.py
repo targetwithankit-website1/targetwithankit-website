@@ -160,6 +160,9 @@ ILINK_CSS = """<style>
 table.ilk th{width:42%}table.ilk td a{display:inline-flex;align-items:center;gap:6px;font-weight:800;color:#c0392b;text-decoration:underline}
 table.ilk td a.pdf::before{content:"PDF";font:800 10px/1 sans-serif;color:#fff;background:#d93025;border-radius:4px;padding:3px 4px;text-decoration:none}
 table.ilk td .na{color:#888;font-size:14px}
+table.ilk tr.ap th{background:#e8f7ee;color:#0b7a3b}table.ilk tr.ap td{background:#f3fbf6}
+a.fb,table.ilk td a.fb{display:inline-block;background:#12a150;color:#fff!important;text-decoration:none!important;border-radius:999px;padding:7px 18px;font-weight:800}
+.qk a.f{background:#12a150;border-color:#12a150;color:#fff}
 .qk{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}.qk a{background:#fff;border:2px solid var(--navy);color:var(--navy);border-radius:999px;padding:7px 14px;font-weight:800;text-decoration:none;font-size:14px}.qk a.p{background:#d93025;border-color:#d93025;color:#fff}
 </style>"""
 def _vlinks(v):
@@ -167,16 +170,26 @@ def _vlinks(v):
     for x in v.get("links", []):
         if str(x.get("url","")).strip(): out.append((x["label"], x["url"].strip(), x.get("text") or ""))
     return out
+def apply_link(v):
+    for x in v.get("links", []):
+        l=str(x.get("label","")); u=str(x.get("url","")).strip()
+        if u and ("आवेदन" in l or "फॉर्म" in l) and "(PDF)" not in l and "सूचना" not in l: return u
+    return ""
 def _is_notif(label): return "अधिसूचना" in label or "विज्ञापन" in label or "नोटिफिकेशन" in label
 def ilinks_table(v):
     rows=_vlinks(v)
     if not any(_is_notif(l) for l,_,_ in rows):
         rows.insert(1,("आधिकारिक अधिसूचना (PDF)", "", ""))
+    ap=apply_link(v)
+    if ap and v["status"] in ("open","upcoming"):
+        rows=[rows[0]]+[r for r in rows[1:] if r[1]==ap]+[r for r in rows[1:] if r[1]!=ap]
     h=""
     for l,u,t in rows:
         if not u:
             h+=f'<tr><th>{E(l)}</th><td><span class="na">जल्द जोड़ा जाएगा — तब तक आधिकारिक वेबसाइट देखें</span></td></tr>'; continue
         pdf = u.lower().split("?")[0].endswith(".pdf") or "(PDF)" in l
+        if u==apply_link(v) and v["status"] in ("open","upcoming"):
+            h+=f'<tr class="ap"><th>✍️ ऑनलाइन फॉर्म भरें</th><td><a class="fb" href="{E(u)}" target="_blank" rel="nofollow noopener">फॉर्म भरें →</a></td></tr>'; continue
         txt = t or ("PDF खोलें" if pdf else "यहाँ क्लिक करें")
         h+=f'<tr><th>{E(l)}</th><td><a class="{"pdf" if pdf else ""}" href="{E(u)}" target="_blank" rel="nofollow noopener">{E(txt)}</a></td></tr>'
     for t,u in v["ours"]:
@@ -184,10 +197,12 @@ def ilinks_table(v):
     return ILINK_CSS+f'<table class="ilk"><tbody>{h}</tbody></table><p class="na" style="font-size:13px;color:#777">सभी लिंक सरकारी / आधिकारिक वेबसाइट के हैं और नए टैब में खुलते हैं।</p>'
 def ilinks_quick(v):
     rows=_vlinks(v); b=""
+    ap=apply_link(v)
+    if ap and v["status"] in ("open","upcoming"): b+=f'<a class="f" href="{E(ap)}" target="_blank" rel="nofollow noopener">✍️ ऑनलाइन फॉर्म भरें</a>'
     n=[r for r in rows if _is_notif(r[0])]
     if n: b+=f'<a class="p" href="{E(n[0][1])}" target="_blank" rel="nofollow noopener">अधिसूचना PDF</a>'
-    for key in ("आवेदन","एडमिट","आंसर","परिणाम","रिज़ल्ट"):
-        m=[r for r in rows if key in r[0]]
+    for key in ("एडमिट","आंसर","परिणाम","रिज़ल्ट","चयन सूची"):
+        m=[r for r in rows if key in r[0] and r[1]!=ap]
         if m: b+=f'<a href="{E(m[0][1])}" target="_blank" rel="nofollow noopener">{E(m[0][0])}</a>'
     b+=f'<a href="{E(v["official"])}" target="_blank" rel="nofollow noopener">आधिकारिक वेबसाइट</a><a href="#links">सभी लिंक ↓</a>'
     return f'<div class="qk">{b}</div>'
@@ -237,6 +252,7 @@ BOARD_CSS = """<style>
 .srb h2{margin:0;background:var(--c);color:#fff;font:600 24px/1.1 "Teko","Mukta",sans-serif;padding:10px 14px;display:flex;justify-content:space-between;align-items:center;gap:8px}
 .srb h2 a{color:#fff;font:700 13px "Mukta",sans-serif;text-decoration:none;background:rgba(255,255,255,.2);border-radius:999px;padding:2px 10px;flex:none}
 .srb ul{list-style:none;margin:0;padding:6px 0;flex:1}.srb li a{display:block;padding:7px 14px;color:var(--navy);font-weight:700;font-size:15px;line-height:1.35;text-decoration:none;border-bottom:1px dashed var(--line)}
+.srb li.hf{position:relative}.srb li.hf>a:first-child{padding-right:96px}.srb li a.fb{background:#12a150;color:#fff;border-radius:999px;font-weight:800;text-decoration:none;position:absolute;right:10px;top:50%;transform:translateY(-50%);padding:5px 11px;font-size:12.5px;border:0;line-height:1.2}.srb li a.fb:hover{background:#0b7a3b;color:#fff}
 .srb li:last-child a{border-bottom:0}.srb li a:hover{color:var(--red);background:var(--peach)}.srb li small{display:block;color:var(--mute);font-weight:600;font-size:13px}
 .srb .none{padding:10px 14px;color:var(--mute);font-size:14px}
 .cats{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px}
@@ -253,7 +269,7 @@ def board_html(prefix="", items=None, per=8):
     out = ""
     for url, sts, name, _ in STAGES:
         its = [v for v in items if v["status"] in sts]
-        lis = "".join('<li><a href="%snaukri/%s.html">%s<small>%s</small></a></li>' % (prefix, v["slug"], E(v["short"]), E(v["key"])) for v in its[:per]) or '<li class="none">अभी कोई सूचना नहीं</li>'
+        lis = "".join('<li%s><a href="%snaukri/%s.html">%s<small>%s</small></a>%s</li>' % (' class="hf"' if (apply_link(v) and v["status"] in ("open","upcoming")) else '', prefix, v["slug"], E(v["short"]), E(v["key"]), ('<a class="fb" href="%s" target="_blank" rel="nofollow noopener">फॉर्म भरें</a>' % E(apply_link(v))) if (apply_link(v) and v["status"] in ("open","upcoming")) else '') for v in its[:per]) or '<li class="none">अभी कोई सूचना नहीं</li>'
         out += '<section style="--c:%s"><h2>%s <a href="%s%s">सभी →</a></h2><ul>%s</ul></section>' % (BOARD_COLORS[url], name, prefix, url, lis)
     return '<div class="srb">' + out + '</div>'
 
