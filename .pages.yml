@@ -129,6 +129,13 @@ content:
           - { name: value, label: जानकारी, type: string }
       - { name: official, label: "आधिकारिक वेबसाइट (पूरा लिंक)", type: string }
       - { name: official_name, label: "आधिकारिक वेबसाइट (दिखाने का नाम)", type: string }
+      - name: links
+        label: "महत्वपूर्ण लिंक (अधिसूचना PDF, ऑनलाइन आवेदन, एडमिट कार्ड, आंसर की, रिज़ल्ट)"
+        type: object
+        list: true
+        fields:
+          - { name: label, label: "नाम (जैसे: आधिकारिक अधिसूचना (PDF), ऑनलाइन आवेदन)", type: string }
+          - { name: url, label: "सीधा लिंक (PDF हो तो .pdf वाला)", type: string }
       - name: ours
         label: हमारे बैच / टेस्ट के लिंक
         type: object

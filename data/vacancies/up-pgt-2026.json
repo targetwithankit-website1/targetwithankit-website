@@ -50,5 +50,19 @@
   "source_name": "PW समाचार",
   "source_url": "https://www.pw.live/teaching/exams/up-pgt-exam-date-2026",
   "order": 3,
-  "cat": "teaching"
+  "cat": "teaching",
+  "links": [
+    {
+      "label": "आधिकारिक अधिसूचना (PDF)",
+      "url": "https://upessc.up.gov.in/Notice/b9ce-e9ff-48c3-10f9-4b52.pdf"
+    },
+    {
+      "label": "सिटी स्लिप सूचना (PDF)",
+      "url": "https://upessc.up.gov.in/Notice/114a-19a9-410f-02fb-66a4.pdf"
+    },
+    {
+      "label": "एडमिट कार्ड / लॉगिन",
+      "url": "https://apply.upessc.org/login"
+    }
+  ]
 }

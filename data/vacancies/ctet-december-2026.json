@@ -47,5 +47,19 @@
   "source_name": "Adda247",
   "source_url": "https://adda247.com/teaching-jobs-exam/ctet-admit-card-2026-out",
   "order": 2,
-  "cat": "teaching"
+  "cat": "teaching",
+  "links": [
+    {
+      "label": "आधिकारिक अधिसूचना — परीक्षा तिथि सूचना (PDF)",
+      "url": "https://cdnbbsr.s3waas.gov.in/s3443dec3062d0286986e21dc0631734c9/uploads/2026/09/20260914325514446.pdf"
+    },
+    {
+      "label": "एडमिट कार्ड",
+      "url": "https://examinationservices.nic.in/examsysctet/downloadadmitcard/LoginCTET.aspx?enc=Ei4cajBkK1gZSfgr53ImFfEytN2I3LFrLvNrMJcZJNmO/XE3+xNuu3rFt9agQvt0"
+    },
+    {
+      "label": "परीक्षा दिवस के निर्देश (PDF)",
+      "url": "https://cdnbbsr.s3waas.gov.in/s3443dec3062d0286986e21dc0631734c9/uploads/2026/12/20261206659424708.pdf"
+    }
+  ]
 }

@@ -63,5 +63,23 @@
   "source_name": "PW समाचार",
   "source_url": "https://www.pw.live/teaching/exams/up-tgt-exam-date-2026",
   "order": 4,
-  "cat": "teaching"
+  "cat": "teaching",
+  "links": [
+    {
+      "label": "आधिकारिक अधिसूचना (PDF)",
+      "url": "https://upessc.up.gov.in/Notice/5520-7034-4820-d1bb-554c.pdf"
+    },
+    {
+      "label": "आवेदन तिथि बढ़ाने की सूचना (PDF)",
+      "url": "https://upessc.up.gov.in/Notice/47ad-baf9-4893-45ef-1f16.pdf"
+    },
+    {
+      "label": "उच्च न्यायालय आदेश अनुसार आवेदन सूचना (PDF)",
+      "url": "https://upessc.up.gov.in/Notice/cb96-f616-42ed-5f56-845a.pdf"
+    },
+    {
+      "label": "ऑनलाइन आवेदन / लॉगिन",
+      "url": "https://apply.upessc.org/"
+    }
+  ]
 }

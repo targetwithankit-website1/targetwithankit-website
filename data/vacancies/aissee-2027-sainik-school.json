@@ -59,5 +59,27 @@
   "source_name": "Careers360",
   "source_url": "https://school.careers360.com/articles/sainik-school-application-form-last-date-2027",
   "order": 5,
-  "cat": "admission"
+  "cat": "admission",
+  "links": [
+    {
+      "label": "आधिकारिक अधिसूचना — सूचना बुलेटिन (PDF)",
+      "url": "https://cdnbbsr.s3waas.gov.in/s388a839f2f6f1427879fc33ee4acf4f66/uploads/2026/11/202611031403322790.pdf"
+    },
+    {
+      "label": "आवेदन आमंत्रण सूचना (PDF)",
+      "url": "https://cdnbbsr.s3waas.gov.in/s388a839f2f6f1427879fc33ee4acf4f66/uploads/2026/11/202611031014468651.pdf"
+    },
+    {
+      "label": "पंजीकरण तिथि बढ़ाने की सूचना (PDF)",
+      "url": "https://cdnbbsr.s3waas.gov.in/s388a839f2f6f1427879fc33ee4acf4f66/uploads/2026/12/20261202480596620.pdf"
+    },
+    {
+      "label": "आवेदन सुधार सूचना (PDF)",
+      "url": "https://cdnbbsr.s3waas.gov.in/s388a839f2f6f1427879fc33ee4acf4f66/uploads/2026/12/20261210557101553.pdf"
+    },
+    {
+      "label": "आवेदन सुधार (करेक्शन) विंडो",
+      "url": "https://exams.nta.nic.in/aissee-2027-correction-window/"
+    }
+  ]
 }

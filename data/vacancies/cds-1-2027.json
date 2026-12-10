@@ -38,5 +38,15 @@
   "source_name": "UPSC परीक्षा सूचना / समाचार",
   "source_url": "https://upsc.gov.in",
   "order": 5,
-  "ours": []
+  "ours": [],
+  "links": [
+    {
+      "label": "आधिकारिक अधिसूचना (UPSC परीक्षा पेज)",
+      "url": "https://www.upsc.gov.in/active-examinations/combined-defence-services-examination-i-2027/"
+    },
+    {
+      "label": "ऑनलाइन आवेदन",
+      "url": "https://upsconline.nic.in/"
+    }
+  ]
 }

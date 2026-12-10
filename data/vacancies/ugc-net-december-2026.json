@@ -38,5 +38,23 @@
   "source_name": "NTA सूचना / समाचार",
   "source_url": "https://ugcnet.nta.nic.in",
   "order": 9,
-  "ours": []
+  "ours": [],
+  "links": [
+    {
+      "label": "आधिकारिक अधिसूचना — विषयवार परीक्षा कार्यक्रम (PDF)",
+      "url": "https://cdnbbsr.s3waas.gov.in/s301eee509ee2f68dc6014898c309e86bf/uploads/2026/11/202611191150926021.pdf"
+    },
+    {
+      "label": "एडमिट कार्ड",
+      "url": "https://examinationservices.nic.in/AdmitCardServicex27/Admitcardview/Login?enc=LH/Iqy2lIvm6yfwjd7BOsFwajUDamFOqMZTiUcfMqmg="
+    },
+    {
+      "label": "एडमिट कार्ड सूचना (PDF)",
+      "url": "https://cdnbbsr.s3waas.gov.in/s301eee509ee2f68dc6014898c309e86bf/uploads/2026/12/20261208672015002.pdf"
+    },
+    {
+      "label": "परीक्षा शहर सूचना (PDF)",
+      "url": "https://cdnbbsr.s3waas.gov.in/s301eee509ee2f68dc6014898c309e86bf/uploads/2026/11/20261125928720756.pdf"
+    }
+  ]
 }

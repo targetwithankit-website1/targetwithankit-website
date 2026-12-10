@@ -155,6 +155,43 @@ def vcard(v, prefix=""):
 
 os.makedirs(OUT+"/naukri", exist_ok=True)
 
+# ---------- important-links table (official website, notification PDF, apply, admit card, key, result) ----------
+ILINK_CSS = """<style>
+table.ilk th{width:42%}table.ilk td a{display:inline-flex;align-items:center;gap:6px;font-weight:800;color:#c0392b;text-decoration:underline}
+table.ilk td a.pdf::before{content:"PDF";font:800 10px/1 sans-serif;color:#fff;background:#d93025;border-radius:4px;padding:3px 4px;text-decoration:none}
+table.ilk td .na{color:#888;font-size:14px}
+.qk{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}.qk a{background:#fff;border:2px solid var(--navy);color:var(--navy);border-radius:999px;padding:7px 14px;font-weight:800;text-decoration:none;font-size:14px}.qk a.p{background:#d93025;border-color:#d93025;color:#fff}
+</style>"""
+def _vlinks(v):
+    out=[("आधिकारिक वेबसाइट", v["official"], v.get("official_name") or v["official"])]
+    for x in v.get("links", []):
+        if str(x.get("url","")).strip(): out.append((x["label"], x["url"].strip(), x.get("text") or ""))
+    return out
+def _is_notif(label): return "अधिसूचना" in label or "विज्ञापन" in label or "नोटिफिकेशन" in label
+def ilinks_table(v):
+    rows=_vlinks(v)
+    if not any(_is_notif(l) for l,_,_ in rows):
+        rows.insert(1,("आधिकारिक अधिसूचना (PDF)", "", ""))
+    h=""
+    for l,u,t in rows:
+        if not u:
+            h+=f'<tr><th>{E(l)}</th><td><span class="na">जल्द जोड़ा जाएगा — तब तक आधिकारिक वेबसाइट देखें</span></td></tr>'; continue
+        pdf = u.lower().split("?")[0].endswith(".pdf") or "(PDF)" in l
+        txt = t or ("PDF खोलें" if pdf else "यहाँ क्लिक करें")
+        h+=f'<tr><th>{E(l)}</th><td><a class="{"pdf" if pdf else ""}" href="{E(u)}" target="_blank" rel="nofollow noopener">{E(txt)}</a></td></tr>'
+    for t,u in v["ours"]:
+        h+=f'<tr><th>{E(t)}</th><td><a href="{E(u)}" target="_blank" rel="noopener">अभी जुड़ें</a></td></tr>'
+    return ILINK_CSS+f'<table class="ilk"><tbody>{h}</tbody></table><p class="na" style="font-size:13px;color:#777">सभी लिंक सरकारी / आधिकारिक वेबसाइट के हैं और नए टैब में खुलते हैं।</p>'
+def ilinks_quick(v):
+    rows=_vlinks(v); b=""
+    n=[r for r in rows if _is_notif(r[0])]
+    if n: b+=f'<a class="p" href="{E(n[0][1])}" target="_blank" rel="nofollow noopener">अधिसूचना PDF</a>'
+    for key in ("आवेदन","एडमिट","आंसर","परिणाम","रिज़ल्ट"):
+        m=[r for r in rows if key in r[0]]
+        if m: b+=f'<a href="{E(m[0][1])}" target="_blank" rel="nofollow noopener">{E(m[0][0])}</a>'
+    b+=f'<a href="{E(v["official"])}" target="_blank" rel="nofollow noopener">आधिकारिक वेबसाइट</a><a href="#links">सभी लिंक ↓</a>'
+    return f'<div class="qk">{b}</div>'
+
 # ---------- vacancy pages ----------
 for v in VACANCIES:
     p = "../"
@@ -175,14 +212,14 @@ for v in VACANCIES:
     body = f'''<div class="hero-in"><div class="wrap">{ch}
 <h1>{E(v["title"])}</h1>
 <p class="lead">{E(v["summary"])}</p>
-<div class="meta">{badge(v["status"])}<span>{E(v["key"])}</span><span>· अपडेट: {UPDATED_HI}</span></div></div></div>
+<div class="meta">{badge(v["status"])}<span>{E(v["key"])}</span><span>· अपडेट: {UPDATED_HI}</span></div>{ilinks_quick(v)}</div></div>
 <main class="wrap">
 <h2>महत्वपूर्ण तिथियाँ</h2><table><tbody>{dates}</tbody></table>
+<h2 id="links">महत्वपूर्ण लिंक</h2>{ilinks_table(v)}
 <h2>भर्ती का विवरण</h2><table><tbody>{det}</tbody></table>
 <h2>आवेदन / अपडेट कैसे देखें</h2>
 <ol class="steps"><li>आधिकारिक वेबसाइट <b>{E(v["official_name"])}</b> खोलें।</li><li>जहाँ आवश्यक हो, वन टाइम रजिस्ट्रेशन (OTR) / पंजीकरण पूरा करें।</li><li>संबंधित भर्ती का विस्तृत विज्ञापन (PDF) पूरा पढ़ें — योग्यता, आयु व शुल्क वहीं दिए होते हैं।</li><li>लॉगिन करके फ़ॉर्म भरें, फोटो-हस्ताक्षर अपलोड करें और शुल्क जमा करें।</li><li>जमा किए गए फ़ॉर्म का प्रिंट / PDF सुरक्षित रखें।</li></ol>
-<h2>महत्वपूर्ण लिंक</h2>
-<div class="links"><a class="off" href="{v["official"]}" rel="nofollow">आधिकारिक वेबसाइट: {E(v["official_name"])} <span>→</span></a>{ours}</div>
+{('<h2>हमारी तैयारी (बैच / टेस्ट)</h2><div class="links">'+ours+'</div>') if ours else ''}
 <div class="note"><b>ध्यान दें:</b> यह जानकारी आधिकारिक अधिसूचना व विश्वसनीय समाचार स्रोतों के आधार पर हमारी टीम ने अपने शब्दों में तैयार की है ({UPDATED_HI} तक)। तिथियाँ बदल सकती हैं — आवेदन से पहले आधिकारिक वेबसाइट पर ज़रूर मिलान करें।</div>
 <h2>अक्सर पूछे जाने वाले प्रश्न</h2>{faq_html}
 <h2>अन्य भर्तियाँ</h2><div class="cards">{others}</div>

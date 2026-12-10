@@ -42,5 +42,15 @@
   "source_name": "UPPSC विज्ञापन / समाचार",
   "source_url": "https://uppsc.up.nic.in",
   "order": 3,
-  "ours": []
+  "ours": [],
+  "links": [
+    {
+      "label": "आधिकारिक अधिसूचना (विज्ञापन पेज)",
+      "url": "https://uppsc.up.nic.in/OuterPages/View_Advertisement.aspx?ID=406&flag=E"
+    },
+    {
+      "label": "ऑनलाइन आवेदन",
+      "url": "https://uppsc.up.nic.in/CandidatePages/Notifications.aspx"
+    }
+  ]
 }

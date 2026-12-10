@@ -38,5 +38,15 @@
   "source_name": "UPPSC सूचनाएँ / समाचार",
   "source_url": "https://uppsc.up.nic.in",
   "order": 40,
-  "details": []
+  "details": [],
+  "links": [
+    {
+      "label": "चयन सूची — संगीत (PDF)",
+      "url": "https://uppsc.up.nic.in/Open_PDF_DB.aspx?I4PnQ0tBagn3Lnqaz4gdq+iDwu2k57EW"
+    },
+    {
+      "label": "चयन सूची — उर्दू (PDF)",
+      "url": "https://uppsc.up.nic.in/Open_PDF_DB.aspx?I4PnQ0tBagn3Lnqaz4gdq5GDnL3/PIOE"
+    }
+  ]
 }

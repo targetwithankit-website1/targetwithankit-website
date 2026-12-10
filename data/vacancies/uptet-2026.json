@@ -63,5 +63,19 @@
   "source_name": "Careers360 समाचार",
   "source_url": "https://news.careers360.com/uptet-2026-registration-november-24-upessc-up-gov.in-exam-dates-february-26-27",
   "order": 0,
-  "cat": "teaching"
+  "cat": "teaching",
+  "links": [
+    {
+      "label": "आधिकारिक अधिसूचना (PDF)",
+      "url": "https://upessc.up.gov.in/Notice/3b60-2875-44ae-ea9b-0d5f.pdf"
+    },
+    {
+      "label": "आवेदन फॉर्म संबंधी सूचना (PDF)",
+      "url": "https://upessc.up.gov.in/Notice/1f01-c751-449d-8f26-dc09.pdf"
+    },
+    {
+      "label": "ऑनलाइन आवेदन",
+      "url": "https://apply.upessc.org/"
+    }
+  ]
 }

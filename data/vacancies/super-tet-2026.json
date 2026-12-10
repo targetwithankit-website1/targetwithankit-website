@@ -71,5 +71,23 @@
   "source_name": "PW समाचार",
   "source_url": "https://www.pw.live/teaching/exams/super-tet-notification-2026",
   "order": 6,
-  "cat": "teaching"
+  "cat": "teaching",
+  "links": [
+    {
+      "label": "आधिकारिक अधिसूचना (PDF)",
+      "url": "https://upessc.up.gov.in/Notice/4f85-4bbd-4ae9-d8e5-869d.pdf"
+    },
+    {
+      "label": "परीक्षा तिथि सूचना (PDF)",
+      "url": "https://upessc.up.gov.in/Notice/fc8d-12c6-480e-647e-9bce.pdf"
+    },
+    {
+      "label": "आंसर की सूचना (PDF)",
+      "url": "https://upessc.up.gov.in/Notice/7d40-9825-44f9-3ff9-66b7.pdf"
+    },
+    {
+      "label": "आंसर की आपत्ति (लॉगिन)",
+      "url": "https://www.upessc.net/upesscdec2026supertetQC/Login.aspx"
+    }
+  ]
 }

@@ -51,5 +51,15 @@
   ],
   "source_name": "UPPRPB अधिसूचना / समाचार",
   "source_url": "https://uppbpb.gov.in",
-  "order": 55
+  "order": 55,
+  "links": [
+    {
+      "label": "प्रसामान्यीकृत अंक प्रकाशन सूचना (PDF)",
+      "url": "https://uppbpb.gov.in/FilesUploaded/Notice/CONST%2025%20VIGGYAPTI%2016-11-2026e9f869c6-bb93-4210-acb5-e17dabd0d0c4.pdf"
+    },
+    {
+      "label": "प्रसामान्यीकृत अंक देखें (लॉगिन)",
+      "url": "https://upcons2025.com/conmailrequest/loginpage.aspx"
+    }
+  ]
 }

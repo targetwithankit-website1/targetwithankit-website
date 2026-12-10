@@ -37,5 +37,11 @@
   "source_url": "https://upsssc.gov.in",
   "order": 12,
   "ours": [],
-  "details": []
+  "details": [],
+  "links": [
+    {
+      "label": "आधिकारिक अधिसूचना — परीक्षा कैलेंडर (PDF)",
+      "url": "https://upsssc.gov.in/ViewPdf.aspx?Ym6yUxX2cM1wcrmIEumyx6N1mf0oNOmvSxJDTqyunY8="
+    }
+  ]
 }
