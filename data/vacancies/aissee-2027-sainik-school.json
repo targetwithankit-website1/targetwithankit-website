@@ -1,0 +1,62 @@
+{
+  "slug": "aissee-2027-sainik-school",
+  "status": "exam",
+  "short": "सैनिक स्कूल AISSEE 2027",
+  "title": "सैनिक स्कूल प्रवेश परीक्षा (AISSEE) 2027 — कक्षा 6 व 9",
+  "key": "परीक्षा 31 जनवरी 2027",
+  "org": "राष्ट्रीय परीक्षा एजेंसी (NTA)",
+  "advt": "AISSEE 2027 सूचना बुलेटिन",
+  "posts": "सैनिक स्कूल व मान्यता प्राप्त नए सैनिक स्कूलों में कक्षा 6 व 9 में प्रवेश",
+  "summary": "NTA ने अखिल भारतीय सैनिक स्कूल प्रवेश परीक्षा (AISSEE) 2027 के लिए आवेदन 3 नवंबर 2026 से लिए थे। बिना लेट फीस के अंतिम तिथि बढ़ाकर 5 दिसंबर 2026 की गई और लेट फीस के साथ आवेदन 9 दिसंबर 2026 तक स्वीकार किए गए। प्रवेश परीक्षा 31 जनवरी 2027 को होगी।",
+  "dates": [
+    {
+      "label": "आवेदन शुरू",
+      "value": "3 नवंबर 2026"
+    },
+    {
+      "label": "अंतिम तिथि (बिना लेट फीस, बढ़ाई गई)",
+      "value": "5 दिसंबर 2026"
+    },
+    {
+      "label": "लेट फीस के साथ अंतिम तिथि",
+      "value": "9 दिसंबर 2026"
+    },
+    {
+      "label": "प्रवेश परीक्षा",
+      "value": "31 जनवरी 2027"
+    }
+  ],
+  "details": [
+    {
+      "label": "कक्षाएँ",
+      "value": "कक्षा 6 और कक्षा 9"
+    },
+    {
+      "label": "आयोजक",
+      "value": "NTA"
+    },
+    {
+      "label": "आवेदन का तरीका",
+      "value": "ऑनलाइन"
+    },
+    {
+      "label": "एडमिट कार्ड",
+      "value": "NTA की वेबसाइट पर (परीक्षा से पहले)"
+    }
+  ],
+  "official": "https://exams.nta.nic.in/sainik-school-society/",
+  "official_name": "exams.nta.nic.in/sainik-school-society",
+  "ours": [
+    {
+      "title": "सैनिक स्कूल RANKERS बैच",
+      "url": "https://app.targetwithankit.com/courses/191-rankers-batch"
+    },
+    {
+      "title": "AISSEE 2027 (कक्षा 6) टेस्ट सीरीज़",
+      "url": "https://app.targetwithankit.com/test-series/92-sainik-school-entrance-exam-2027-class-6th"
+    }
+  ],
+  "source_name": "Careers360",
+  "source_url": "https://school.careers360.com/articles/sainik-school-application-form-last-date-2027",
+  "order": 5
+}

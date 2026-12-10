@@ -1,0 +1,342 @@
+# -*- coding: utf-8 -*-
+"""Build Target with Ankit static pages from data.py. Run: python3 build.py"""
+import json, os, re, html, sys
+sys.path.insert(0, os.path.dirname(__file__))
+from data import *
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+OUT = os.path.join(ROOT, "site")
+import shutil
+shutil.rmtree(OUT, ignore_errors=True)
+shutil.copytree(os.path.join(ROOT, "src", "assets"), os.path.join(OUT, "assets"))
+from promo import build_js as _pjs
+from data import COURSES as _C, TESTS as _T, APP as _A
+open(os.path.join(OUT,'assets','promo.js'),'w',encoding='utf-8').write(_pjs(_A,_C,_T))
+if os.path.isdir(os.path.join(ROOT, "uploads")): shutil.copytree(os.path.join(ROOT, "uploads"), os.path.join(OUT, "uploads"))
+E = html.escape
+STATUS = {"open":("आवेदन जारी","#0f8a4b","#e6f6ee"),"exam":("परीक्षा जल्द","#1E6FB8","#EAF5FF"),"closed":("आवेदन बंद","#a15c00","#FFF6DC")}
+
+FONTS = '<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Mukta:wght@400;600;800&family=Teko:wght@500;600&display=swap" rel="stylesheet">'
+
+CSS = """
+:root{color-scheme:light;--bg:#fff;--peach:#FFF3EA;--pink:#FFE3E8;--sky:#EAF5FF;--cream:#FFF6DC;--ink:#13203a;--mute:#5b6680;--line:#e6ebf3;--red:#D7193A;--red2:#a80f2a;--navy:#13315C;--blue:#1E6FB8;--gold:#F5B700}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 "Mukta",system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}img{max-width:100%;display:block}
+.wrap{max-width:1180px;margin:0 auto;padding:0 max(4vw,16px)}
+h1,h2,h3{margin:0;line-height:1.15;text-wrap:balance;color:var(--navy)}
+h1{font:600 clamp(36px,5vw,56px)/1.02 "Teko","Mukta",sans-serif}
+h2{font:600 clamp(28px,3.4vw,38px)/1.05 "Teko","Mukta",sans-serif;margin:34px 0 12px}
+h3{font-size:19px;font-weight:800}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:0 22px;border-radius:999px;font-weight:800;font-size:16px;text-decoration:none;border:2px solid transparent}
+.b-red{background:linear-gradient(135deg,#e8324f,var(--red2));color:#fff}.b-navy{background:var(--navy);color:#fff}.b-line{border-color:var(--navy);color:var(--navy);background:#fff}
+a:focus-visible,button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.strip{background:var(--navy);color:#dfe7f6;font-size:14px}.strip .wrap{display:flex;flex-wrap:wrap;gap:4px 22px;justify-content:space-between;padding-block:6px}.strip b{color:var(--gold)}
+header{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.97);box-shadow:0 6px 20px -18px rgba(19,49,92,.8)}
+header .wrap{display:flex;align-items:center;gap:16px;min-height:70px;max-width:1240px}
+.brand{display:flex;align-items:center;gap:10px;flex:none;text-decoration:none}.brand img{width:50px;height:50px;border-radius:50%}
+.brand b{font:600 26px/1 "Teko",sans-serif;color:var(--red)}.brand small{display:block;font-size:13px;color:var(--mute);line-height:1.1}
+nav{display:flex;gap:2px;margin-left:auto;flex-wrap:wrap}
+nav a{padding:8px 10px;border-radius:8px;font-weight:600;font-size:16px;color:var(--navy);text-decoration:none}nav a:hover,nav a[aria-current=page]{background:var(--peach);color:var(--red)}
+.ldot{display:inline-block;width:8px;height:8px;border-radius:50%;background:#D7193A;margin-left:4px;vertical-align:middle;animation:ldp 1s infinite}@keyframes ldp{50%{opacity:.2}}
+nav a.login{background:linear-gradient(135deg,#e8324f,var(--red2));color:#fff;margin-left:6px;padding-inline:16px}
+.menu{display:none;margin-left:auto;background:#fff;border:2px solid var(--line);border-radius:10px;width:46px;height:46px;font-size:22px;color:var(--navy);cursor:pointer}
+@media(max-width:1060px){.menu{display:block}nav{display:none;position:absolute;top:70px;left:0;right:0;background:#fff;flex-direction:column;padding:10px 16px 18px;border-bottom:1px solid var(--line)}nav.open{display:flex}nav a{padding:12px}nav a.login{margin:6px 0 0;text-align:center}}
+@media(max-width:480px){.brand b{font-size:21px}.brand small{display:none}.brand img{width:44px;height:44px}}
+.crumb{font-size:14px;color:var(--mute);padding:16px 0 4px}.crumb a{color:var(--blue);text-decoration:none}
+.lead{color:var(--mute);font-size:18px;max-width:70ch;margin:10px 0 0}
+.hero-in{background:linear-gradient(115deg,var(--peach),#fff 55%,var(--sky));padding-bottom:30px}
+.meta{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;margin-top:14px;font-size:15px;color:var(--mute)}
+.badge{display:inline-block;font-size:14px;font-weight:800;padding:3px 12px;border-radius:999px}
+main{padding-bottom:50px}
+table{width:100%;border-collapse:collapse;background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden;font-size:16px}
+th,td{text-align:left;padding:11px 14px;border-bottom:1px solid var(--line);vertical-align:top}
+th{background:var(--sky);color:var(--navy);width:42%}tr:last-child td,tr:last-child th{border-bottom:0}
+.note{background:var(--cream);border-left:5px solid var(--gold);border-radius:12px;padding:12px 16px;font-size:15px;margin:18px 0}
+.links{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px}
+.links a{display:flex;justify-content:space-between;gap:10px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:14px;padding:13px 16px;font-weight:700;color:var(--navy);text-decoration:none}
+.links a:hover{border-color:var(--red);color:var(--red)}.links a.off{background:var(--navy);color:#fff;border-color:var(--navy)}
+ol.steps{padding-left:22px}ol.steps li{margin:4px 0}
+details{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 16px;margin:8px 0}summary{font-weight:800;cursor:pointer;color:var(--navy)}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px}
+.vc{background:#fff;border:1px solid var(--line);border-radius:18px;padding:18px;display:flex;flex-direction:column;gap:8px;text-decoration:none;transition:transform .15s,box-shadow .15s}
+.vc:hover{transform:translateY(-3px);box-shadow:0 16px 30px -22px rgba(19,49,92,.6)}
+.vc b{font-size:18px;color:var(--navy);line-height:1.3}.vc .k{font-weight:800;color:var(--red);font-size:15px}.vc .o{font-size:14px;color:var(--mute)}
+.tabs{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;margin:18px 0}
+.tabs button{flex:none;min-height:44px;padding:0 18px;border-radius:999px;border:2px solid #cfe0f3;background:#fff;color:var(--navy);font:600 16px "Mukta",sans-serif;cursor:pointer}
+.tabs button[aria-pressed=true]{background:var(--navy);border-color:var(--navy);color:#fff}
+footer{background:var(--navy);color:#d3ddef;font-size:15px}
+footer .wrap{display:grid;grid-template-columns:minmax(0,1.4fr) repeat(3,minmax(0,1fr));gap:26px;padding-block:44px 24px;max-width:1240px}
+footer h4{color:#fff;margin:0 0 10px;font-size:17px}footer a{display:block;padding:4px 0;text-decoration:none}footer a:hover{color:var(--gold)}
+.fb{display:flex;gap:12px;align-items:center;margin-bottom:10px}.fb img{width:56px;height:56px;border-radius:50%}.fb b{font:600 26px/1 "Teko",sans-serif;color:#fff}
+.copy{border-top:1px solid #2a4a7a;text-align:center;padding:14px;font-size:14px;color:#9fb0cf}
+@media(max-width:820px){footer .wrap{grid-template-columns:1fr 1fr}}@media(max-width:480px){footer .wrap{grid-template-columns:1fr}th{width:45%}}
+.wa{position:fixed;right:18px;bottom:18px;z-index:30;width:58px;height:58px;border-radius:50%;background:#25d366;display:grid;place-items:center;box-shadow:0 10px 24px -6px rgba(0,0,0,.4)}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+"""
+
+NAV = [("current-affairs.html","करंट अफेयर्स <span class=ldot></span>"),("index.html#courses","बैच / कोर्स"),("index.html#tests","टेस्ट सीरीज़"),("sarkari-naukri.html","सरकारी नौकरी"),("pyq.html","PYQ / पिछले पेपर"),(APP+"/previous-year","फ्री टेस्ट")]
+
+WA_SVG = '<svg width="30" height="30" viewBox="0 0 24 24" fill="#fff"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .1-3.3-.8-2.8-1.1-4.5-3.9-4.7-4.1-.1-.2-1.1-1.5-1.1-2.8s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.3.5-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.1 1.3z"/></svg>'
+
+ORG_LD = {"@context":"https://schema.org","@type":"EducationalOrganization","name":"Target with Ankit","alternateName":["TWA","टारगेट विद अंकित"],"url":SITE+"/","logo":SITE+"/assets/logo.jpg","telephone":"+91-9711449696","slogan":"सा विद्या या विमुक्तये","sameAs":["https://www.youtube.com/@Teachingexamstwa","https://www.youtube.com/@TargetwithAnkitTWA","https://www.youtube.com/@MissionSchoolTWA","https://play.google.com/store/apps/details?id=com.targetwith.ankit",APP+"/"]}
+
+def ld(obj): return '<script type="application/ld+json">'+json.dumps(obj,ensure_ascii=False)+'</script>'
+
+def header(cur, prefix=""):
+    links = "".join(f'<a href="{prefix+h if not h.startswith("http") else h}"{" aria-current=page" if h==cur else ""}>{t}</a>' for h,t in NAV)
+    return f'''<div class="strip"><div class="wrap"><span>हेल्पलाइन / WhatsApp: <b>9711449696</b></span><span>सा विद्या या विमुक्तये</span></div></div>
+<header><div class="wrap"><a class="brand" href="{prefix}index.html"><img src="{prefix}assets/logo.jpg" alt="Target with Ankit लोगो" width="50" height="50"><span><b>TARGET WITH ANKIT</b><small>सरकारी परीक्षाओं की भरोसेमंद तैयारी</small></span></a>
+<button class="menu" id="menuBtn" aria-label="मेनू खोलें" aria-expanded="false">☰</button>
+<nav id="nav">{links}<a class="login" href="{APP}/">लॉगिन / साइन अप</a></nav></div></header>'''
+
+def footer(prefix=""):
+    from ca_build import bubble
+    return bubble(prefix) + f'''<footer><div class="wrap">
+<div><div class="fb"><img src="{prefix}assets/logo.jpg" alt="" width="56" height="56"><b>TARGET WITH ANKIT</b></div><p>शिक्षक भर्ती, UP प्रतियोगी परीक्षाओं और सैनिक स्कूल प्रवेश की हिंदी में संपूर्ण तैयारी।</p><p>WhatsApp / कॉल: <b>9711449696</b></p></div>
+<div><h4>जानकारी</h4><a href="{prefix}sarkari-naukri.html">सरकारी नौकरी / भर्ती</a><a href="{prefix}current-affairs.html">करंट अफेयर्स</a><a href="{prefix}pyq.html">PYQ / पिछले प्रश्न-पत्र</a><a href="{APP}/previous-year">फ्री टेस्ट सीरीज़</a></div>
+<div><h4>YouTube</h4><a href="https://www.youtube.com/@Teachingexamstwa">Teaching Exams TWA</a><a href="https://www.youtube.com/@TargetwithAnkitTWA">Target with Ankit TWA</a><a href="https://www.youtube.com/@MissionSchoolTWA">Mission School TWA</a></div>
+<div><h4>नीतियाँ</h4><a href="{APP}/terms">नियम व शर्तें</a><a href="{APP}/privacy-policy">प्राइवेसी पॉलिसी</a><a href="{APP}/refund-policy">रिफंड व कैंसिलेशन</a></div>
+</div><div class="copy">© 2026 Target with Ankit · सर्वाधिकार सुरक्षित</div></footer>
+<a class="wa" href="https://wa.me/919711449696" aria-label="WhatsApp पर बात करें">{WA_SVG}</a>
+<script src="{prefix}assets/promo.js" defer></script>
+<script>{{const mb=document.getElementById('menuBtn'),nav=document.getElementById('nav');mb.addEventListener('click',()=>{{const o=nav.classList.toggle('open');mb.setAttribute('aria-expanded',o)}})}}</script>'''
+
+def page(path, title, desc, body, extra_ld=(), cur="", prefix="", search=""):
+    canon = SITE + "/" + ("" if path=="index.html" else path)
+    lds = "".join(ld(x) for x in extra_ld)
+    return f'''<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{E(title)}</title>
+<meta name="claude:search" content="{E(search)}">
+<meta name="description" content="{E(desc)}">
+<link rel="canonical" href="{canon}">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta property="og:type" content="article"><meta property="og:site_name" content="Target with Ankit"><meta property="og:locale" content="hi_IN">
+<meta property="og:title" content="{E(title)}"><meta property="og:description" content="{E(desc)}"><meta property="og:url" content="{canon}"><meta property="og:image" content="{SITE}/assets/logo.jpg">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="{prefix}assets/favicon.png">
+{FONTS}
+<style>{CSS}</style>
+{lds}
+</head>
+<body>
+{header(cur, prefix)}
+{body}
+{footer(prefix)}
+</body>
+</html>'''
+
+def crumbs(items, prefix=""):
+    h = '<div class="crumb" role="navigation" aria-label="ब्रेडक्रम्ब">' + ' › '.join((f'<a href="{prefix}{u}">{E(t)}</a>' if u else E(t)) for t,u in items) + '</div>'
+    j = {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":i+1,"name":t,"item":SITE+"/"+(u if u and u!="index.html" else "")} for i,(t,u) in enumerate(items) if u is not None or i==len(items)-1]}
+    return h, j
+
+def badge(st):
+    t,c,b = STATUS[st]; return f'<span class="badge" style="color:{c};background:{b}">{t}</span>'
+
+def vcard(v, prefix=""):
+    return f'<a class="vc" data-s="{v["status"]}" href="{prefix}naukri/{v["slug"]}.html">{badge(v["status"])}<b>{E(v["title"])}</b><span class="k">{E(v["key"])}</span><span class="o">{E(v["org"])}</span></a>'
+
+os.makedirs(OUT+"/naukri", exist_ok=True)
+
+# ---------- vacancy pages ----------
+for v in VACANCIES:
+    p = "../"
+    ch, cj = crumbs([("होम","index.html"),("सरकारी नौकरी","sarkari-naukri.html"),(v["short"],None)], p)
+    dates = "".join(f"<tr><th>{E(a)}</th><td>{E(b)}</td></tr>" for a,b in v["dates"])
+    det = "".join(f"<tr><th>{E(a)}</th><td>{E(b)}</td></tr>" for a,b in [("भर्ती संस्था",v["org"]),("विज्ञापन",v["advt"]),("पद / परीक्षा",v["posts"])]+v["details"])
+    ours = "".join(f'<a href="{u}">{E(t)} <span>→</span></a>' for t,u in v["ours"])
+    others = "".join(vcard(o, p) for o in VACANCIES if o["slug"]!=v["slug"])[:6000]
+    last = v["dates"][-1][1]
+    faqs = [(f'{v["short"]} की आधिकारिक वेबसाइट कौन-सी है?', f'आधिकारिक वेबसाइट {v["official_name"]} है। आवेदन, एडमिट कार्ड और परिणाम वहीं से लें।'),
+            (f'{v["short"]} की अभी क्या स्थिति है?', f'{STATUS[v["status"]][0]} — {v["key"]}। ({UPDATED_HI} तक की जानकारी)')]
+    faqs += [(f'{a} कब है?', b) for a,b in v["dates"][-2:]]
+    faq_html = "".join(f"<details><summary>{E(q)}</summary><p>{E(a)}</p></details>" for q,a in faqs)
+    faq_ld = {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":q,"acceptedAnswer":{"@type":"Answer","text":a}} for q,a in faqs]}
+    art = {"@context":"https://schema.org","@type":"Article","headline":v["title"],"inLanguage":"hi","datePublished":UPDATED,"dateModified":UPDATED,"author":{"@type":"Organization","name":"Target with Ankit"},"publisher":{"@type":"Organization","name":"Target with Ankit","logo":{"@type":"ImageObject","url":SITE+"/assets/logo.jpg"}},"mainEntityOfPage":f"{SITE}/naukri/{v['slug']}.html"}
+    body = f'''<div class="hero-in"><div class="wrap">{ch}
+<h1>{E(v["title"])}</h1>
+<p class="lead">{E(v["summary"])}</p>
+<div class="meta">{badge(v["status"])}<span>{E(v["key"])}</span><span>· अपडेट: {UPDATED_HI}</span></div></div></div>
+<main class="wrap">
+<h2>महत्वपूर्ण तिथियाँ</h2><table><tbody>{dates}</tbody></table>
+<h2>भर्ती का विवरण</h2><table><tbody>{det}</tbody></table>
+<h2>आवेदन / अपडेट कैसे देखें</h2>
+<ol class="steps"><li>आधिकारिक वेबसाइट <b>{E(v["official_name"])}</b> खोलें।</li><li>जहाँ आवश्यक हो, वन टाइम रजिस्ट्रेशन (OTR) / पंजीकरण पूरा करें।</li><li>संबंधित भर्ती का विस्तृत विज्ञापन (PDF) पूरा पढ़ें — योग्यता, आयु व शुल्क वहीं दिए होते हैं।</li><li>लॉगिन करके फ़ॉर्म भरें, फोटो-हस्ताक्षर अपलोड करें और शुल्क जमा करें।</li><li>जमा किए गए फ़ॉर्म का प्रिंट / PDF सुरक्षित रखें।</li></ol>
+<h2>महत्वपूर्ण लिंक</h2>
+<div class="links"><a class="off" href="{v["official"]}" rel="nofollow">आधिकारिक वेबसाइट: {E(v["official_name"])} <span>→</span></a>{ours}</div>
+<div class="note"><b>ध्यान दें:</b> यह जानकारी आधिकारिक अधिसूचना व विश्वसनीय समाचार स्रोतों के आधार पर हमारी टीम ने अपने शब्दों में तैयार की है ({UPDATED_HI} तक)। तिथियाँ बदल सकती हैं — आवेदन से पहले आधिकारिक वेबसाइट पर ज़रूर मिलान करें। स्रोत: <a href="{v["source"][1]}" rel="nofollow">{E(v["source"][0])}</a></div>
+<h2>अक्सर पूछे जाने वाले प्रश्न</h2>{faq_html}
+<h2>अन्य भर्तियाँ</h2><div class="cards">{others}</div>
+<p style="margin-top:28px"><a class="btn b-navy" href="../sarkari-naukri.html">सभी भर्तियाँ देखें →</a></p>
+</main>'''
+    title = f'{v["short"]}: {v["key"]} — तिथियाँ, पद, आधिकारिक लिंक | Target with Ankit'
+    desc = f'{v["title"]} — {v["key"]}। महत्वपूर्ण तिथियाँ, पद, योग्यता और आधिकारिक लिंक हिंदी में। अपडेट {UPDATED_HI}।'
+    open(f'{OUT}/naukri/{v["slug"]}.html','w').write(page(f'naukri/{v["slug"]}.html', title, desc, body, [cj, art, faq_ld], "sarkari-naukri.html", p,
+        search=f'Hindi job-notification page from Target with Ankit about {v["slug"]}: status, important dates table, recruitment details, how to apply, official and course links, FAQs. Light coaching-site design like a government job notice.'))
+
+# ---------- sarkari naukri list ----------
+ch, cj = crumbs([("होम","index.html"),("सरकारी नौकरी",None)])
+cards = "".join(vcard(v) for v in VACANCIES)
+rows = "".join(f'<tr><td><a href="naukri/{v["slug"]}.html"><b>{E(v["short"])}</b></a></td><td>{badge(v["status"])}</td><td>{E(v["key"])}</td></tr>' for v in VACANCIES)
+body = f'''<div class="hero-in"><div class="wrap">{ch}<h1>सरकारी नौकरी 2026 — ताज़ा भर्ती सूचनाएँ</h1>
+<p class="lead">शिक्षक भर्ती, UP पुलिस, UPSSSC, UPPSC और सैनिक स्कूल प्रवेश की चल रही भर्तियाँ — तिथियाँ, पद और आधिकारिक लिंक एक जगह, आसान हिंदी में।</p>
+<div class="meta"><span>अपडेट: {UPDATED_HI}</span></div></div></div>
+<main class="wrap">
+<div class="tabs" id="ftabs" role="group" aria-label="स्थिति से छाँटें"><button type="button" data-f="all" aria-pressed="true">सभी</button><button type="button" data-f="open" aria-pressed="false">आवेदन जारी</button><button type="button" data-f="exam" aria-pressed="false">परीक्षा जल्द</button><button type="button" data-f="closed" aria-pressed="false">आवेदन बंद</button></div>
+<div class="cards" id="vlist">{cards}</div>
+<h2>एक नज़र में</h2><table><thead><tr><th style="width:auto">भर्ती</th><th style="width:auto">स्थिति</th><th style="width:auto">मुख्य तिथि</th></tr></thead><tbody>{rows}</tbody></table>
+<div class="note">सारी जानकारी आधिकारिक अधिसूचनाओं व विश्वसनीय समाचार स्रोतों पर आधारित है और हमारी टीम द्वारा अपने शब्दों में लिखी गई है। आवेदन से पहले संबंधित आयोग की आधिकारिक वेबसाइट पर तिथियाँ अवश्य जाँचें।</div>
+</main>
+<script>{{const t=document.getElementById('ftabs');t.addEventListener('click',e=>{{const b=e.target.closest('button');if(!b)return;t.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));document.querySelectorAll('#vlist .vc').forEach(c=>c.hidden=!(b.dataset.f==='all'||c.dataset.s===b.dataset.f))}})}}</script>'''
+il = {"@context":"https://schema.org","@type":"ItemList","itemListElement":[{"@type":"ListItem","position":i+1,"url":f"{SITE}/naukri/{v['slug']}.html","name":v["title"]} for i,v in enumerate(VACANCIES)]}
+open(OUT+"/sarkari-naukri.html","w").write(page("sarkari-naukri.html","सरकारी नौकरी 2026: UPTET, UP Police SI, UP TGT, PGT, SUPER TET, UPSSSC भर्ती | Target with Ankit",
+  f"चल रही सरकारी भर्तियाँ 2026 — UPTET 2026, UP Police SI 1668 पद, UP TGT, UP PGT, SUPER TET, UPSSSC, UPPSC RO/ARO, सैनिक स्कूल AISSEE 2027। तिथियाँ व आधिकारिक लिंक। अपडेट {UPDATED_HI}।",
+  body,[cj,il],"sarkari-naukri.html",search="Hindi government job notifications list from Target with Ankit: filter by status (applications open, exam soon, closed), cards linking to each recruitment page and a summary table. Light coaching-site design like a sarkari naukri board."))
+
+# ---------- current affairs (new) ----------
+import ca_build
+CA_BAND, CA_URLS = ca_build.build(OUT, SITE, APP, UPDATED, UPDATED_HI, page, crumbs, ld)
+from ca_data import CA as CAN
+CAN_ORDER = sorted(CAN, key=lambda x: x[1], reverse=True)
+
+# ---------- PYQ ----------
+ch, cj = crumbs([("होम","index.html"),("PYQ / पिछले प्रश्न-पत्र",None)])
+up = "".join(f'<h3 style="margin:18px 0 8px">{E(lvl)}</h3><div class="links">'+"".join(f'<a href="{APP}/test-series/20-up-tet-previous-paper">UPTET {E(d)} <span>हल करें →</span></a>' for d in ds)+'</div>' for lvl,ds in PYQ_UPTET)
+ft = "".join(f'<a href="{APP}/test-series/{i}-{s}">{E(t)} <span>फ्री →</span></a>' for i,s,t,_ in FREE_TESTS)
+of = "".join(f'<a href="{u}" rel="nofollow">{E(t)} <span>↗</span></a>' for t,u in OFFICIAL)
+body = f'''<div class="hero-in"><div class="wrap">{ch}<h1>PYQ — पिछले वर्ष के प्रश्न-पत्र (Previous Year Papers)</h1>
+<p class="lead">UPTET 2011 से 2022 तक के असली प्रश्न-पत्र ऑनलाइन टेस्ट के रूप में हल करें, साथ में SUPER TET, UP SI, SSC GD, UPSSSC, UPPSC RO/ARO की फ्री टेस्ट सीरीज़।</p>
+<div class="meta"><span>अपडेट: {UPDATED_HI}</span><span>· सभी टेस्ट Target with Ankit ऐप पर</span></div></div></div>
+<main class="wrap">
+<h2>UPTET पिछले वर्ष के प्रश्न-पत्र (2011–2022)</h2>
+<p class="lead" style="font-size:16px">हर पेपर समय-सीमा के साथ असली परीक्षा की तरह ऑनलाइन हल करें — परिणाम और समाधान तुरंत।</p>{up}
+<h2>फ्री टेस्ट सीरीज़ व पिछले पेपर पर आधारित मॉक</h2><div class="links">{ft}</div>
+<h2>आधिकारिक वेबसाइटें — प्रश्न-पत्र व उत्तर कुंजी</h2>
+<p class="lead" style="font-size:16px">कई आयोग परीक्षा के बाद उत्तर कुंजी (आंसर की) और कभी-कभी प्रश्न-पुस्तिका अपनी वेबसाइट पर जारी करते हैं।</p>
+<div class="links">{of}</div>
+<div class="note">जल्द ही यहाँ परीक्षा-वार PYQ की PDF भी जोड़ी जाएँगी।</div>
+</main>'''
+open(OUT+"/pyq.html","w").write(page("pyq.html","UPTET Previous Year Paper (2011–2022) व PYQ फ्री टेस्ट | Target with Ankit",
+  "UPTET पिछले वर्ष के प्रश्न-पत्र 2011 से 2022 तक (पेपर 1 व 2) ऑनलाइन हल करें। SUPER TET, UP SI, SSC GD, UPSSSC, UPPSC RO/ARO फ्री टेस्ट सीरीज़ और आधिकारिक आंसर की लिंक।",
+  body,[cj],"pyq.html",search="Hindi previous-year question papers page from Target with Ankit: UPTET papers 2011-2022 by level linking to online tests, free test series links, and official commission websites for answer keys. Light coaching-site design."))
+
+# ---------- home page injection ----------
+idx = open(os.path.join(ROOT, "src", "index.html"), encoding="utf-8").read()
+def chip(v): return f'<li><a href="naukri/{v["slug"]}.html"><b>{E(v["short"])}</b><span>{E(v["key"])}</span></a></li>'
+cols = [("open","आवेदन जारी","#0f8a4b"),("exam","आगामी परीक्षा","#1E6FB8"),("closed","आवेदन बंद / परिणाम प्रतीक्षित","#a15c00")]
+board = "".join(f'<div class="nbc"><h3 style="--c:{c}"><i></i>{t}</h3><ul>'+"".join(chip(v) for v in VACANCIES if v["status"]==s)+'</ul></div>' for s,t,c in cols)
+NOTIF = f'''<!--NOTIF-START-->
+<style>
+.notif{{background:#fff;padding:22px 0 24px;border-bottom:1px solid var(--line)}}
+.nhead{{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:6px 16px;margin-bottom:14px}}
+.nhead h2{{font-size:clamp(28px,3.2vw,38px)}}.nhead span{{font-size:14px;color:var(--mute)}}.nhead a{{font-weight:800;color:var(--red)}}
+.nb{{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}}
+.nbc{{background:var(--peach);border-radius:18px;padding:14px 14px 10px}}.nbc:nth-child(2){{background:var(--sky)}}.nbc:nth-child(3){{background:var(--cream)}}
+.nbc h3{{display:flex;align-items:center;gap:8px;font-size:18px;font-weight:800;color:var(--navy);margin:0 0 8px}}.nbc h3 i{{width:10px;height:10px;border-radius:50%;background:var(--c);box-shadow:0 0 0 4px #fff}}
+.nbc ul{{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}}
+.nbc a{{display:flex;flex-direction:column;background:#fff;border-radius:12px;padding:9px 12px;line-height:1.3;box-shadow:0 6px 14px -12px rgba(19,49,92,.6)}}
+.nbc a:hover b{{color:var(--red)}}.nbc b{{color:var(--navy);font-size:16px}}.nbc a span{{font-size:14px;color:var(--mute);font-weight:600}}
+@media(max-width:860px){{.nb{{grid-template-columns:1fr}}}}
+</style>
+<section class="notif" aria-labelledby="nh"><div class="wrap">
+<div class="nhead"><h2 id="nh">ताज़ा भर्ती सूचनाएँ</h2><span>अपडेट: {UPDATED_HI} · <a href="sarkari-naukri.html">सभी भर्तियाँ देखें →</a></span></div>
+<div class="nb">{board}</div></div></section>
+<!--NOTIF-END-->'''
+UPD = f'''<!--UPD-START-->
+<section class="band" id="updates"><div class="wrap">
+  <span class="eyebrow">हर दिन नया</span><h2>करंट अफेयर्स व PYQ</h2><p class="sub">परीक्षा के लिए ज़रूरी ख़बरें और पिछले वर्षों के असली प्रश्न-पत्र — मुफ़्त।</p>
+  <div class="ups">
+    <div class="up" style="background:var(--sky)"><h3>करंट अफेयर्स — LIVE</h3><ul>{"".join(f'<li><a href="ca/{x[0]}.html">{E(x[3])}</a></li>' for x in CAN_ORDER[:5])}</ul><a class="btn b-navy" href="current-affairs.html">सभी ख़बरें + क्विज़ →</a></div>
+    <div class="up" style="background:var(--pink)"><h3>PYQ / पिछले प्रश्न-पत्र</h3><p>UPTET 2011–2022 के 18 असली प्रश्न-पत्र ऑनलाइन टेस्ट के रूप में, साथ में SUPER TET, UP SI, SSC GD, UPSSSC की फ्री टेस्ट सीरीज़।</p><a class="btn b-red" href="pyq.html">PYQ देखें →</a></div>
+    <div class="up" style="background:var(--cream)"><h3>सरकारी नौकरी अलर्ट</h3><ul>{"".join(f'<li><a href="naukri/{v["slug"]}.html">{E(v["short"])} — {E(v["key"])}</a></li>' for v in VACANCIES[:4])}</ul><a class="btn b-navy" href="sarkari-naukri.html">सभी भर्तियाँ →</a></div>
+  </div>
+</div></section>
+<!--UPD-END-->'''
+if "<!--NOTIF-START-->" in idx:
+    idx = re.sub(r"<!--NOTIF-START-->.*?<!--NOTIF-END-->", lambda m: NOTIF, idx, flags=re.S)
+else:
+    idx = idx.replace('<section class="hero" id="top"', NOTIF + '\n<section class="hero" id="top"', 1)
+if "<!--UPD-START-->" in idx:
+    idx = re.sub(r"<!--UPD-START-->.*?<!--UPD-END-->", lambda m: UPD, idx, flags=re.S)
+else:
+    idx = re.sub(r'<style>\n\.ups\{.*?</section>\n', lambda m: m.group(0).split('<section')[0] + UPD + "\n", idx, count=1, flags=re.S)
+# ticker: static notification items first
+TICK = "".join(f'<li><a href="naukri/{v["slug"]}.html">{E(v["short"])} — <b>{E(v["key"])}</b></a></li>' for v in VACANCIES if v["status"]!="closed")
+idx = re.sub(r'<ul id="tick">.*?</ul>', '<ul id="tick">'+TICK+'</ul>', idx, count=1, flags=re.S)
+idx = idx.replace('<span class="lab">नए बैच</span>','<span class="lab">ताज़ा सूचना</span>')
+
+if "<!--CA-START-->" in idx:
+    idx = re.sub(r"<!--CA-START-->.*?<!--CA-END-->", lambda m: CA_BAND, idx, flags=re.S)
+else:
+    idx = idx.replace("<!--NOTIF-START-->", CA_BAND + "\n<!--NOTIF-START-->", 1)
+from ca_build import bubble as _bub
+BUB = "<!--BUB-START-->" + _bub("") + "<!--BUB-END-->"
+if "<!--BUB-START-->" in idx:
+    idx = re.sub(r"<!--BUB-START-->.*?<!--BUB-END-->", lambda m: BUB, idx, flags=re.S)
+else:
+    idx = idx.replace('<a class="wa"', BUB + '\n<a class="wa"', 1)
+
+CATID={"शिक्षक भर्ती":16,"प्रतियोगी":17,"सैनिक स्कूल":20,"विशेष":18}
+_c = ",\n".join("["+",".join([str(int(c["id"])), json.dumps(c["slug"],ensure_ascii=False), json.dumps(c["name"],ensure_ascii=False), str(CATID.get(c["category"],17)), str(int(c["price"])), "1" if c.get("new") else "0"])+"]" for c in COURSES if not c.get("hidden"))
+_t = ",\n".join("["+",".join([str(int(t["id"])), json.dumps(t["slug"],ensure_ascii=False), json.dumps(t["name"],ensure_ascii=False), str(int(t["price"])), json.dumps("g" if t.get("teacher","").startswith("Gargi") else "a")])+"]" for t in TESTS if not t.get("hidden"))
+idx = re.sub(r"const courses=\[.*?\n\];", lambda m: "const courses=[\n"+_c+"\n];", idx, count=1, flags=re.S)
+idx = re.sub(r"const tests=\[.*?\n\];", lambda m: "const tests=[\n"+_t+"\n];", idx, count=1, flags=re.S)
+# home SEO head
+if 'rel="canonical"' not in idx:
+    head_add = f'''<link rel="canonical" href="{SITE}/">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Target with Ankit"><meta property="og:locale" content="hi_IN">
+<meta property="og:title" content="Target with Ankit — UPTET, SUPER TET, UP Police, UPSSSC, सैनिक स्कूल की तैयारी"><meta property="og:description" content="शिक्षक भर्ती, UP प्रतियोगी परीक्षाएँ और सैनिक स्कूल — बैच, टेस्ट सीरीज़, PYQ, करंट अफेयर्स और ताज़ा भर्ती सूचनाएँ।"><meta property="og:url" content="{SITE}/"><meta property="og:image" content="{SITE}/assets/logo.jpg">
+<meta name="twitter:card" content="summary">
+{ld(ORG_LD)}{ld({"@context":"https://schema.org","@type":"WebSite","name":"Target with Ankit","url":SITE+"/","inLanguage":"hi"})}
+'''
+    idx = idx.replace('<link rel="icon" href="assets/favicon.png">', head_add + '<link rel="icon" href="assets/favicon.png">', 1)
+idx = re.sub(r"<title>.*?</title>", "<title>Target with Ankit — UPTET, SUPER TET, UP TGT, UP Police, UPSSSC, सैनिक स्कूल की ऑनलाइन तैयारी</title>", idx, count=1)
+idx = re.sub(r'<meta name="description" content="[^"]*">', '<meta name="description" content="Target with Ankit (TWA) — UPTET, SUPER TET, MP TET, UP TGT, UPSSSC, UPSI, UP Police और सैनिक स्कूल की हिंदी में ऑनलाइन तैयारी। बैच, टेस्ट सीरीज़, फ्री मॉक टेस्ट, PYQ, करंट अफेयर्स और ताज़ा सरकारी भर्ती सूचनाएँ।">', idx, count=1)
+# home nav
+NAVH = '''<nav id="nav">
+    <a href="current-affairs.html">करंट अफेयर्स <span class="ldot"></span></a>
+    <a href="#courses">बैच / कोर्स</a>
+    <a href="#tests">टेस्ट सीरीज़</a>
+    <a href="sarkari-naukri.html">सरकारी नौकरी</a>
+    <a href="pyq.html">PYQ / पिछले पेपर</a>
+    <a href="https://app.targetwithankit.com/previous-year">फ्री टेस्ट</a>
+    <a class="login" href="https://app.targetwithankit.com/">लॉगिन / साइन अप</a>
+  </nav>'''
+idx = re.sub(r'<nav id="nav">.*?</nav>', NAVH, idx, count=1, flags=re.S)
+if '.ldot{' not in idx:
+    idx = idx.replace('</head>', '<style>.ldot{display:inline-block;width:8px;height:8px;border-radius:50%;background:#D7193A;margin-left:4px;vertical-align:middle;animation:ldp 1s infinite}@keyframes ldp{50%{opacity:.2}}</style></head>',1)
+open(OUT+"/index.html","w",encoding="utf-8").write(idx)
+open(OUT+"/CNAME","w").write("targetwithankit.com\n")
+
+
+# ---------- admin guide page ----------
+ADM = f'''<div class="hero-in"><div class="wrap"><h1>एडमिन पैनल</h1>
+<p class="lead">वेबसाइट की सारी सामग्री — करंट अफेयर्स, भर्ती सूचनाएँ, बैच, टेस्ट सीरीज़, क्विज़ और PYQ — यहीं से बदलें। कोडिंग की ज़रूरत नहीं।</p></div></div>
+<main class="wrap" style="max-width:860px">
+<p style="margin-top:24px"><a class="btn b-red" href="https://app.pagescms.org" rel="nofollow">एडमिन पैनल खोलें →</a></p>
+<h2>कैसे इस्तेमाल करें</h2>
+<ol class="steps">
+<li>ऊपर के बटन से एडमिन पैनल खोलें और <b>GitHub</b> खाते से लॉगिन करें।</li>
+<li>अपनी वेबसाइट की रिपॉज़िटरी चुनें।</li>
+<li>बाईं ओर विषय चुनें — <b>करंट अफेयर्स</b>, <b>सरकारी नौकरी / भर्ती सूचनाएँ</b>, <b>बैच / कोर्स</b>, <b>टेस्ट सीरीज़</b>, <b>क्विज़</b> या <b>PYQ</b>।</li>
+<li>नई ख़बर के लिए “Add” दबाएँ; पुरानी बदलने के लिए उस पर क्लिक करें।</li>
+<li>“Save” दबाएँ — 2–3 मिनट में वेबसाइट अपने आप अपडेट हो जाएगी।</li>
+</ol>
+<div class="note">किसी ख़बर या भर्ती को हटाए बिना छिपाना हो तो “वेबसाइट से छिपाएँ” पर टिक करें।</div>
+</main>'''
+_adm = page("admin.html", "एडमिन पैनल | Target with Ankit", "Target with Ankit वेबसाइट का एडमिन पैनल।", ADM, [], "", "", search="Admin guide page for the Target with Ankit website with a button to open the content admin panel and Hindi steps.")
+_adm = _adm.replace('<meta name="robots" content="index,follow,max-image-preview:large">','<meta name="robots" content="noindex,nofollow">')
+open(OUT+"/admin.html","w",encoding="utf-8").write(_adm)
+
+# ---------- sitemap / robots ----------
+urls = [("",1.0,"daily"),("sarkari-naukri.html",0.9,"daily"),("current-affairs.html",0.9,"daily"),("pyq.html",0.8,"weekly")]+[(f"naukri/{v['slug']}.html",0.8,"daily") for v in VACANCIES]+[(u,0.7,"weekly") for u in CA_URLS]
+sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "".join(f"  <url><loc>{SITE}/{u}</loc><lastmod>{UPDATED}</lastmod><changefreq>{f}</changefreq><priority>{p}</priority></url>\n" for u,p,f in urls) + "</urlset>\n"
+open(OUT+"/sitemap.xml","w").write(sm)
+open(OUT+"/robots.txt","w").write(f"User-agent: *\nAllow: /\nDisallow: /admin.html\n\nSitemap: {SITE}/sitemap.xml\n")
+print("built", len(VACANCIES), "vacancy pages")

@@ -1,0 +1,198 @@
+# Target with Ankit — एडमिन पैनल (Pages CMS) की सेटिंग
+# यहाँ से आप वेबसाइट की सारी सामग्री बिना कोडिंग बदल सकते हैं।
+media:
+  input: uploads
+  output: /uploads
+
+content:
+  - name: ca
+    label: करंट अफेयर्स
+    type: collection
+    path: data/ca
+    filename: "{primary}.json"
+    view:
+      fields: [title, date, category]
+      default:
+        sort: date
+        order: desc
+    fields:
+      - name: slug
+        label: पहचान (अंग्रेज़ी में, छोटे अक्षर, जैसे rbi-repo-rate-dec)
+        type: string
+        required: true
+      - name: date
+        label: तारीख़
+        type: date
+        required: true
+      - name: category
+        label: विषय
+        type: select
+        required: true
+        options:
+          values:
+            - राष्ट्रीय
+            - अंतरराष्ट्रीय
+            - अर्थव्यवस्था व बैंकिंग
+            - योजना व पहल
+            - नियुक्ति
+            - पुरस्कार
+            - रक्षा
+            - विज्ञान व तकनीक
+            - खेल
+            - रिपोर्ट व सूचकांक
+            - पर्यावरण
+            - स्वास्थ्य
+            - शिक्षा
+            - राज्य
+            - पुस्तकें
+            - महत्वपूर्ण दिवस
+            - निधन
+      - name: title
+        label: एक लाइन की मुख्य ख़बर
+        type: string
+        required: true
+      - name: points
+        label: परीक्षा के पॉइंट्स (6–7 पॉइंट)
+        type: string
+        list: true
+        required: true
+      - name: priority
+        label: क्रम (बड़ा नंबर = ऊपर दिखेगी)
+        type: number
+      - name: hidden
+        label: वेबसाइट से छिपाएँ
+        type: boolean
+
+  - name: vacancies
+    label: सरकारी नौकरी / भर्ती सूचनाएँ
+    type: collection
+    path: data/vacancies
+    filename: "{primary}.json"
+    view:
+      fields: [short, status, key]
+    fields:
+      - name: slug
+        label: पहचान (अंग्रेज़ी में, जैसे uptet-2026)
+        type: string
+        required: true
+      - name: status
+        label: स्थिति
+        type: select
+        required: true
+        options:
+          values:
+            - { value: open, label: "आवेदन जारी" }
+            - { value: exam, label: "परीक्षा जल्द" }
+            - { value: closed, label: "आवेदन बंद / परिणाम प्रतीक्षित" }
+      - { name: short, label: "छोटा नाम (जैसे UPTET 2026)", type: string, required: true }
+      - { name: title, label: पूरा शीर्षक, type: string, required: true }
+      - { name: key, label: "मुख्य बात (जैसे अंतिम तिथि 23 दिसंबर 2026)", type: string, required: true }
+      - { name: org, label: भर्ती संस्था, type: string }
+      - { name: advt, label: विज्ञापन संख्या, type: string }
+      - { name: posts, label: पद / परीक्षा, type: string }
+      - { name: summary, label: सारांश, type: text }
+      - name: dates
+        label: महत्वपूर्ण तिथियाँ
+        type: object
+        list: true
+        fields:
+          - { name: label, label: कार्यक्रम, type: string }
+          - { name: value, label: तिथि, type: string }
+      - name: details
+        label: भर्ती का विवरण
+        type: object
+        list: true
+        fields:
+          - { name: label, label: विषय, type: string }
+          - { name: value, label: जानकारी, type: string }
+      - { name: official, label: "आधिकारिक वेबसाइट (पूरा लिंक)", type: string }
+      - { name: official_name, label: "आधिकारिक वेबसाइट (दिखाने का नाम)", type: string }
+      - name: ours
+        label: हमारे बैच / टेस्ट के लिंक
+        type: object
+        list: true
+        fields:
+          - { name: title, label: नाम, type: string }
+          - { name: url, label: लिंक, type: string }
+      - { name: source_name, label: "जानकारी का स्रोत (नाम)", type: string }
+      - { name: source_url, label: "जानकारी का स्रोत (लिंक)", type: string }
+      - { name: order, label: "क्रम (छोटा नंबर = पहले)", type: number }
+      - { name: hidden, label: वेबसाइट से छिपाएँ, type: boolean }
+
+  - name: courses
+    label: होम पेज — बैच / कोर्स
+    type: file
+    path: data/courses.json
+    list: true
+    fields:
+      - { name: id, label: "Appx कोर्स ID (लिंक का नंबर)", type: number, required: true }
+      - { name: slug, label: "Appx लिंक का बाकी हिस्सा", type: string, required: true }
+      - { name: name, label: बैच का नाम, type: string, required: true }
+      - name: category
+        label: श्रेणी
+        type: select
+        options:
+          values: [शिक्षक भर्ती, प्रतियोगी, सैनिक स्कूल, विशेष]
+      - { name: price, label: "कीमत (₹)", type: number }
+      - { name: new, label: "‘नया’ का निशान", type: boolean }
+      - { name: hidden, label: छिपाएँ, type: boolean }
+
+  - name: tests
+    label: होम पेज — टेस्ट सीरीज़
+    type: file
+    path: data/tests.json
+    list: true
+    fields:
+      - { name: id, label: "Appx टेस्ट सीरीज़ ID", type: number, required: true }
+      - { name: slug, label: "Appx लिंक का बाकी हिस्सा", type: string, required: true }
+      - { name: name, label: नाम, type: string, required: true }
+      - { name: price, label: "कीमत (₹)", type: number }
+      - name: teacher
+        label: फोटो किसकी दिखे
+        type: select
+        options:
+          values: ["Ankit Sir", "Gargi Ma'am"]
+      - { name: hidden, label: छिपाएँ, type: boolean }
+
+  - name: quiz
+    label: करंट अफेयर्स क्विज़
+    type: file
+    path: data/quiz.json
+    list: true
+    fields:
+      - { name: q, label: प्रश्न, type: string, required: true }
+      - { name: options, label: "विकल्प (4)", type: string, list: true }
+      - { name: answer, label: "सही विकल्प का नंबर (पहला = 0, दूसरा = 1, तीसरा = 2, चौथा = 3)", type: number }
+
+  - name: pyq
+    label: PYQ / पिछले प्रश्न-पत्र
+    type: file
+    path: data/pyq.json
+    fields:
+      - name: uptet_papers
+        label: UPTET पेपर
+        type: object
+        list: true
+        fields:
+          - { name: level, label: स्तर, type: string }
+          - { name: dates, label: परीक्षा तिथियाँ, type: string, list: true }
+      - name: free_tests
+        label: फ्री टेस्ट सीरीज़
+        type: object
+        list: true
+        fields:
+          - { name: id, label: Appx ID, type: number }
+          - { name: slug, label: Appx लिंक, type: string }
+          - { name: name, label: नाम, type: string }
+          - name: teacher
+            label: शिक्षक
+            type: select
+            options:
+              values: ["Ankit Sir", "Gargi Ma'am"]
+      - name: official
+        label: आधिकारिक वेबसाइटें
+        type: object
+        list: true
+        fields:
+          - { name: name, label: नाम, type: string }
+          - { name: url, label: लिंक, type: string }

@@ -1,0 +1,50 @@
+{
+  "slug": "ctet-december-2026",
+  "status": "exam",
+  "short": "CTET 2026 (दिसंबर)",
+  "title": "CTET 2026 — 22वीं केंद्रीय शिक्षक पात्रता परीक्षा",
+  "key": "परीक्षा 12–13 दिसंबर 2026",
+  "org": "केंद्रीय माध्यमिक शिक्षा बोर्ड (CBSE)",
+  "advt": "22वाँ CTET",
+  "posts": "पात्रता परीक्षा — पेपर 1 (कक्षा 1–5) व पेपर 2 (कक्षा 6–8)",
+  "summary": "CBSE ने 22वीं केंद्रीय शिक्षक पात्रता परीक्षा (CTET) के एडमिट कार्ड 9 दिसंबर 2026 को जारी कर दिए हैं। परीक्षा 12 और 13 दिसंबर 2026 को दो पालियों में होगी — सुबह पेपर 2 और दोपहर में पेपर 1। एडमिट कार्ड ctet.nic.in से डाउनलोड करें।",
+  "dates": [
+    {
+      "label": "एडमिट कार्ड जारी",
+      "value": "9 दिसंबर 2026"
+    },
+    {
+      "label": "परीक्षा तिथि",
+      "value": "12 और 13 दिसंबर 2026"
+    },
+    {
+      "label": "पालियाँ",
+      "value": "सुबह: पेपर 2, दोपहर: पेपर 1"
+    }
+  ],
+  "details": [
+    {
+      "label": "परीक्षा",
+      "value": "केंद्रीय शिक्षक पात्रता परीक्षा (CTET) — 22वाँ संस्करण"
+    },
+    {
+      "label": "आयोजक",
+      "value": "CBSE"
+    },
+    {
+      "label": "एडमिट कार्ड",
+      "value": "ctet.nic.in पर"
+    }
+  ],
+  "official": "https://ctet.nic.in",
+  "official_name": "ctet.nic.in",
+  "ours": [
+    {
+      "title": "CTET फ्री टेस्ट सीरीज़",
+      "url": "https://app.targetwithankit.com/test-series/76-ctet-sep-2026"
+    }
+  ],
+  "source_name": "Adda247",
+  "source_url": "https://adda247.com/teaching-jobs-exam/ctet-admit-card-2026-out",
+  "order": 2
+}

@@ -1,0 +1,54 @@
+{
+  "slug": "up-tgt-2026",
+  "status": "exam",
+  "short": "UP TGT 2026",
+  "title": "UP TGT भर्ती 2026 — 17,735 पद",
+  "key": "परीक्षा 23–24 दिसंबर 2026",
+  "org": "उत्तर प्रदेश शिक्षा सेवा चयन आयोग (UPESSC), प्रयागराज",
+  "advt": "विज्ञापन संख्या 07/2026",
+  "posts": "17,735 सहायक अध्यापक (TGT) पद — 16,193 बालक व 1,542 बालिका विद्यालय",
+  "summary": "UPESSC ने अशासकीय सहायता प्राप्त माध्यमिक विद्यालयों में सहायक अध्यापक (TGT) के 17,735 पदों के लिए विज्ञापन संख्या 07/2026 जारी किया है। लिखित परीक्षा 23 और 24 दिसंबर 2026 को निर्धारित है। आवेदन वन टाइम रजिस्ट्रेशन (OTR) के माध्यम से हुए हैं; एडमिट कार्ड व परीक्षा शहर की सूचना आयोग की वेबसाइट पर देखें।",
+  "dates": [
+    {
+      "label": "लिखित परीक्षा",
+      "value": "23 और 24 दिसंबर 2026"
+    },
+    {
+      "label": "एडमिट कार्ड",
+      "value": "आयोग की वेबसाइट पर (परीक्षा से पहले)"
+    }
+  ],
+  "details": [
+    {
+      "label": "कुल पद",
+      "value": "17,735"
+    },
+    {
+      "label": "बालक विद्यालय",
+      "value": "16,193"
+    },
+    {
+      "label": "बालिका विद्यालय",
+      "value": "1,542"
+    },
+    {
+      "label": "वेतनमान",
+      "value": "पे मैट्रिक्स लेवल-7"
+    }
+  ],
+  "official": "https://upessc.up.gov.in",
+  "official_name": "upessc.up.gov.in",
+  "ours": [
+    {
+      "title": "UP TGT 2026 टेस्ट सीरीज़",
+      "url": "https://app.targetwithankit.com/test-series/85-up-tgt-2026"
+    },
+    {
+      "title": "LT Grade TGT टेस्ट सीरीज़",
+      "url": "https://app.targetwithankit.com/test-series/48-lt-grade-tgt-2025"
+    }
+  ],
+  "source_name": "PW समाचार",
+  "source_url": "https://www.pw.live/teaching/exams/up-tgt-exam-date-2026",
+  "order": 4
+}

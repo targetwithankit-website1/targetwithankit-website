@@ -1,0 +1,72 @@
+[
+  {
+    "id": 92,
+    "slug": "sainik-school-entrance-exam-2027-class-6th",
+    "name": "सैनिक स्कूल प्रवेश परीक्षा 2027 (कक्षा 6)",
+    "price": 199,
+    "teacher": "Ankit Sir"
+  },
+  {
+    "id": 85,
+    "slug": "up-tgt-2026",
+    "name": "UP TGT 2026",
+    "price": 199,
+    "teacher": "Gargi Ma'am"
+  },
+  {
+    "id": 78,
+    "slug": "super-tet-2026-topic-wise-mock",
+    "name": "SUPER TET 2026 टॉपिक-वाइज़ मॉक",
+    "price": 199,
+    "teacher": "Gargi Ma'am"
+  },
+  {
+    "id": 48,
+    "slug": "lt-grade-tgt-2025",
+    "name": "LT Grade TGT 2025",
+    "price": 199,
+    "teacher": "Gargi Ma'am"
+  },
+  {
+    "id": 86,
+    "slug": "dsssb-tgt-2026-domestic-science",
+    "name": "DSSSB TGT 2026 (गृह विज्ञान)",
+    "price": 99,
+    "teacher": "Gargi Ma'am"
+  },
+  {
+    "id": 70,
+    "slug": "upsssc-pharmacist-564",
+    "name": "UPSSSC फार्मासिस्ट 564",
+    "price": 299,
+    "teacher": "Ankit Sir"
+  },
+  {
+    "id": 68,
+    "slug": "up-tet-2026-paper-1-2",
+    "name": "UP TET 2026 पेपर 1 व 2",
+    "price": 49,
+    "teacher": "Gargi Ma'am"
+  },
+  {
+    "id": 59,
+    "slug": "up-police-constable-pac-ssf-jail-warden-2026",
+    "name": "UP Police कांस्टेबल (PAC, SSF, जेल वार्डर) 2026",
+    "price": 49,
+    "teacher": "Ankit Sir"
+  },
+  {
+    "id": 79,
+    "slug": "upsssc-lower-pcs-2026",
+    "name": "UPSSSC लोअर PCS 2026",
+    "price": 99,
+    "teacher": "Ankit Sir"
+  },
+  {
+    "id": 39,
+    "slug": "anm-2025-topic-wise-100-tests",
+    "name": "ANM 2025 टॉपिक-वाइज़ 100 टेस्ट",
+    "price": 399,
+    "teacher": "Ankit Sir"
+  }
+]

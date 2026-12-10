@@ -1,0 +1,128 @@
+{
+  "uptet_papers": [
+    {
+      "level": "पेपर 1 (कक्षा 1–5)",
+      "dates": [
+        "13 नवंबर 2011",
+        "27 जून 2013",
+        "23 फरवरी 2014",
+        "2 फरवरी 2016",
+        "19 दिसंबर 2016",
+        "15 अक्टूबर 2017",
+        "18 नवंबर 2018",
+        "20 जनवरी 2020",
+        "28 नवंबर 2021",
+        "23 जनवरी 2022"
+      ]
+    },
+    {
+      "level": "पेपर 2 (कक्षा 6–8)",
+      "dates": [
+        "13 नवंबर 2011",
+        "27 जून 2013",
+        "23 फरवरी 2014",
+        "2 फरवरी 2016",
+        "19 दिसंबर 2016",
+        "15 अक्टूबर 2017",
+        "18 नवंबर 2018",
+        "8 जनवरी 2020"
+      ]
+    }
+  ],
+  "free_tests": [
+    {
+      "id": 20,
+      "slug": "up-tet-previous-paper",
+      "name": "UP TET पिछले वर्ष के प्रश्न-पत्र",
+      "teacher": "Gargi Ma'am"
+    },
+    {
+      "id": 84,
+      "slug": "super-tet-2026-6-8th-junior",
+      "name": "SUPER TET 2026 (कक्षा 6–8 जूनियर)",
+      "teacher": "Gargi Ma'am"
+    },
+    {
+      "id": 76,
+      "slug": "ctet-sep-2026",
+      "name": "CTET सितंबर 2026",
+      "teacher": "Gargi Ma'am"
+    },
+    {
+      "id": 91,
+      "slug": "up-si-2027",
+      "name": "UP SI 2027",
+      "teacher": "Ankit Sir"
+    },
+    {
+      "id": 93,
+      "slug": "ssc-gd-2027",
+      "name": "SSC GD 2027",
+      "teacher": "Ankit Sir"
+    },
+    {
+      "id": 89,
+      "slug": "upsssc-vdo-vpo-2026",
+      "name": "UPSSSC VDO / VPO 2026",
+      "teacher": "Ankit Sir"
+    },
+    {
+      "id": 88,
+      "slug": "uppsc-ro-aro-2026",
+      "name": "UPPSC RO / ARO 2026",
+      "teacher": "Ankit Sir"
+    },
+    {
+      "id": 66,
+      "slug": "up-police-computer-operator-2026",
+      "name": "UP Police कंप्यूटर ऑपरेटर 2026",
+      "teacher": "Ankit Sir"
+    },
+    {
+      "id": 61,
+      "slug": "upsssc-mukhya-sevika-2026",
+      "name": "UPSSSC मुख्य सेविका 2026",
+      "teacher": "Ankit Sir"
+    },
+    {
+      "id": 74,
+      "slug": "subject-wise-mock-tests",
+      "name": "विषयवार मॉक टेस्ट",
+      "teacher": "Ankit Sir"
+    }
+  ],
+  "official": [
+    {
+      "name": "UPESSC (UPTET, SUPER TET, TGT, PGT)",
+      "url": "https://upessc.up.gov.in"
+    },
+    {
+      "name": "UPSSSC",
+      "url": "https://upsssc.gov.in"
+    },
+    {
+      "name": "UP पुलिस भर्ती बोर्ड (UPPRPB)",
+      "url": "https://uppbpb.gov.in"
+    },
+    {
+      "name": "UPPSC",
+      "url": "https://uppsc.up.nic.in"
+    },
+    {
+      "name": "सैनिक स्कूल AISSEE (NTA)",
+      "url": "https://exams.nta.nic.in/sainik-school-society/"
+    },
+    {
+      "name": "CTET (CBSE)",
+      "url": "https://ctet.nic.in"
+    },
+    {
+      "name": "MP कर्मचारी चयन मंडल (MP TET)",
+      "url": "https://esb.mp.gov.in"
+    },
+    {
+      "name": "कर्मचारी चयन आयोग (SSC)",
+      "url": "https://ssc.gov.in"
+    }
+  ]
+}
