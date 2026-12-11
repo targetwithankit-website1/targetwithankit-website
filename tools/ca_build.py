@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 """Current-affairs pages: landing (one-line list, LIVE, filters, quiz) + one detail page per news + bubble/home band."""
 import json, os, re, html
-from ca_data import CA, QUIZ, CATS, IMG
+from ca_data import CA, QUIZ, CATS, IMG, DETAIL
 
 E = html.escape
 MON = dict(zip(["01","02","03","04","05","06","07","08","09","10","11","12"],["जनवरी","फरवरी","मार्च","अप्रैल","मई","जून","जुलाई","अगस्त","सितंबर","अक्टूबर","नवंबर","दिसंबर"]))
@@ -58,10 +58,13 @@ def build(OUT, SITE, APP, UPDATED, UPDATED_HI, page, crumbs, ld):
         prev_ = order[i-1] if i>0 else None; next_ = order[i+1] if i+1<len(order) else None
         same = [x for x in order if x[1]==d and x[0]!=slug][:8]
         pts_html = "".join(f'<li><span>{j+1}</span><p>{E(t)}</p></li>' for j,t in enumerate(pts))
+        _dt = DETAIL.get(slug, "")
+        detail_html = ('<section class="dtl"><h2>विस्तृत जानकारी</h2>' + "".join(f"<p>{E(par.strip())}</p>" for par in _dt.split("\n") if par.strip()) + '</section>') if _dt else ''
         same_html = "".join(f'<a href="{x[0]}.html"><em>{E(x[2])}</em>{E(x[3])}</a>' for x in same)
         nav = (f'<a class="pn" href="{prev_[0]}.html">← पिछली ख़बर<br><b>{E(prev_[3])}</b></a>' if prev_ else '<span></span>') + \
               (f'<a class="pn r" href="{next_[0]}.html">अगली ख़बर →<br><b>{E(next_[3])}</b></a>' if next_ else '<span></span>')
         css = """<style>.live{display:inline-flex;align-items:center;gap:5px;background:#D7193A;color:#fff;font-weight:800;font-size:12px;border-radius:6px;padding:1px 8px}.live::before{content:"";width:7px;height:7px;border-radius:50%;background:#fff;animation:lv 1s infinite}@keyframes lv{50%{opacity:.25}}
+.dtl{background:#fff;border:1px solid var(--line);border-left:5px solid var(--navy);border-radius:14px;padding:4px 20px 8px;margin:18px 0 6px}.dtl h2{margin-top:14px}.dtl p{font-size:18px;line-height:1.75;margin:10px 0}
 .tagc{display:inline-block;font-size:13px;font-weight:800;background:var(--sky);color:var(--navy);border-radius:6px;padding:2px 10px}
 .pts{list-style:none;padding:0;margin:8px 0 0;display:grid;gap:10px}.pts li{display:flex;gap:14px;align-items:flex-start;background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 16px}
 .pts span{flex:none;width:30px;height:30px;border-radius:50%;background:var(--red);color:#fff;display:grid;place-items:center;font-weight:800;font-size:15px}.pts p{margin:2px 0 0;font-size:18px;line-height:1.5}
@@ -73,7 +76,8 @@ def build(OUT, SITE, APP, UPDATED, UPDATED_HI, page, crumbs, ld):
 <div class="meta" style="margin-top:6px">{live}<span class="tagc">{E(cat)}</span><span>{hdate(d)}</span></div>
 <h1 style="margin-top:12px;font-size:clamp(32px,4.4vw,50px)">{E(title)}</h1></div></div>
 <main class="wrap" style="max-width:900px">{figure(slug, cat, p)}
-<h2>परीक्षा के लिए मुख्य बिंदु</h2><ol class="pts">{pts_html}</ol>
+{detail_html}
+<h2>परीक्षा के लिए महत्वपूर्ण बिंदु <small style="font-size:.55em;color:var(--mute);font-family:inherit">(शॉर्ट नोट्स)</small></h2><ol class="pts">{pts_html}</ol>
 <div class="pnav">{nav}</div>
 {('<h2>इसी दिन की अन्य ख़बरें</h2><div class="same">'+same_html+'</div>') if same else ''}
 <div class="ctab"><b>इस ख़बर से जुड़े प्रश्न हल करें</b><a class="btn b-red" href="../current-affairs.html#quiz">करंट अफेयर्स क्विज़ →</a></div>

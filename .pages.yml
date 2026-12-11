@@ -51,6 +51,9 @@ content:
         label: एक लाइन की मुख्य ख़बर
         type: string
         required: true
+      - name: detail
+        label: "विस्तृत जानकारी (2–3 पैराग्राफ़; नया पैराग्राफ़ = नई लाइन)"
+        type: text
       - name: points
         label: परीक्षा के पॉइंट्स (6–7 पॉइंट)
         type: string

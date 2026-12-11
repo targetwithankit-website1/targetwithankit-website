@@ -5,10 +5,13 @@ N="राष्ट्रीय"; I="अंतरराष्ट्रीय"; EC
 CATS=[N,I,EC,SC,AP,AW,DF,ST,SP,RP,EN,HL,ED,SN,BK,DAY,OB]
 _items=[]
 IMG={}
+DETAIL={}
 for f in glob.glob(os.path.join(ROOT,"data","ca","*.json")):
     x=json.load(open(f,encoding="utf-8"))
     if x.get("hidden"): continue
     slug=x.get("slug") or os.path.splitext(os.path.basename(f))[0]
+    if str(x.get("detail") or "").strip():
+        DETAIL[slug]=str(x["detail"]).strip()
     if str(x.get("image") or "").strip():
         IMG[slug]=(str(x["image"]).strip(), str(x.get("image_credit") or "").strip(), str(x.get("image_link") or "").strip())
     _items.append((float(x.get("priority") or 0), slug, str(x["date"])[:10], x["category"], x["title"], [str(p) for p in (x.get("points") or []) if str(p).strip()]))
