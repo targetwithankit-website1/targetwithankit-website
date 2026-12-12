@@ -489,6 +489,8 @@ const cUrl=c=>`${A}/courses/${c[0]}-${c[1]}`;
 /* ticker */
 const tItems=courses.map(c=>`<li><a href="${esc(cUrl(c))}">${esc(c[2])} — <b>${rs(c[4])}</b></a></li>`).join('');
 const tk=document.getElementById('tick'),tb=tk.innerHTML+tItems;tk.innerHTML=tb+tb;
+/* स्पीड: लगभग 55 पिक्सेल प्रति सेकंड — सूचनाएँ बढ़ने पर भी रफ़्तार एक जैसी रहेगी */
+requestAnimationFrame(()=>{tk.style.animationDuration=Math.max(40,Math.round(tk.scrollWidth/2/55))+'s'});
 
 /* courses */
 const grid=document.getElementById('courseGrid'),tabs=document.getElementById('tabs');
