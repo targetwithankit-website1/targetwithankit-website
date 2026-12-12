@@ -207,7 +207,43 @@ def ilinks_quick(v):
     b+=f'<a href="{E(v["official"])}" target="_blank" rel="nofollow noopener">आधिकारिक वेबसाइट</a><a href="#links">सभी लिंक ↓</a>'
     return f'<div class="qk">{b}</div>'
 
+# ---------- JobPosting (Google for Jobs) ----------
+_HM={'जनवरी':1,'फरवरी':2,'फ़रवरी':2,'मार्च':3,'अप्रैल':4,'मई':5,'जून':6,'जुलाई':7,'अगस्त':8,'सितंबर':9,'सितम्बर':9,'अक्टूबर':10,'नवंबर':11,'नवम्बर':11,'दिसंबर':12,'दिसम्बर':12}
+def _hidate(t):
+    m = re.search(r'(\d{1,2})\s+(' + '|'.join(_HM) + r')\s+(\d{4})', str(t or ''))
+    return f"{m.group(3)}-{_HM[m.group(2)]:02d}-{int(m.group(1)):02d}" if m else None
+def _vdates(v):
+    ds = [((d.get('label',''), _hidate(d.get('value'))) if isinstance(d, dict) else (str(d[0]), _hidate(d[1]))) for d in v.get('dates', [])]
+    posted = next((x for l, x in ds if x and re.search('शुरू|अधिसूचना|विज्ञप्ति|जारी', l)), None) or next((x for l, x in ds if x), None)
+    last = next((x for l, x in ds if x and 'अंतिम' in l), None)
+    return posted, last
+_NOJOB = re.compile(r'tet|net-|aissee|jnv|calendar|ctet|exam-calendar', re.I)
+def jobposting(v):
+    if v.get('status') not in ('open', 'upcoming') or _NOJOB.search(v['slug']) or v.get('job') is False: return None
+    posted, last = _vdates(v)
+    if not posted or not last or last < posted: return None
+    up = bool(re.search(r'उत्तर प्रदेश|\bUP\b|U\.P\.', (v.get('org','') + ' ' + v['title'])))
+    loc = {"@type": "Place", "address": {"@type": "PostalAddress", "addressRegion": "Uttar Pradesh" if up else "", "addressCountry": "IN"}}
+    if not up: loc["address"].pop("addressRegion")
+    desc = f"<p>{E(v.get('summary') or v['title'])}</p><p><b>पद:</b> {E(v.get('posts',''))}</p><ul>" + "".join(f"<li>{E(d['label'] if isinstance(d, dict) else d[0])}: {E(d['value'] if isinstance(d, dict) else d[1])}</li>" for d in v.get('dates', [])) + "</ul>" + "".join(f"<p><b>{E(d[0])}:</b> {E(d[1])}</p>" for d in v.get('details', []) if isinstance(d, (list, tuple)) and len(d) == 2)
+    jp = {"@context": "https://schema.org", "@type": "JobPosting", "title": v.get('short') or v['title'], "description": desc,
+          "datePosted": posted, "validThrough": last + "T23:59:59+05:30", "employmentType": "INTERN" if 'apprentice' in v['slug'] else "FULL_TIME",
+          "hiringOrganization": {"@type": "Organization", "name": v.get('org') or v.get('official_name') or 'Government of India', **({"sameAs": v['official']} if v.get('official') else {})},
+          "jobLocation": loc, "applicantLocationRequirements": {"@type": "Country", "name": "India"}, "directApply": False,
+          "identifier": {"@type": "PropertyValue", "name": v.get('org') or 'TWA', "value": v.get('advt') or v['slug']}, "url": f"{SITE}/naukri/{v['slug']}.html"}
+    n = re.search(r'([\d,]+)\s*पद', v.get('posts', '') or '')
+    if n:
+        try: jp["totalJobOpenings"] = int(n.group(1).replace(',', ''))
+        except ValueError: pass
+    return jp
+
 # ---------- vacancy pages ----------
+import glob as _gg
+_GREL = {}
+for _f in _gg.glob(os.path.join(ROOT, "data", "guides", "*.json")):
+    _x = json.load(open(_f, encoding="utf-8"))
+    if _x.get("hidden"): continue
+    for _s in _x.get("vacancies", []): _GREL.setdefault(_s, []).append((_x["slug"], _x["title"]))
 for v in VACANCIES:
     p = "../"
     _cc = v.get("cat") if v.get("cat") in VCAT else None
@@ -223,7 +259,7 @@ for v in VACANCIES:
     faqs += [(f'{a} कब है?', b) for a,b in v["dates"][-2:]]
     faq_html = "".join(f"<details><summary>{E(q)}</summary><p>{E(a)}</p></details>" for q,a in faqs)
     faq_ld = {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":q,"acceptedAnswer":{"@type":"Answer","text":a}} for q,a in faqs]}
-    art = {"@context":"https://schema.org","@type":"Article","headline":v["title"],"inLanguage":"hi","datePublished":UPDATED,"dateModified":UPDATED,"author":{"@type":"Organization","name":"Target with Ankit"},"publisher":{"@type":"Organization","name":"Target with Ankit","logo":{"@type":"ImageObject","url":SITE+"/assets/logo.jpg"}},"mainEntityOfPage":f"{SITE}/naukri/{v['slug']}.html"}
+    art = {"@context":"https://schema.org","@type":"Article","headline":v["title"],"inLanguage":"hi","datePublished":(_vdates(v)[0] or UPDATED),"dateModified":UPDATED,"author":{"@type":"Organization","name":"Target with Ankit"},"publisher":{"@type":"Organization","name":"Target with Ankit","logo":{"@type":"ImageObject","url":SITE+"/assets/logo.jpg"}},"mainEntityOfPage":f"{SITE}/naukri/{v['slug']}.html"}
     body = f'''<div class="hero-in"><div class="wrap">{ch}
 <h1>{E(v["title"])}</h1>
 <p class="lead">{E(v["summary"])}</p>
@@ -234,6 +270,7 @@ for v in VACANCIES:
 <h2>भर्ती का विवरण</h2><table><tbody>{det}</tbody></table>
 <h2>आवेदन / अपडेट कैसे देखें</h2>
 <ol class="steps"><li>आधिकारिक वेबसाइट <b>{E(v["official_name"])}</b> खोलें।</li><li>जहाँ आवश्यक हो, वन टाइम रजिस्ट्रेशन (OTR) / पंजीकरण पूरा करें।</li><li>संबंधित भर्ती का विस्तृत विज्ञापन (PDF) पूरा पढ़ें — योग्यता, आयु व शुल्क वहीं दिए होते हैं।</li><li>लॉगिन करके फ़ॉर्म भरें, फोटो-हस्ताक्षर अपलोड करें और शुल्क जमा करें।</li><li>जमा किए गए फ़ॉर्म का प्रिंट / PDF सुरक्षित रखें।</li></ol>
+{('<h2>सिलेबस व परीक्षा पैटर्न</h2><div class="links">' + "".join(f'<a href="{p}guide/{gs}.html">{E(gt)} <span>→</span></a>' for gs, gt in _GREL.get(v["slug"], [])) + '</div>') if _GREL.get(v["slug"]) else ''}
 {('<h2>हमारी तैयारी (बैच / टेस्ट)</h2><div class="links">'+ours+'</div>') if ours else ''}
 <div class="note"><b>ध्यान दें:</b> यह जानकारी आधिकारिक अधिसूचना व विश्वसनीय समाचार स्रोतों के आधार पर हमारी टीम ने अपने शब्दों में तैयार की है ({UPDATED_HI} तक)। तिथियाँ बदल सकती हैं — आवेदन से पहले आधिकारिक वेबसाइट पर ज़रूर मिलान करें।</div>
 <h2>अक्सर पूछे जाने वाले प्रश्न</h2>{faq_html}
@@ -242,7 +279,7 @@ for v in VACANCIES:
 </main>'''
     title = f'{v["short"]}: {v["key"]} — तिथियाँ, पद, आधिकारिक लिंक | Target with Ankit'
     desc = f'{v["title"]} — {v["key"]}। महत्वपूर्ण तिथियाँ, पद, योग्यता और आधिकारिक लिंक हिंदी में। अपडेट {UPDATED_HI}।'
-    open(f'{OUT}/naukri/{v["slug"]}.html','w').write(page(f'naukri/{v["slug"]}.html', title, desc, body, [cj, art, faq_ld], "sarkari-naukri.html", p,
+    open(f'{OUT}/naukri/{v["slug"]}.html','w').write(page(f'naukri/{v["slug"]}.html', title, desc, body, [cj, art, faq_ld] + ([jobposting(v)] if jobposting(v) else []), "sarkari-naukri.html", p,
         search=f'Hindi job-notification page from Target with Ankit about {v["slug"]}: status, important dates table, recruitment details, how to apply, official and course links, FAQs. Light coaching-site design like a government job notice.'))
 
 # ---------- sarkari naukri hub, category & stage pages ----------
