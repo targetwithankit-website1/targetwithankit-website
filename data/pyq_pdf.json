@@ -1,0 +1,475 @@
+{
+ "sets": [
+  {
+   "slug": "ctet-previous-year-paper-pdf",
+   "exam": "CTET",
+   "title": "CTET Previous Year Question Paper PDF — पेपर 1 व पेपर 2 (CBSE आधिकारिक)",
+   "intro": "CTET के पिछले वर्षों के असली प्रश्न-पत्र, सीधे CBSE की आधिकारिक वेबसाइट से। हिंदी-अंग्रेज़ी (मुख्य) प्रश्न-पुस्तिका की PDF एक क्लिक में खुलती है; 2021 के बाद के सत्रों के सेट-वार पेपर CBSE के आधिकारिक पेज पर हैं।",
+   "source": "केंद्रीय माध्यमिक शिक्षा बोर्ड (CBSE) — ctet.nic.in",
+   "official": "https://ctet.nic.in/archive/",
+   "groups": [
+    {
+     "heading": "सीधी PDF — हिंदी/अंग्रेज़ी मुख्य प्रश्न-पुस्तिका",
+     "items": [
+      {
+       "label": "CTET जनवरी 2021 — पेपर 1 (कक्षा 1–5)",
+       "url": "https://cdnbbsr.s3waas.gov.in/s3443dec3062d0286986e21dc0631734c9/uploads/2022/04/2022040421.pdf"
+      },
+      {
+       "label": "CTET जनवरी 2021 — पेपर 2 (कक्षा 6–8)",
+       "url": "https://cdnbbsr.s3waas.gov.in/s3443dec3062d0286986e21dc0631734c9/uploads/2022/04/2022040422.pdf"
+      },
+      {
+       "label": "CTET दिसंबर 2019 — पेपर 1",
+       "url": "https://cdnbbsr.s3waas.gov.in/s3443dec3062d0286986e21dc0631734c9/uploads/2022/03/2022033031.pdf"
+      },
+      {
+       "label": "CTET दिसंबर 2019 — पेपर 2",
+       "url": "https://cdnbbsr.s3waas.gov.in/s3443dec3062d0286986e21dc0631734c9/uploads/2022/03/2022033063.pdf"
+      },
+      {
+       "label": "CTET जुलाई 2019 — पेपर 1",
+       "url": "https://cdnbbsr.s3waas.gov.in/s3443dec3062d0286986e21dc0631734c9/uploads/2022/03/2022032965-2.pdf"
+      },
+      {
+       "label": "CTET जुलाई 2019 — पेपर 2",
+       "url": "https://cdnbbsr.s3waas.gov.in/s3443dec3062d0286986e21dc0631734c9/uploads/2022/03/2022033054.pdf"
+      },
+      {
+       "label": "CTET दिसंबर 2018 — पेपर 1",
+       "url": "https://cdnbbsr.s3waas.gov.in/s3443dec3062d0286986e21dc0631734c9/uploads/2022/03/2022032958.pdf"
+      },
+      {
+       "label": "CTET दिसंबर 2018 — पेपर 2",
+       "url": "https://cdnbbsr.s3waas.gov.in/s3443dec3062d0286986e21dc0631734c9/uploads/2022/03/2022032932.pdf"
+      }
+     ]
+    },
+    {
+     "heading": "सेट-वार प्रश्न-पत्र — CBSE का आधिकारिक पेज",
+     "items": [
+      {
+       "label": "CTET फरवरी 2026 (7, 8 फरवरी व 1 मार्च)",
+       "url": "https://ctet.nic.in/question-paper-feb-2026/"
+      },
+      {
+       "label": "CTET दिसंबर 2024",
+       "url": "https://ctet.nic.in/question-paper-dec-2024/"
+      },
+      {
+       "label": "CTET जुलाई 2024",
+       "url": "https://ctet.nic.in/question-paper-july-2024/"
+      },
+      {
+       "label": "CTET जनवरी 2024",
+       "url": "https://ctet.nic.in/question-paper-january-2024/"
+      },
+      {
+       "label": "CTET अगस्त 2023",
+       "url": "https://ctet.nic.in/question-paper-august-2023/"
+      },
+      {
+       "label": "CTET दिसंबर 2022",
+       "url": "https://ctet.nic.in/question-paper-december-2022/"
+      },
+      {
+       "label": "CTET दिसंबर 2021",
+       "url": "https://ctet.nic.in/question-paper-december-2021/"
+      }
+     ]
+    }
+   ],
+   "faqs": [
+    {
+     "q": "CTET का पिछले साल का पेपर PDF कहाँ से डाउनलोड करें?",
+     "a": "CBSE की आधिकारिक वेबसाइट ctet.nic.in के Archive में; इस पेज पर हर सत्र का सीधा लिंक दिया है।"
+    },
+    {
+     "q": "CTET में कितने प्रश्न आते हैं?",
+     "a": "हर पेपर में 150 प्रश्न, 150 अंक; समय 2 घंटे 30 मिनट; नेगेटिव मार्किंग नहीं।"
+    }
+   ]
+  },
+  {
+   "slug": "uptet-previous-year-paper-pdf",
+   "exam": "UPTET",
+   "title": "UPTET Previous Year Question Paper PDF — प्राथमिक व उच्च प्राथमिक (आधिकारिक)",
+   "intro": "UPTET 2021 (परीक्षा 23 जनवरी 2022) की असली प्रश्न-पुस्तिकाएँ, सीधे उत्तर प्रदेश शिक्षा सेवा चयन आयोग (UPESSC) की वेबसाइट से। साथ में UPTET 2011–2022 के 18 पेपर ऑनलाइन टेस्ट के रूप में हल करें।",
+   "source": "उत्तर प्रदेश शिक्षा सेवा चयन आयोग (UPESSC)",
+   "official": "https://upessc.up.gov.in/Home/Booklet",
+   "groups": [
+    {
+     "heading": "सीधी PDF — UPTET 2021",
+     "items": [
+      {
+       "label": "UPTET 2021 — प्राथमिक स्तर (कक्षा 1–5), प्रथम पाली",
+       "url": "https://www.upessc.up.gov.in/syllabus/69f66f33-27da-4c89-a992-2f7990d08c2d.pdf"
+      },
+      {
+       "label": "UPTET 2021 — उच्च प्राथमिक स्तर (कक्षा 6–8), द्वितीय पाली",
+       "url": "https://www.upessc.up.gov.in/syllabus/09b4e827-eeed-4dc8-88e0-6685f43941b3.pdf"
+      }
+     ]
+    }
+   ],
+   "faqs": [
+    {
+     "q": "UPTET का पिछला प्रश्न-पत्र PDF कहाँ मिलेगा?",
+     "a": "UPESSC की वेबसाइट के Previous Question Paper सेक्शन में; इस पेज पर सीधा लिंक है।"
+    },
+    {
+     "q": "UPTET में कितने प्रश्न आते हैं?",
+     "a": "हर पेपर में 150 प्रश्न, 150 अंक; समय 2 घंटे 30 मिनट।"
+    }
+   ]
+  },
+  {
+   "slug": "up-tgt-previous-year-paper-pdf",
+   "exam": "UP TGT",
+   "title": "UP TGT Previous Year Question Paper PDF — 2021 व 2016, सभी विषय (आधिकारिक)",
+   "intro": "UP TGT (प्रशिक्षित स्नातक शिक्षक) परीक्षा 2021 और 2016 के विषयवार असली प्रश्न-पत्र, सीधे UPESSC की आधिकारिक वेबसाइट से — हिंदी, संस्कृत, अंग्रेज़ी, गणित, विज्ञान, सामाजिक विज्ञान समेत सभी विषय।",
+   "source": "उत्तर प्रदेश शिक्षा सेवा चयन आयोग (UPESSC)",
+   "official": "https://upessc.up.gov.in/Home/Booklet",
+   "groups": [
+    {
+     "heading": "UP TGT 2021 — विषयवार PDF",
+     "items": [
+      {
+       "label": "अंग्रेज़ी (English)",
+       "url": "https://www.upessc.up.gov.in/syllabus/407185fc-9c81-429e-a667-13f44a681324.pdf"
+      },
+      {
+       "label": "उर्दू (Urdu)",
+       "url": "https://www.upessc.up.gov.in/syllabus/cc98443e-9761-4b6f-8dac-99043b845e7d.pdf"
+      },
+      {
+       "label": "कला (Art)",
+       "url": "https://www.upessc.up.gov.in/syllabus/1665844c-4a8c-4607-984a-659fe5bc27cb.pdf"
+      },
+      {
+       "label": "कृषि (Agriculture)",
+       "url": "https://www.upessc.up.gov.in/syllabus/6a4cc2b4-9111-4fb4-9c2f-e4222e285445.pdf"
+      },
+      {
+       "label": "गणित (Mathematics)",
+       "url": "https://www.upessc.up.gov.in/syllabus/f897b988-b3ad-4e05-81d5-e5915488ea72.pdf"
+      },
+      {
+       "label": "गृह विज्ञान (Home Science)",
+       "url": "https://www.upessc.up.gov.in/syllabus/647b3937-1eae-451b-9365-abb76fb7a451.pdf"
+      },
+      {
+       "label": "जीव विज्ञान (Biology)",
+       "url": "https://www.upessc.up.gov.in/syllabus/b0202eff-521b-44ec-b676-448ea40e3a23.pdf"
+      },
+      {
+       "label": "वाणिज्य (Commerce)",
+       "url": "https://www.upessc.up.gov.in/syllabus/a02918d2-2627-4579-ae80-a0b2c9202c20.pdf"
+      },
+      {
+       "label": "विज्ञान (Science)",
+       "url": "https://www.upessc.up.gov.in/syllabus/b67af514-ef6e-4d7f-a5c7-f6e06d685977.pdf"
+      },
+      {
+       "label": "शारीरिक शिक्षा (Physical Education)",
+       "url": "https://www.upessc.up.gov.in/syllabus/19a66cf1-2e34-486f-8f06-e37401857edf.pdf"
+      },
+      {
+       "label": "संगीत गायन (Music Vocal)",
+       "url": "https://www.upessc.up.gov.in/syllabus/99aa1743-9782-4f28-a864-ca9f0c32591f.pdf"
+      },
+      {
+       "label": "संस्कृत (Sanskrit)",
+       "url": "https://www.upessc.up.gov.in/syllabus/ddd2b19f-7669-46ea-880a-b347369fd8de.pdf"
+      },
+      {
+       "label": "सामाजिक विज्ञान (Social Science)",
+       "url": "https://www.upessc.up.gov.in/syllabus/42a65aae-d1b0-4fe0-afce-3c8afd8d021e.pdf"
+      },
+      {
+       "label": "सिलाई (Sewing)",
+       "url": "https://www.upessc.up.gov.in/syllabus/482d8f9c-dabe-4c65-9bf3-c06a19d32081.pdf"
+      },
+      {
+       "label": "हिंदी (Hindi)",
+       "url": "https://www.upessc.up.gov.in/syllabus/1b89aac6-f9b4-4dcd-b0cf-1ccf2beb28f1.pdf"
+      }
+     ]
+    },
+    {
+     "heading": "UP TGT 2016 — विषयवार PDF",
+     "items": [
+      {
+       "label": "उर्दू (Urdu)",
+       "url": "https://www.upessc.up.gov.in/syllabus/45bed598-05a1-414d-b99b-14082cacd630.pdf"
+      },
+      {
+       "label": "कला (Art)",
+       "url": "https://www.upessc.up.gov.in/syllabus/bd906b13-1cfb-404d-811e-330109826b52.pdf"
+      },
+      {
+       "label": "कृषि (Agriculture)",
+       "url": "https://www.upessc.up.gov.in/syllabus/00c5e697-a913-4657-bcca-9ea577149bc7.pdf"
+      },
+      {
+       "label": "गणित (Mathematics)",
+       "url": "https://www.upessc.up.gov.in/syllabus/d90786e7-af5b-4128-8051-bcd11f055ac2.pdf"
+      },
+      {
+       "label": "गृह विज्ञान (Home Science)",
+       "url": "https://www.upessc.up.gov.in/syllabus/0b67d673-4418-4bf9-97d9-109fd63d373c.pdf"
+      },
+      {
+       "label": "बांग्ला (Bangla)",
+       "url": "https://www.upessc.up.gov.in/syllabus/148256b1-ad32-4c5f-8c5b-ed630b0f3f81.pdf"
+      },
+      {
+       "label": "वाणिज्य (Commerce)",
+       "url": "https://www.upessc.up.gov.in/syllabus/7571926b-3932-4052-bd2a-27040e67ce0d.pdf"
+      },
+      {
+       "label": "विज्ञान (Science)",
+       "url": "https://www.upessc.up.gov.in/syllabus/714171fa-a455-4b8a-b8a2-2e2d7f04337f.pdf"
+      },
+      {
+       "label": "शारीरिक शिक्षा (Physical Education)",
+       "url": "https://www.upessc.up.gov.in/syllabus/ce2c7cda-e54a-47af-903a-7a64246bb736.pdf"
+      },
+      {
+       "label": "संगीत गायन (Music Vocal)",
+       "url": "https://www.upessc.up.gov.in/syllabus/7dfbf3b1-5f44-4749-9678-e55cba2dd6ad.pdf"
+      },
+      {
+       "label": "संगीत वादन (Music Instrumental)",
+       "url": "https://www.upessc.up.gov.in/syllabus/324b03aa-daa1-4629-83bc-e2b5f4fb9819.pdf"
+      },
+      {
+       "label": "संस्कृत (Sanskrit)",
+       "url": "https://www.upessc.up.gov.in/syllabus/90023913-dcc8-4791-8a7c-e957b5dad682.pdf"
+      },
+      {
+       "label": "सामाजिक विज्ञान (Social Science)",
+       "url": "https://www.upessc.up.gov.in/syllabus/0a7fd8da-5e88-4b21-9049-35dbc83458bb.pdf"
+      },
+      {
+       "label": "सिलाई (Sewing)",
+       "url": "https://www.upessc.up.gov.in/syllabus/12fabe57-2330-41f0-a7be-3008a4fce97a.pdf"
+      },
+      {
+       "label": "हिंदी (Hindi)",
+       "url": "https://www.upessc.up.gov.in/syllabus/dd0aef0b-901b-49ac-b8c8-0a7ef6bb1691.pdf"
+      }
+     ]
+    }
+   ],
+   "faqs": [
+    {
+     "q": "UP TGT का पिछले साल का पेपर कहाँ मिलेगा?",
+     "a": "UPESSC की आधिकारिक वेबसाइट पर; इस पेज पर 2021 और 2016 के सभी विषयों के सीधे लिंक हैं।"
+    }
+   ]
+  },
+  {
+   "slug": "up-pgt-previous-year-paper-pdf",
+   "exam": "UP PGT",
+   "title": "UP PGT Previous Year Question Paper PDF — 2021 व 2016, सभी विषय (आधिकारिक)",
+   "intro": "UP PGT (प्रवक्ता) परीक्षा 2021 और 2016 के विषयवार असली प्रश्न-पत्र, सीधे UPESSC की आधिकारिक वेबसाइट से।",
+   "source": "उत्तर प्रदेश शिक्षा सेवा चयन आयोग (UPESSC)",
+   "official": "https://upessc.up.gov.in/Home/Booklet",
+   "groups": [
+    {
+     "heading": "UP PGT 2021 — विषयवार PDF",
+     "items": [
+      {
+       "label": "अंग्रेज़ी (English)",
+       "url": "https://www.upessc.up.gov.in/syllabus/ec5c6fb8-56d1-4bd9-aa31-a7c48f54081d.pdf"
+      },
+      {
+       "label": "अर्थशास्त्र (Economics)",
+       "url": "https://www.upessc.up.gov.in/syllabus/1d167b31-f106-4ba0-b869-31567f1496af.pdf"
+      },
+      {
+       "label": "इतिहास (History)",
+       "url": "https://www.upessc.up.gov.in/syllabus/8763e6ce-d82c-44e8-b0b6-90b61c9f33f7.pdf"
+      },
+      {
+       "label": "कला (Art)",
+       "url": "https://www.upessc.up.gov.in/syllabus/fef6a2ca-7fe5-4599-9e95-2a3b6e34056d.pdf"
+      },
+      {
+       "label": "कृषि (Agriculture)",
+       "url": "https://www.upessc.up.gov.in/syllabus/0846bcb0-3d61-4a6b-a506-b9ee54c9b763.pdf"
+      },
+      {
+       "label": "गणित (Mathematics)",
+       "url": "https://www.upessc.up.gov.in/syllabus/a3072bdc-c8fc-4cfb-997e-e74970a7d4f9.pdf"
+      },
+      {
+       "label": "गृह विज्ञान (Home Science)",
+       "url": "https://www.upessc.up.gov.in/syllabus/5392543c-b527-4b8c-9e47-5a66549c0e0a.pdf"
+      },
+      {
+       "label": "जीव विज्ञान (Biology)",
+       "url": "https://www.upessc.up.gov.in/syllabus/10cf726f-3343-497c-a230-70fa65027d3c.pdf"
+      },
+      {
+       "label": "तर्कशास्त्र (Logic)",
+       "url": "https://www.upessc.up.gov.in/syllabus/e3bbe52a-8838-46db-9b9b-71eb93c2175c.pdf"
+      },
+      {
+       "label": "नागरिक शास्त्र (Civics)",
+       "url": "https://www.upessc.up.gov.in/syllabus/e9175ad9-c4fa-4783-acb0-c530e7434c9c.pdf"
+      },
+      {
+       "label": "भूगोल (Geography)",
+       "url": "https://www.upessc.up.gov.in/syllabus/f09dc11c-4505-419d-b4ba-f87be78f9958.pdf"
+      },
+      {
+       "label": "भौतिक विज्ञान (Physics)",
+       "url": "https://www.upessc.up.gov.in/syllabus/b9d852ee-cddd-4a64-84cf-9aaa4b603274.pdf"
+      },
+      {
+       "label": "मनोविज्ञान (Psychology)",
+       "url": "https://www.upessc.up.gov.in/syllabus/88d102dc-ebdb-4828-a8e9-4e8522e4b938.pdf"
+      },
+      {
+       "label": "रसायन विज्ञान (Chemistry)",
+       "url": "https://www.upessc.up.gov.in/syllabus/0c9f93a4-7ade-47cd-a522-659d1616f226.pdf"
+      },
+      {
+       "label": "वाणिज्य (Commerce)",
+       "url": "https://www.upessc.up.gov.in/syllabus/bc26f05f-0e02-4f46-83bb-a362bd3eb842.pdf"
+      },
+      {
+       "label": "शारीरिक शिक्षा (Physical Education)",
+       "url": "https://www.upessc.up.gov.in/syllabus/643108df-a5de-4871-901e-81c6f16caaaf.pdf"
+      },
+      {
+       "label": "शिक्षाशास्त्र (Education)",
+       "url": "https://www.upessc.up.gov.in/syllabus/7d0df1d9-334a-4787-80cd-6f47e727291e.pdf"
+      },
+      {
+       "label": "संगीत गायन (Music Vocal)",
+       "url": "https://www.upessc.up.gov.in/syllabus/52850dc5-d876-4c9d-864a-e4bb16b5e8d2.pdf"
+      },
+      {
+       "label": "संगीत वादन (Music Instrumental)",
+       "url": "https://www.upessc.up.gov.in/syllabus/17ad501e-9ed7-4924-ab0d-5905d1054b0b.pdf"
+      },
+      {
+       "label": "संस्कृत (Sanskrit)",
+       "url": "https://www.upessc.up.gov.in/syllabus/25e018cf-6ec8-4e0b-b51d-b8034e71f217.pdf"
+      },
+      {
+       "label": "सैन्य विज्ञान (Military Science)",
+       "url": "https://www.upessc.up.gov.in/syllabus/97e989ae-323d-4865-a071-aceac56f1224.pdf"
+      },
+      {
+       "label": "हिंदी (Hindi)",
+       "url": "https://www.upessc.up.gov.in/syllabus/bae98cb4-aa19-4a58-ba59-2b00558de7dc.pdf"
+      }
+     ]
+    },
+    {
+     "heading": "UP PGT 2016 — विषयवार PDF",
+     "items": [
+      {
+       "label": "अंग्रेज़ी (English)",
+       "url": "https://www.upessc.up.gov.in/syllabus/82609407-9815-4136-b38f-a0b544f52134.pdf"
+      },
+      {
+       "label": "अर्थशास्त्र (Economics)",
+       "url": "https://www.upessc.up.gov.in/syllabus/3361d819-2add-4fce-8098-9cb3cea49163.pdf"
+      },
+      {
+       "label": "इतिहास (History)",
+       "url": "https://www.upessc.up.gov.in/syllabus/d19788b2-e7ae-43db-b020-740438f3d4a9.pdf"
+      },
+      {
+       "label": "उर्दू (Urdu)",
+       "url": "https://www.upessc.up.gov.in/syllabus/7fcdd2ac-53f8-4f1e-9235-9a822ab24607.pdf"
+      },
+      {
+       "label": "कला (Art)",
+       "url": "https://www.upessc.up.gov.in/syllabus/b6049941-fc21-4f84-ba1d-7d059a5d0252.pdf"
+      },
+      {
+       "label": "कृषि (Agriculture)",
+       "url": "https://www.upessc.up.gov.in/syllabus/da4c9ba1-5547-48cf-9709-ab8dd29e9387.pdf"
+      },
+      {
+       "label": "गणित (Mathematics)",
+       "url": "https://www.upessc.up.gov.in/syllabus/7372b0c0-5ffa-4a13-b366-218dbcf3dcaf.pdf"
+      },
+      {
+       "label": "गृह विज्ञान (Home Science)",
+       "url": "https://www.upessc.up.gov.in/syllabus/aef269c5-94f6-4395-ac8a-ec014c455bfb.pdf"
+      },
+      {
+       "label": "जीव विज्ञान (Biology)",
+       "url": "https://www.upessc.up.gov.in/syllabus/c8975d7a-7379-4138-830d-621834015c6d.pdf"
+      },
+      {
+       "label": "तर्कशास्त्र (Logic)",
+       "url": "https://www.upessc.up.gov.in/syllabus/01ef64e4-8c62-4922-8453-76f7047b9157.pdf"
+      },
+      {
+       "label": "नागरिक शास्त्र (Civics)",
+       "url": "https://www.upessc.up.gov.in/syllabus/08e02080-0b06-486d-8ace-df664ba7f7bb.pdf"
+      },
+      {
+       "label": "भूगोल (Geography)",
+       "url": "https://www.upessc.up.gov.in/syllabus/8a87fa42-3727-4435-babe-89d9af2693ba.pdf"
+      },
+      {
+       "label": "भौतिक विज्ञान (Physics)",
+       "url": "https://www.upessc.up.gov.in/syllabus/ae441eaa-dbf8-4331-a105-67bc9130b544.pdf"
+      },
+      {
+       "label": "रसायन विज्ञान (Chemistry)",
+       "url": "https://www.upessc.up.gov.in/syllabus/d7aac1f3-f74d-44b5-ad3d-623aaad0744b.pdf"
+      },
+      {
+       "label": "वाणिज्य (Commerce)",
+       "url": "https://www.upessc.up.gov.in/syllabus/392febf1-bd50-4871-ae31-29ee5b4c92ff.pdf"
+      },
+      {
+       "label": "शारीरिक शिक्षा (Physical Education)",
+       "url": "https://www.upessc.up.gov.in/syllabus/c0dc4154-85e1-454d-a357-36d8a6ad488b.pdf"
+      },
+      {
+       "label": "शिक्षाशास्त्र (Education)",
+       "url": "https://www.upessc.up.gov.in/syllabus/1219e0ff-418b-4a28-928a-828795d8c800.pdf"
+      },
+      {
+       "label": "संगीत वादन (Music Instrumental)",
+       "url": "https://www.upessc.up.gov.in/syllabus/1d4f20ab-eba6-44ce-b617-2af0a3e3bd3c.pdf"
+      },
+      {
+       "label": "संस्कृत (Sanskrit)",
+       "url": "https://www.upessc.up.gov.in/syllabus/05199210-d5ce-49dd-b651-1bfb950dd274.pdf"
+      },
+      {
+       "label": "समाजशास्त्र (Sociology)",
+       "url": "https://www.upessc.up.gov.in/syllabus/b4cd358e-26c2-4758-b715-e5eea6f84649.pdf"
+      },
+      {
+       "label": "सैन्य विज्ञान (Military Science)",
+       "url": "https://www.upessc.up.gov.in/syllabus/3aff87d0-bc26-462d-84f3-78de2d108088.pdf"
+      },
+      {
+       "label": "हिंदी (Hindi)",
+       "url": "https://www.upessc.up.gov.in/syllabus/11a37fc7-6ebf-47ca-8368-3cbf4b399b26.pdf"
+      }
+     ]
+    }
+   ],
+   "faqs": [
+    {
+     "q": "UP PGT का पिछले साल का पेपर कहाँ मिलेगा?",
+     "a": "UPESSC की आधिकारिक वेबसाइट पर; इस पेज पर 2021 और 2016 के सभी विषयों के सीधे लिंक हैं।"
+    }
+   ]
+  }
+ ]
+}

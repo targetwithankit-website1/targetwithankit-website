@@ -386,25 +386,59 @@ CA_BAND, CA_URLS = ca_build.build(OUT, SITE, APP, UPDATED, UPDATED_HI, page, cru
 from ca_data import CA as CAN
 CAN_ORDER = sorted(CAN, key=lambda x: x[1], reverse=True)
 
+# ---------- PYQ PDF (official) ----------
+PYQ_PDF = json.load(open(os.path.join(ROOT, "data", "pyq_pdf.json"), encoding="utf-8")).get("sets", [])
+PYQ_URLS = []
+os.makedirs(OUT + "/pyq", exist_ok=True)
+PCSS = """<style>.pdfl{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:10px;margin:10px 0 18px}
+.pdfl a{display:flex;align-items:center;gap:10px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:11px 14px;text-decoration:none;color:var(--navy);font-weight:700;line-height:1.3}
+.pdfl a:hover{border-color:var(--red);color:var(--red)}.pdfl a i{flex:none;background:#c62828;color:#fff;font:800 11px "Mukta",sans-serif;font-style:normal;border-radius:6px;padding:3px 6px}.pdfl a i.pg{background:var(--navy)}
+.pset{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px;margin:12px 0 20px}.pset a{display:block;background:linear-gradient(120deg,var(--peach),#fff);border:1px solid var(--line);border-radius:16px;padding:16px;text-decoration:none}
+.pset a b{display:block;color:var(--navy);font-size:20px}.pset a span{color:var(--mute);font-size:14px}.pset a:hover b{color:var(--red)}</style>"""
+def _pyq_items(items):
+    return '<div class="pdfl">' + "".join(f'<a href="{E(it["url"])}" target="_blank" rel="noopener"><i class="{"" if it["url"].lower().endswith(".pdf") else "pg"}">{"PDF" if it["url"].lower().endswith(".pdf") else "पेज"}</i>{E(it["label"])}</a>' for it in items) + '</div>'
+for st in PYQ_PDF:
+    p_ = "../"
+    ch_, cj_ = crumbs([("होम", "index.html"), ("PYQ", "pyq.html"), (st["exam"] + " PDF", None)], p_)
+    n_ = sum(1 for g in st["groups"] for it in g["items"] if it["url"].lower().endswith(".pdf"))
+    others_ = "".join(f'<a href="{o["slug"]}.html"><b>{E(o["exam"])} PYQ PDF</b><span>{E(o["source"])}</span></a>' for o in PYQ_PDF if o["slug"] != st["slug"])
+    faqs_ = st.get("faqs", [])
+    body_ = f'''{PCSS}<div class="hero-in"><div class="wrap">{ch_}<h1>{E(st["title"])}</h1><p class="lead">{E(st["intro"])}</p>
+<div class="meta"><span>स्रोत: {E(st["source"])}</span><span>· {n_} सीधी PDF</span><span>· अपडेट: {UPDATED_HI}</span></div></div></div>
+<main class="wrap">{"".join(f'<h2>{E(g["heading"])}</h2>' + _pyq_items(g["items"]) for g in st["groups"])}
+<p><a class="btn b-navy" href="{E(st["official"])}" target="_blank" rel="noopener">आधिकारिक वेबसाइट पर सभी प्रश्न-पत्र देखें →</a></p>
+<h2>ऑनलाइन हल करें</h2><div class="links"><a href="{APP}/previous-year">फ्री टेस्ट सीरीज़ — पिछले पेपर पर आधारित <span>→</span></a><a href="{APP}/test-series/20-up-tet-previous-paper">UPTET पिछले वर्ष के पेपर ऑनलाइन (2011–2022) <span>→</span></a></div>
+{('<h2>अक्सर पूछे जाने वाले प्रश्न</h2>' + "".join(f"<details><summary>{E(q['q'])}</summary><p>{E(q['a'])}</p></details>" for q in faqs_)) if faqs_ else ''}
+<h2>अन्य परीक्षाओं के पिछले प्रश्न-पत्र</h2><div class="pset">{others_}</div>
+<div class="note">सभी PDF संबंधित आयोग/बोर्ड की आधिकारिक वेबसाइट पर ही खुलती हैं — हम इन्हें बदलते या अपने नाम से नहीं लगाते। प्रश्न-पत्र का अधिकार संबंधित परीक्षा संस्था के पास है।</div></main>'''
+    lds_ = [cj_, {"@context": "https://schema.org", "@type": "ItemList", "name": st["title"], "itemListElement": [{"@type": "ListItem", "position": i + 1, "name": it["label"], "url": it["url"]} for i, it in enumerate([it for g in st["groups"] for it in g["items"]])]}]
+    if faqs_: lds_.append({"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": q["q"], "acceptedAnswer": {"@type": "Answer", "text": q["a"]}} for q in faqs_]})
+    open(f"{OUT}/pyq/{st['slug']}.html", "w", encoding="utf-8").write(page(f"pyq/{st['slug']}.html", st["title"] + " | Target with Ankit", st["intro"][:300], body_, lds_, "pyq.html", p_,
+        search=f"Hindi page listing official {st['exam']} previous year question paper PDF links from Target with Ankit, grouped by year and subject."))
+    PYQ_URLS.append((f"pyq/{st['slug']}.html", UPDATED, 0.85, "monthly"))
+PYQ_CARDS = PCSS + '<div class="pset">' + "".join(f'<a href="pyq/{st["slug"]}.html"><b>{E(st["exam"])} प्रश्न-पत्र PDF</b><span>{sum(1 for g in st["groups"] for it in g["items"] if it["url"].lower().endswith(".pdf"))} सीधी PDF · {E(st["source"])}</span></a>' for st in PYQ_PDF) + '<a href="https://app.targetwithankit.com/test-series/84-super-tet-2026-6-8th-junior"><b>SUPER TET</b><span>आयोग की साफ़ आधिकारिक PDF आते ही यहाँ जुड़ेगी — तब तक फ्री टेस्ट हल करें</span></a></div>'
+
 # ---------- PYQ ----------
 ch, cj = crumbs([("होम","index.html"),("PYQ / पिछले प्रश्न-पत्र",None)])
 up = "".join(f'<h3 style="margin:18px 0 8px">{E(lvl)}</h3><div class="links">'+"".join(f'<a href="{APP}/test-series/20-up-tet-previous-paper">UPTET {E(d)} <span>हल करें →</span></a>' for d in ds)+'</div>' for lvl,ds in PYQ_UPTET)
 ft = "".join(f'<a href="{APP}/test-series/{i}-{s}">{E(t)} <span>फ्री →</span></a>' for i,s,t,_ in FREE_TESTS)
 of = "".join(f'<a href="{u}" rel="nofollow">{E(t)} <span>↗</span></a>' for t,u in OFFICIAL)
 body = f'''<div class="hero-in"><div class="wrap">{ch}<h1>PYQ — पिछले वर्ष के प्रश्न-पत्र (Previous Year Papers)</h1>
-<p class="lead">UPTET 2011 से 2022 तक के असली प्रश्न-पत्र ऑनलाइन टेस्ट के रूप में हल करें, साथ में SUPER TET, UP SI, SSC GD, UPSSSC, UPPSC RO/ARO की फ्री टेस्ट सीरीज़।</p>
+<p class="lead">CTET, UPTET, UP TGT व PGT के असली प्रश्न-पत्र PDF सीधे आधिकारिक वेबसाइट से, UPTET 2011–2022 के पेपर ऑनलाइन टेस्ट के रूप में, और SUPER TET, UP SI, SSC GD, UPSSSC की फ्री टेस्ट सीरीज़।</p>
 <div class="meta"><span>अपडेट: {UPDATED_HI}</span><span>· सभी टेस्ट Target with Ankit ऐप पर</span></div></div></div>
 <main class="wrap">
-<h2>UPTET पिछले वर्ष के प्रश्न-पत्र (2011–2022)</h2>
+<h2>प्रश्न-पत्र PDF — सीधे आधिकारिक वेबसाइट से</h2>
+<p class="lead" style="font-size:16px">CTET, UPTET, UP TGT और UP PGT के असली प्रश्न-पत्र — बिना किसी दूसरी वेबसाइट के लोगो या वॉटरमार्क के, सीधे आयोग/बोर्ड की PDF।</p>{PYQ_CARDS}
+<h2>UPTET पिछले वर्ष के प्रश्न-पत्र (2011–2022) — ऑनलाइन टेस्ट</h2>
 <p class="lead" style="font-size:16px">हर पेपर समय-सीमा के साथ असली परीक्षा की तरह ऑनलाइन हल करें — परिणाम और समाधान तुरंत।</p>{up}
 <h2>फ्री टेस्ट सीरीज़ व पिछले पेपर पर आधारित मॉक</h2><div class="links">{ft}</div>
 <h2>आधिकारिक वेबसाइटें — प्रश्न-पत्र व उत्तर कुंजी</h2>
 <p class="lead" style="font-size:16px">कई आयोग परीक्षा के बाद उत्तर कुंजी (आंसर की) और कभी-कभी प्रश्न-पुस्तिका अपनी वेबसाइट पर जारी करते हैं।</p>
 <div class="links">{of}</div>
-<div class="note">जल्द ही यहाँ परीक्षा-वार PYQ की PDF भी जोड़ी जाएँगी।</div>
+<div class="note">PDF संबंधित आयोग/बोर्ड की आधिकारिक वेबसाइट पर खुलती हैं। नए प्रश्न-पत्र जारी होने पर यहाँ जोड़े जाएँगे।</div>
 </main>'''
-open(OUT+"/pyq.html","w").write(page("pyq.html","UPTET Previous Year Paper (2011–2022) व PYQ फ्री टेस्ट | Target with Ankit",
-  "UPTET पिछले वर्ष के प्रश्न-पत्र 2011 से 2022 तक (पेपर 1 व 2) ऑनलाइन हल करें। SUPER TET, UP SI, SSC GD, UPSSSC, UPPSC RO/ARO फ्री टेस्ट सीरीज़ और आधिकारिक आंसर की लिंक।",
+open(OUT+"/pyq.html","w").write(page("pyq.html","Previous Year Question Paper PDF — CTET, UPTET, UP TGT, PGT (आधिकारिक) व PYQ फ्री टेस्ट | Target with Ankit",
+  "पिछले वर्ष के प्रश्न-पत्र PDF हिंदी में — CTET (2018–2026), UPTET 2021, UP TGT व PGT 2021/2016 सभी विषय, सीधे आधिकारिक वेबसाइट से। UPTET 2011–2022 के पेपर ऑनलाइन टेस्ट के रूप में भी हल करें।",
   body,[cj],"pyq.html",search="Hindi previous-year question papers page from Target with Ankit: UPTET papers 2011-2022 by level linking to online tests, free test series links, and official commission websites for answer keys. Light coaching-site design."))
 
 # ---------- exam guides (written automatically by the weekly task) ----------
@@ -577,7 +611,7 @@ _adm = _adm.replace('<meta name="robots" content="index,follow,max-image-preview
 open(OUT+"/admin.html","w",encoding="utf-8").write(_adm)
 
 # ---------- sitemap / robots ----------
-urls = [(u,UPDATED,p,f) for u,p,f in [("",1.0,"daily"),("sarkari-naukri.html",0.9,"daily"),("current-affairs.html",0.9,"daily"),("pyq.html",0.8,"weekly")]+EXTRA_URLS+[(f"naukri/{v['slug']}.html",0.8,"daily") for v in VACANCIES]] + list(CA_URLS) + GUIDE_URLS + YOJANA_URLS
+urls = [(u,UPDATED,p,f) for u,p,f in [("",1.0,"daily"),("sarkari-naukri.html",0.9,"daily"),("current-affairs.html",0.9,"daily"),("pyq.html",0.8,"weekly")]+EXTRA_URLS+[(f"naukri/{v['slug']}.html",0.8,"daily") for v in VACANCIES]] + list(CA_URLS) + GUIDE_URLS + YOJANA_URLS + PYQ_URLS
 sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "".join(f"  <url><loc>{SITE}/{u}</loc><lastmod>{lm}</lastmod><changefreq>{f}</changefreq><priority>{p}</priority></url>\n" for u,lm,p,f in urls) + "</urlset>\n"
 # IndexNow: list of URLs changed today (pinged by the deploy workflow)
 json.dump([f"{SITE}/{u}" for u,lm,p,f in urls if lm>=UPDATED or u in ("","current-affairs.html","sarkari-naukri.html")], open(OUT+"/indexnow-urls.json","w"))
