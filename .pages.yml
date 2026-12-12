@@ -229,3 +229,55 @@ content:
         fields:
           - { name: name, label: नाम, type: string }
           - { name: url, label: लिंक, type: string }
+  - name: yojana
+    label: सरकारी योजनाएँ
+    type: collection
+    path: data/yojana
+    filename: "{primary}.json"
+    view:
+      fields: [short, cat, key, status]
+    fields:
+      - { name: slug, label: "पहचान (अंग्रेज़ी में, जैसे pm-kisan-samman-nidhi)", type: string, required: true }
+      - name: status
+        label: स्थिति
+        type: select
+        options:
+          values:
+            - { value: new, label: "नई योजना (‘नया’ टैग)" }
+            - { value: live, label: "चालू" }
+      - { name: cat, label: "श्रेणी (जैसे महिला, किसान, छात्र, पेंशन)", type: string, required: true }
+      - { name: short, label: "छोटा नाम (जैसे PM किसान सम्मान निधि)", type: string, required: true }
+      - { name: title, label: पूरा शीर्षक, type: string, required: true }
+      - { name: key, label: "मुख्य बात (जैसे पंजीकरण 14–22 दिसंबर)", type: string }
+      - { name: dept, label: विभाग, type: string }
+      - { name: summary, label: सारांश, type: text, required: true }
+      - { name: benefit, label: लाभ, type: string }
+      - name: table
+        label: एक नज़र में (तालिका)
+        type: object
+        list: true
+        fields:
+          - { name: label, label: विषय, type: string }
+          - { name: value, label: जानकारी, type: string }
+      - { name: eligibility, label: पात्रता, type: string, list: true }
+      - { name: documents, label: ज़रूरी दस्तावेज़, type: string, list: true }
+      - { name: steps, label: आवेदन के चरण, type: string, list: true }
+      - { name: warn, label: "चेतावनी / सावधानी (वैकल्पिक)", type: text }
+      - { name: apply, label: "सीधा आवेदन लिंक (केवल आधिकारिक; न हो तो खाली छोड़ें)", type: string }
+      - name: links
+        label: आधिकारिक लिंक
+        type: object
+        list: true
+        fields:
+          - { name: label, label: नाम, type: string }
+          - { name: url, label: लिंक, type: string }
+      - name: faqs
+        label: प्रश्न-उत्तर
+        type: object
+        list: true
+        fields:
+          - { name: q, label: प्रश्न, type: string }
+          - { name: a, label: उत्तर, type: text }
+      - { name: updated, label: "अपडेट तिथि (YYYY-MM-DD)", type: string }
+      - { name: order, label: "क्रम (छोटा नंबर = पहले)", type: number }
+      - { name: hidden, label: वेबसाइट से छिपाएँ, type: boolean }

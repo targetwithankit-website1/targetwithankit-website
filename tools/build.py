@@ -86,7 +86,7 @@ footer h4{color:#fff;margin:0 0 10px;font-size:17px}footer a{display:block;paddi
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 """
 
-NAV = [("current-affairs.html","करंट अफेयर्स <span class=ldot></span>"),("index.html#courses","बैच / कोर्स"),("index.html#tests","टेस्ट सीरीज़"),("sarkari-naukri.html","सरकारी नौकरी"),("pyq.html","PYQ / पिछले पेपर"),(APP+"/previous-year","फ्री टेस्ट")]
+NAV = [("current-affairs.html","करंट अफेयर्स <span class=ldot></span>"),("index.html#courses","बैच / कोर्स"),("index.html#tests","टेस्ट सीरीज़"),("sarkari-naukri.html","सरकारी नौकरी"),("yojana.html","सरकारी योजना"),("pyq.html","PYQ"),(APP+"/previous-year","फ्री टेस्ट")]
 
 WA_SVG = '<svg width="30" height="30" viewBox="0 0 24 24" fill="#fff"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .1-3.3-.8-2.8-1.1-4.5-3.9-4.7-4.1-.1-.2-1.1-1.5-1.1-2.8s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.3.5-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.1 1.3z"/></svg>'
 
@@ -105,7 +105,7 @@ def footer(prefix=""):
     from ca_build import bubble
     return bubble(prefix) + f'''<footer><div class="wrap">
 <div><div class="fb"><img src="{prefix}assets/logo.jpg" alt="" width="56" height="56"><b>TARGET WITH ANKIT</b></div><p>शिक्षक भर्ती, UP प्रतियोगी परीक्षाओं और सैनिक स्कूल प्रवेश की हिंदी में संपूर्ण तैयारी।</p><p>WhatsApp / कॉल: <b>9711449696</b></p></div>
-<div><h4>जानकारी</h4><a href="{prefix}sarkari-naukri.html">सरकारी नौकरी / भर्ती</a><a href="{prefix}online-form.html">ऑनलाइन फॉर्म</a><a href="{prefix}admit-card.html">एडमिट कार्ड</a><a href="{prefix}answer-key.html">आंसर की</a><a href="{prefix}result.html">रिज़ल्ट</a><a href="{prefix}current-affairs.html">करंट अफेयर्स</a><a href="{prefix}pyq.html">PYQ / पिछले प्रश्न-पत्र</a><a href="{prefix}guide/index.html">परीक्षा गाइड</a><a href="{APP}/previous-year">फ्री टेस्ट सीरीज़</a></div>
+<div><h4>जानकारी</h4><a href="{prefix}sarkari-naukri.html">सरकारी नौकरी / भर्ती</a><a href="{prefix}online-form.html">ऑनलाइन फॉर्म</a><a href="{prefix}admit-card.html">एडमिट कार्ड</a><a href="{prefix}answer-key.html">आंसर की</a><a href="{prefix}result.html">रिज़ल्ट</a><a href="{prefix}yojana.html">सरकारी योजना</a><a href="{prefix}current-affairs.html">करंट अफेयर्स</a><a href="{prefix}pyq.html">PYQ / पिछले प्रश्न-पत्र</a><a href="{prefix}guide/index.html">परीक्षा गाइड</a><a href="{APP}/previous-year">फ्री टेस्ट सीरीज़</a></div>
 <div><h4>YouTube</h4><a href="https://www.youtube.com/@Teachingexamstwa">Teaching Exams TWA</a><a href="https://www.youtube.com/@TargetwithAnkitTWA">Target with Ankit TWA</a><a href="https://www.youtube.com/@MissionSchoolTWA">Mission School TWA</a></div>
 <div><h4>नीतियाँ</h4><a href="{APP}/terms">नियम व शर्तें</a><a href="{APP}/privacy-policy">प्राइवेसी पॉलिसी</a><a href="{APP}/refund-policy">रिफंड व कैंसिलेशन</a></div>
 </div><div class="copy">© 2026 Target with Ankit · सर्वाधिकार सुरक्षित</div></footer>
@@ -284,7 +284,7 @@ for v in VACANCIES:
 
 # ---------- sarkari naukri hub, category & stage pages ----------
 BOARD_CSS = """<style>
-.srb{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:22px}
+.srb{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:22px}.srb .yj{grid-column:1/-1}.srb .yj ul{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}.srb .yj li a{border-bottom:1px dashed var(--line)!important}
 .srb section{background:#fff;border:2px solid var(--c);border-radius:16px;overflow:hidden;display:flex;flex-direction:column}
 .srb h2{margin:0;background:var(--c);color:#fff;font:600 24px/1.1 "Teko","Mukta",sans-serif;padding:10px 14px;display:flex;justify-content:space-between;align-items:center;gap:8px}
 .srb h2 a{color:#fff;font:700 13px "Mukta",sans-serif;text-decoration:none;background:rgba(255,255,255,.2);border-radius:999px;padding:2px 10px;flex:none}
@@ -297,17 +297,21 @@ BOARD_CSS = """<style>
 .cats a:nth-child(3n+2){background:linear-gradient(120deg,var(--sky),#fff)}.cats a:nth-child(3n){background:linear-gradient(120deg,var(--cream),#fff)}
 .cats b{display:block;color:var(--navy);font-size:18px}.cats span{color:var(--mute);font-size:14px}.cats i{font-style:normal;float:right;background:var(--navy);color:#fff;border-radius:999px;font-size:13px;font-weight:800;padding:1px 9px}
 .cats a:hover b{color:var(--red)}
-@media(max-width:980px){.srb{grid-template-columns:1fr 1fr}}@media(max-width:560px){.srb{grid-template-columns:1fr}}
+@media(max-width:980px){.srb{grid-template-columns:1fr 1fr}.srb .yj ul{grid-template-columns:1fr 1fr}}@media(max-width:560px){.srb,.srb .yj ul{grid-template-columns:1fr}}
 </style>"""
+import yojana_build as _yb
+YOJANA = _yb.load(ROOT)
 BOARD_COLORS = {"online-form.html": "#0f8a4b", "admit-card.html": "#1E6FB8", "answer-key.html": "#0b7a75", "result.html": "#b0123a"}
 
 def board_html(prefix="", items=None, per=8):
+    yojana = items is None
     items = VACANCIES if items is None else items
     out = ""
     for url, sts, name, _ in STAGES:
         its = [v for v in items if v["status"] in sts]
         lis = "".join('<li%s><a href="%snaukri/%s.html">%s<small>%s</small></a>%s</li>' % (' class="hf"' if (apply_link(v) and v["status"] in ("open","upcoming")) else '', prefix, v["slug"], E(v["short"]), E(v["key"]), ('<a class="fb" href="%s" target="_blank" rel="nofollow noopener">फॉर्म भरें</a>' % E(apply_link(v))) if (apply_link(v) and v["status"] in ("open","upcoming")) else '') for v in its[:per]) or '<li class="none">अभी कोई सूचना नहीं</li>'
         out += '<section style="--c:%s"><h2>%s <a href="%s%s">सभी →</a></h2><ul>%s</ul></section>' % (BOARD_COLORS[url], name, prefix, url, lis)
+    if yojana and YOJANA: out += _yb.board_section(YOJANA, prefix, E, per)
     return '<div class="srb">' + out + '</div>'
 
 def cat_tiles(prefix=""):
@@ -460,6 +464,7 @@ open(OUT + "/guide/index.html", "w").write(page("guide/index.html", "परी�
     "सरकारी परीक्षाओं की गाइड हिंदी में — सिलेबस, परीक्षा पैटर्न, पासिंग मार्क्स, योग्यता और तैयारी की रणनीति।", body, [cj], "", "../",
     search="Hindi exam guides index page from Target with Ankit: cards linking to exam guide articles."))
 GUIDE_URLS.append(("guide/index.html", UPDATED, 0.8, "weekly"))
+YOJANA_URLS = _yb.build({"E": E, "page": page, "crumbs": crumbs, "SITE": SITE, "OUT": OUT, "UPDATED": UPDATED, "UPDATED_HI": UPDATED_HI, "YOJANA": YOJANA, "hidate": _gdate})
 
 # ---------- home page injection ----------
 idx = open(os.path.join(ROOT, "src", "index.html"), encoding="utf-8").read()
@@ -540,7 +545,8 @@ NAVH = '''<nav id="nav">
     <a href="#courses">बैच / कोर्स</a>
     <a href="#tests">टेस्ट सीरीज़</a>
     <a href="sarkari-naukri.html">सरकारी नौकरी</a>
-    <a href="pyq.html">PYQ / पिछले पेपर</a>
+    <a href="yojana.html">सरकारी योजना</a>
+    <a href="pyq.html">PYQ</a>
     <a href="https://app.targetwithankit.com/previous-year">फ्री टेस्ट</a>
     <a class="login" href="https://app.targetwithankit.com/">लॉगिन / साइन अप</a>
   </nav>'''
@@ -571,7 +577,7 @@ _adm = _adm.replace('<meta name="robots" content="index,follow,max-image-preview
 open(OUT+"/admin.html","w",encoding="utf-8").write(_adm)
 
 # ---------- sitemap / robots ----------
-urls = [(u,UPDATED,p,f) for u,p,f in [("",1.0,"daily"),("sarkari-naukri.html",0.9,"daily"),("current-affairs.html",0.9,"daily"),("pyq.html",0.8,"weekly")]+EXTRA_URLS+[(f"naukri/{v['slug']}.html",0.8,"daily") for v in VACANCIES]] + list(CA_URLS) + GUIDE_URLS
+urls = [(u,UPDATED,p,f) for u,p,f in [("",1.0,"daily"),("sarkari-naukri.html",0.9,"daily"),("current-affairs.html",0.9,"daily"),("pyq.html",0.8,"weekly")]+EXTRA_URLS+[(f"naukri/{v['slug']}.html",0.8,"daily") for v in VACANCIES]] + list(CA_URLS) + GUIDE_URLS + YOJANA_URLS
 sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "".join(f"  <url><loc>{SITE}/{u}</loc><lastmod>{lm}</lastmod><changefreq>{f}</changefreq><priority>{p}</priority></url>\n" for u,lm,p,f in urls) + "</urlset>\n"
 # IndexNow: list of URLs changed today (pinged by the deploy workflow)
 json.dump([f"{SITE}/{u}" for u,lm,p,f in urls if lm>=UPDATED or u in ("","current-affairs.html","sarkari-naukri.html")], open(OUT+"/indexnow-urls.json","w"))
