@@ -29,5 +29,11 @@
   "source_url": "https://www.rrbapply.gov.in",
   "order": 13,
   "ours": [],
-  "details": []
+  "details": [],
+  "links": [
+    {
+      "label": "सिटी स्लिप / ई-कॉल लेटर — अभ्यर्थी लॉगिन",
+      "url": "https://www.rrbapply.gov.in/#/auth/landing"
+    }
+  ]
 }
