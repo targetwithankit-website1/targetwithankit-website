@@ -57,5 +57,14 @@
   "official_name": "uppsc.up.nic.in",
   "ours": [],
   "order": 7,
-  "links": []
+  "links": [
+    {
+      "label": "उत्तर कुंजी व आपत्ति की सूचना — UPPSC होम पेज पर ‘What's New’ में (आपत्ति 19 दिसंबर तक)",
+      "url": "https://uppsc.up.nic.in/"
+    },
+    {
+      "label": "सभी अधिसूचनाएँ / विज्ञापन",
+      "url": "https://uppsc.up.nic.in/CandidatePages/Notifications.aspx"
+    }
+  ]
 }
