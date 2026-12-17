@@ -186,9 +186,34 @@ footer a{display:block;padding:4px 0}footer a:hover{color:var(--gold)}
 .copy{border-top:1px solid #24395e;text-align:center;padding:14px;font-size:14px;color:#94a6c6}
 @media(max-width:820px){footer .wrap{grid-template-columns:1fr 1fr}}@media(max-width:480px){footer .wrap{grid-template-columns:1fr}}
 .wa{position:fixed;right:18px;bottom:18px;z-index:30;width:56px;height:56px;border-radius:50%;background:#25d366;display:grid;place-items:center;box-shadow:0 10px 24px -6px rgba(0,0,0,.4)}
-@media(min-width:1001px){nav{flex-wrap:nowrap}nav a{white-space:nowrap}}@media(min-width:1001px) and (max-width:1300px){nav a{padding:8px 7px;font-size:14.5px}.brand b{font-size:23px}}
+@media(min-width:1001px){nav{flex-wrap:nowrap}nav a{white-space:nowrap}}@media(min-width:1001px) and (max-width:1300px){nav a{padding:8px 7px;font-size:14.5px}.brand b{font-size:23px}}@media(min-width:1001px) and (max-width:1220px){.brand small{display:none}.brand b{font-size:21px}nav a{font-size:13.5px;padding:8px 5px}}
 @media(max-width:600px){.jobs .sh{padding-right:66px}.arrs{display:none}.pic{min-height:230px}.pic img.t{width:min(56%,220px)}.pic::before{width:min(70%,260px)}.nameb{bottom:46px;left:2%}.fr{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.fr a{padding:14px}.fr span{display:none}.fr b{font-size:15.5px}.cat{padding:16px}.sec{padding:30px 0}}
 @media(min-width:601px) and (max-width:1420px){.jobs .sh{padding-right:84px}}@media(max-width:1000px){.jb{align-items:start}}
+
+/* banner slider */
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.hero{background:#fff;padding:18px 0 6px}
+.bnr{position:relative;border-radius:16px;overflow:hidden;box-shadow:0 18px 40px -28px rgba(19,49,92,.7)}
+.bnr .slides{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}.bnr .slides::-webkit-scrollbar{display:none}
+.bnr .slide{flex:0 0 100%;scroll-snap-align:start;display:block}.bnr img{width:100%;height:auto;display:block;aspect-ratio:1600/500}
+@media(max-width:700px){.bnr img{aspect-ratio:900/620}.bnr{border-radius:12px}}
+.bctl{display:flex;justify-content:center;align-items:center;gap:12px;margin-top:10px}.bctl .ar{width:32px;height:32px;border-radius:50%;border:1px solid var(--line);background:#fff;color:var(--navy);font-size:18px;line-height:1;cursor:pointer}.bctl .ar:hover{border-color:var(--navy)}
+.hero .dots{display:flex;justify-content:center;gap:7px;margin:0}.hero .dots button{width:8px;height:8px;border-radius:999px;border:0;background:#c9d3e3;padding:0;cursor:pointer;transition:width .25s}.hero .dots button[aria-current=true]{width:24px;background:var(--red)}
+/* exam tiles */
+.exam{display:grid;grid-template-columns:250px minmax(0,1fr);gap:16px;background:var(--bg2);border-radius:16px;padding:14px}
+.eside{display:flex;flex-direction:column;gap:6px;background:#fff;border-radius:12px;padding:8px}
+.eside button{display:flex;flex-direction:column;align-items:flex-start;text-align:left;border:0;background:none;border-radius:10px;padding:10px 14px;cursor:pointer;font-family:Mukta,sans-serif;border-left:3px solid transparent}
+.eside button b{font-size:16px;color:var(--ink)}.eside button small{font-size:12.5px;color:var(--mute);font-weight:600}
+.eside button[aria-pressed=true]{background:#fdeef1;border-left-color:var(--red)}.eside button[aria-pressed=true] b{color:var(--red)}
+.egrid .eg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.et{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px 10px 14px;display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center;transition:transform .15s,box-shadow .15s}
+.et:hover{transform:translateY(-3px);box-shadow:0 16px 28px -20px rgba(19,49,92,.7)}
+.et i{width:62px;height:62px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,var(--a),var(--b));box-shadow:0 10px 18px -10px var(--a),inset 0 -6px 0 rgba(0,0,0,.12);position:relative}
+.et i::after{content:"";position:absolute;inset:4px;border-radius:50%;border:2px dashed rgba(255,255,255,.55)}
+.et i span{font:700 19px/1 "Teko",sans-serif;color:#fff;letter-spacing:.5px;position:relative;z-index:1;padding-top:3px}
+.et b{font-size:14.5px;color:var(--ink);line-height:1.25}
+@media(max-width:900px){.exam{grid-template-columns:1fr;padding:10px}.eside{flex-direction:row;overflow-x:auto;padding:6px}.eside button{flex:none;border-left:0;border-bottom:3px solid transparent;padding:6px 12px}.eside button[aria-pressed=true]{border-bottom-color:var(--red)}.eside button small{display:none}.egrid .eg{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.et{padding:12px 6px}.et i{width:52px;height:52px}.et b{font-size:13px}}
+@media(max-width:420px){.egrid .eg{grid-template-columns:repeat(3,minmax(0,1fr))}}
 /* base pieces kept from v1 */
 .strip{display:none}
 .brand{display:flex;align-items:center;gap:10px;flex:none}.brand img{border-radius:50%}.brand b{font-family:"Teko",sans-serif;font-weight:600;line-height:1;color:var(--red)}.brand small{display:block;font-size:12.5px;color:var(--mute);line-height:1.1}
@@ -200,6 +225,9 @@ nav{display:flex;gap:2px;margin-left:auto;flex-wrap:wrap}nav a{border-radius:8px
 .ticker{overflow:hidden}.ticker .row{display:flex;align-items:center}.ticker .lab{flex:none;font-weight:800;position:relative;z-index:1}
 .tk{overflow:hidden;flex:1}.tk ul{display:flex;gap:44px;margin:0;list-style:none;width:max-content;animation:tick 42s linear infinite}.tk:hover ul{animation-play-state:paused}.tk li{white-space:nowrap}.tk li a:hover{text-decoration:underline}
 @keyframes tick{to{transform:translateX(-50%)}}
+.egrid .eg[hidden]{display:none}
+@media(min-width:1001px){nav{flex-wrap:nowrap}nav a{white-space:nowrap}}@media(min-width:1001px) and (max-width:1440px){nav{gap:0}nav a{padding:8px 6px;font-size:14.5px}nav a.login{padding-inline:12px}.brand b{font-size:23px}}
+@media(max-width:600px){.ql{flex-wrap:nowrap;overflow-x:auto;padding-bottom:4px;scrollbar-width:none}.ql a{flex:none}}
 .hero{position:relative}.slides{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}.slides::-webkit-scrollbar{display:none}.slide{flex:0 0 100%;scroll-snap-align:start;position:relative;overflow:hidden}
 .hnav{position:absolute;left:0;right:0;display:flex;justify-content:center;align-items:center;gap:12px;z-index:2}.hnav button.ar{border-radius:50%;background:#fff;color:var(--navy);font-size:18px;cursor:pointer}
 .dots{display:flex;gap:8px}.dots button{border-radius:999px;border:0;background:#c9d3e3;cursor:pointer;padding:0;transition:width .25s}.dots button[aria-current=true]{background:var(--red)}
@@ -211,64 +239,21 @@ nav{display:flex;gap:2px;margin-left:auto;flex-wrap:wrap}nav a{border-radius:8px
   <nav id="nav">
     <a href="current-affairs.html">करंट अफेयर्स <span class="ldot"></span></a>
   </nav>
-  <a class="talk" href="https://wa.me/919711449696"><span>बात करें<b>9711449696</b></span></a>
+  <a class="talk" href="https://wa.me/919711449696"><span>Talk to us<b>9711449696</b></span></a>
 </div></header>
-<div class="ticker"><div class="row"><span class="lab">ताज़ा सूचना</span><div class="tk"><ul id="tick"></ul></div></div></div>
+<div class="ticker"><div class="row"><span class="lab">LATEST</span><div class="tk"><ul id="tick"></ul></div></div></div>
 
 <!--NOTIF-START--><!--NOTIF-END-->
 
-<section class="hero" id="top" aria-roledescription="carousel" aria-label="मुख्य स्लाइड">
-  <div class="slides" id="slides">
-    <div class="slide s1" aria-label="स्लाइड 1 / 3"><div class="sg">
-      <div class="st">
-        <span class="tag">शिक्षक भर्ती · UP प्रतियोगी परीक्षाएँ · सैनिक स्कूल</span>
-        <h1>सरकारी नौकरी की <span>भरोसेमंद और किफ़ायती</span> तैयारी — हिंदी में</h1>
-        <p>लाइव व रिकॉर्डेड क्लास, असली परीक्षा जैसे मॉक टेस्ट, PDF नोट्स और डाउट ग्रुप — सब एक ऐप में।</p>
-        <div class="cta"><a class="btn b-red" href="#courses">बैच देखें →</a><a class="btn b-line" href="https://app.targetwithankit.com/previous-year">फ्री मॉक टेस्ट दें</a></div>
-        <div class="trust"><span>लाइव + रिकॉर्डेड क्लास</span><span>मॉक टेस्ट व रैंक</span><span>PDF नोट्स</span><span>डाउट ग्रुप</span></div>
-      </div>
-      <div class="pic"><img class="t" src="assets/ankit-sir.webp" alt="अंकित सर" width="340" height="400"><div class="nameb"><b>Ankit Sir</b><span>प्रतियोगी परीक्षाएँ · सैनिक स्कूल</span></div></div>
-    </div></div>
-    <div class="slide s2" aria-label="स्लाइड 2 / 3"><div class="sg">
-      <div class="st">
-        <span class="tag">शिक्षक भर्ती विशेष</span>
-        <div class="h1" role="heading" aria-level="2">शिक्षक बनने का सपना — <span>Gargi Ma'am</span> के साथ</div>
-        <p>UP TET 2.0 योगदान बैच, SUPER TET ज्ञानदीप बैच और MP TET नर्मदा बैच — पूरी तैयारी, टेस्ट और नोट्स के साथ।</p>
-        <div class="price-pill"><b>₹599</b><span>से शुरू</span></div>
-        <div class="cta"><a class="btn b-red" href="https://app.targetwithankit.com/courses?categoryId=16">शिक्षक भर्ती बैच →</a><a class="btn b-line" href="https://app.targetwithankit.com/test-series/78-super-tet-2026-topic-wise-mock">SUPER TET मॉक टेस्ट</a></div>
-      </div>
-      <div class="pic"><img class="t" src="assets/gargi-maam.webp" alt="गार्गी मैम" width="340" height="400" loading="lazy"><div class="nameb"><b>Gargi Ma'am</b><span>शिक्षक भर्ती परीक्षाएँ</span></div></div>
-    </div></div>
-    <div class="slide s3" aria-label="स्लाइड 3 / 3"><div class="sg">
-      <div class="st">
-        <span class="tag">सैनिक स्कूल प्रवेश 2027</span>
-        <div class="h1" role="heading" aria-level="2">सैनिक स्कूल में दाख़िला — <span>RANKERS बैच</span></div>
-        <p>कक्षा 6 प्रवेश परीक्षा 2027 की तैयारी — बैच के साथ अलग से पूरी टेस्ट सीरीज़ भी।</p>
-        <div class="price-pill"><b>₹1,499</b><span>RANKERS बैच · टेस्ट सीरीज़ ₹199</span></div>
-        <div class="cta"><a class="btn b-red" href="https://app.targetwithankit.com/courses/191-rankers-batch">बैच से जुड़ें →</a><a class="btn b-line" href="https://app.targetwithankit.com/test-series/92-sainik-school-entrance-exam-2027-class-6th">टेस्ट सीरीज़ देखें</a></div>
-      </div>
-      <div class="pic"><img class="t" src="assets/ankit-sir.webp" alt="अंकित सर" width="340" height="400" loading="lazy"><div class="nameb"><b>Ankit Sir</b><span>सैनिक स्कूल · कक्षा 6</span></div></div>
-    </div></div>
-  </div>
-  <div class="hnav"><button class="ar" id="prev" aria-label="पिछली स्लाइड">‹</button><div class="dots" id="dots"></div><button class="ar" id="next" aria-label="अगली स्लाइड">›</button></div>
-</section>
+<section class="hero" id="top" aria-roledescription="carousel" aria-label="मुख्य बैनर"><div class="wrap">
+<h1 class="sr">Target with Ankit — सरकारी नौकरी, शिक्षक भर्ती व सैनिक स्कूल की ऑनलाइन तैयारी</h1>
+<div class="bnr"><div class="slides" id="slides"><a class="slide" href="https://app.targetwithankit.com/courses/201-up-police-2027" aria-label="स्लाइड 1 / 4: UP Police 2027 कांस्टेबल प्रहार बैच — सिर्फ़ ₹499, अभी जुड़ें"><picture><source media="(max-width:700px)" srcset="assets/banners/up-police-m.webp" width="900" height="620"><img src="assets/banners/up-police-d.webp" width="1600" height="500" alt="UP Police 2027 कांस्टेबल प्रहार बैच — सिर्फ़ ₹499, अभी जुड़ें" fetchpriority="high"></picture></a><a class="slide" href="https://app.targetwithankit.com/courses?categoryId=16" aria-label="स्लाइड 2 / 4: शिक्षक भर्ती — UP TET 2.0, SUPER TET, MP TET, UP TGT बैच ₹599 से, Gargi Ma'am के साथ"><picture><source media="(max-width:700px)" srcset="assets/banners/teaching-m.webp" width="900" height="620"><img src="assets/banners/teaching-d.webp" width="1600" height="500" alt="शिक्षक भर्ती — UP TET 2.0, SUPER TET, MP TET, UP TGT बैच ₹599 से, Gargi Ma'am के साथ" loading="lazy"></picture></a><a class="slide" href="https://app.targetwithankit.com/courses/191-rankers-batch" aria-label="स्लाइड 3 / 4: सैनिक स्कूल प्रवेश 2027 — RANKERS बैच ₹1,499"><picture><source media="(max-width:700px)" srcset="assets/banners/sainik-m.webp" width="900" height="620"><img src="assets/banners/sainik-d.webp" width="1600" height="500" alt="सैनिक स्कूल प्रवेश 2027 — RANKERS बैच ₹1,499" loading="lazy"></picture></a><a class="slide" href="ssc-gd-previous-year-paper.html" aria-label="स्लाइड 4 / 4: SSC GD पिछले वर्षों के असली प्रश्न-पत्र — फ्री ऑनलाइन मॉक टेस्ट"><picture><source media="(max-width:700px)" srcset="assets/banners/ssc-gd-m.webp" width="900" height="620"><img src="assets/banners/ssc-gd-d.webp" width="1600" height="500" alt="SSC GD पिछले वर्षों के असली प्रश्न-पत्र — फ्री ऑनलाइन मॉक टेस्ट" loading="lazy"></picture></a></div>
+</div>
+<div class="bctl"><button class="ar" id="prev" aria-label="पिछला बैनर">‹</button><div class="dots" id="dots"></div><button class="ar" id="next" aria-label="अगला बैनर">›</button></div></div></section>
 
 <section class="sec"><div class="wrap">
-  <div class="sh"><div><h2>अपनी परीक्षा चुनें</h2><p>श्रेणी चुनें — वहीं से सीधे बैच और टेस्ट तक पहुँचें।</p></div></div>
-  <div class="cats">
-    <div class="cat" style="--t:#ffe9ed"><svg class="ic" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#D7193A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="12" rx="1.5"/><path d="M7 20l3-4M17 20l-3-4M7 8h6M7 11h9"/></svg><h3>शिक्षक भर्ती</h3>
-      <div class="tg"><a href="https://app.targetwithankit.com/courses/192-up-tet-20-level-1">UPTET</a><a href="https://app.targetwithankit.com/courses/197-supertet-recorded-batch">SUPER TET</a><a href="https://app.targetwithankit.com/courses/200-mp-tet-3-level-12-combo-batch">MP TET</a><a href="https://app.targetwithankit.com/test-series/85-up-tgt-2026">UP TGT</a></div>
-      <a class="go" href="https://app.targetwithankit.com/courses?categoryId=16">बैच देखें</a></div>
-    <div class="cat" style="--t:#e8f0fd"><svg class="ic" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#13315C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg><h3>UP प्रतियोगी परीक्षाएँ</h3>
-      <div class="tg"><a href="https://app.targetwithankit.com/courses/190-upsssc-2026-foundation-batch">UPSSSC</a><a href="https://app.targetwithankit.com/courses/195-pc3-195">UPSI</a><a href="https://app.targetwithankit.com/test-series/59-up-police-constable-pac-ssf-jail-warden-2026">UP Police</a></div>
-      <a class="go" href="https://app.targetwithankit.com/courses?categoryId=17">बैच देखें</a></div>
-    <div class="cat" style="--t:#e6f5ee"><svg class="ic" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#0f8a4b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18M5 21V10l7-5 7 5v11M10 21v-5h4v5M12 5V2l3 1.5"/></svg><h3>सैनिक स्कूल</h3>
-      <div class="tg"><a href="https://app.targetwithankit.com/courses/191-rankers-batch">RANKERS बैच</a><a href="https://app.targetwithankit.com/test-series/92-sainik-school-entrance-exam-2027-class-6th">कक्षा 6 टेस्ट</a></div>
-      <a class="go" href="https://app.targetwithankit.com/courses?categoryId=20">बैच देखें</a></div>
-    <div class="cat" style="--t:#fff4d6"><svg class="ic" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#c98a00" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="4"/><path d="M12 8v8M8 12h8"/></svg><h3>विशेष परीक्षाएँ</h3>
-      <div class="tg"><a href="https://app.targetwithankit.com/test-series/39-anm-2025-topic-wise-100-tests">ANM</a><a href="https://app.targetwithankit.com/test-series/70-upsssc-pharmacist-564">फार्मासिस्ट</a></div>
-      <a class="go" href="https://app.targetwithankit.com/courses?categoryId=18">बैच देखें</a></div>
-  </div>
+  <div class="sh"><div><h2>अपनी परीक्षा चुनें</h2><p>श्रेणी चुनें और अपनी परीक्षा पर क्लिक करें — सीधे बैच, टेस्ट या फ्री सामग्री तक।</p></div></div>
+  <div class="exam"><div class="eside" id="eside"><button type="button" data-g="teach" aria-pressed="true"><b>शिक्षक भर्ती</b><small>Teaching Exams</small></button><button type="button" data-g="up" aria-pressed="false"><b>UP प्रतियोगी</b><small>UP Exams</small></button><button type="button" data-g="sainik" aria-pressed="false"><b>सैनिक स्कूल</b><small>Sainik School</small></button><button type="button" data-g="free" aria-pressed="false"><b>फ्री टेस्ट व PYQ</b><small>Free</small></button></div><div class="egrid"><div class="eg" data-g="teach"><a class="et" href="https://app.targetwithankit.com/courses/192-up-tet-20-level-1"><i style="--a:#D7193A;--b:#ff7a59"><span style="font-size:19px">TET</span></i><b>UPTET</b></a><a class="et" href="https://app.targetwithankit.com/courses/197-supertet-recorded-batch"><i style="--a:#7a3fb5;--b:#c06cf0"><span style="font-size:13.5px">SUPER</span></i><b>SUPER TET</b></a><a class="et" href="https://app.targetwithankit.com/courses/200-mp-tet-3-level-12-combo-batch"><i style="--a:#e07b00;--b:#ffbf3c"><span style="font-size:19px">MP</span></i><b>MP TET वर्ग 3</b></a><a class="et" href="https://app.targetwithankit.com/test-series/85-up-tgt-2026"><i style="--a:#13315C;--b:#3c7bd9"><span style="font-size:19px">TGT</span></i><b>UP TGT</b></a><a class="et" href="https://app.targetwithankit.com/test-series/48-lt-grade-tgt-2025"><i style="--a:#0b7a75;--b:#2fc2a3"><span style="font-size:19px">LT</span></i><b>LT ग्रेड TGT</b></a><a class="et" href="https://app.targetwithankit.com/test-series/86-dsssb-tgt-2026-domestic-science"><i style="--a:#b0123a;--b:#ff5a7a"><span style="font-size:13.5px">DSSSB</span></i><b>DSSSB TGT</b></a><a class="et" href="pyq/ctet-previous-year-paper-pdf.html"><i style="--a:#1E6FB8;--b:#5fb3ff"><span style="font-size:16px">CTET</span></i><b>CTET PYQ</b></a><a class="et" href="pyq/up-pgt-previous-year-paper-pdf.html"><i style="--a:#4b5a73;--b:#8fa3c4"><span style="font-size:19px">PGT</span></i><b>UP PGT PYQ</b></a></div><div class="eg" data-g="up" hidden><a class="et" href="https://app.targetwithankit.com/courses/201-up-police-2027"><i style="--a:#13315C;--b:#3c7bd9"><span style="font-size:19px">UPP</span></i><b>UP Police</b></a><a class="et" href="https://app.targetwithankit.com/courses/195-pc3-195"><i style="--a:#0f4c81;--b:#4aa3df"><span style="font-size:19px">SI</span></i><b>UPSI दरोगा</b></a><a class="et" href="https://app.targetwithankit.com/test-series/59-up-police-constable-pac-ssf-jail-warden-2026"><i style="--a:#5b3a00;--b:#c98a00"><span style="font-size:16px">JAIL</span></i><b>UP Police PAC/जेल वार्डर</b></a><a class="et" href="https://app.targetwithankit.com/test-series/79-upsssc-lower-pcs-2026"><i style="--a:#0f8a4b;--b:#4cd38a"><span style="font-size:16px">LPCS</span></i><b>UPSSSC लोअर PCS</b></a><a class="et" href="https://app.targetwithankit.com/test-series/70-upsssc-pharmacist-564"><i style="--a:#0b7a75;--b:#2fc2a3"><span style="font-size:19px">PH</span></i><b>UPSSSC फार्मासिस्ट</b></a><a class="et" href="https://app.targetwithankit.com/test-series/39-anm-2025-topic-wise-100-tests"><i style="--a:#b0123a;--b:#ff5a7a"><span style="font-size:19px">ANM</span></i><b>ANM</b></a></div><div class="eg" data-g="sainik" hidden><a class="et" href="https://app.targetwithankit.com/courses/191-rankers-batch"><i style="--a:#15573f;--b:#3fbf86"><span style="font-size:16px">RANK</span></i><b>RANKERS बैच</b></a><a class="et" href="https://app.targetwithankit.com/test-series/92-sainik-school-entrance-exam-2027-class-6th"><i style="--a:#0e3b2c;--b:#2a8a63"><span style="font-size:13.5px">AISSEE</span></i><b>कक्षा 6 टेस्ट सीरीज़</b></a><a class="et" href="guide/sainik-school-aissee-exam-pattern-2027.html"><i style="--a:#4b5a73;--b:#8fa3c4"><span style="font-size:13.5px">GUIDE</span></i><b>परीक्षा पैटर्न</b></a></div><div class="eg" data-g="free" hidden><a class="et" href="ssc-gd-previous-year-paper.html"><i style="--a:#1E6FB8;--b:#5fb3ff"><span style="font-size:19px">GD</span></i><b>SSC GD मॉक</b></a><a class="et" href="pyq.html"><i style="--a:#D7193A;--b:#ff7a59"><span style="font-size:19px">PYQ</span></i><b>सभी PYQ</b></a><a class="et" href="https://app.targetwithankit.com/previous-year"><i style="--a:#0f8a4b;--b:#4cd38a"><span style="font-size:16px">FREE</span></i><b>फ्री टेस्ट सीरीज़</b></a><a class="et" href="guide/index.html"><i style="--a:#7a3fb5;--b:#c06cf0"><span style="font-size:19px">SYL</span></i><b>सिलेबस व पैटर्न</b></a></div></div></div>
 </div></section>
 
 <section class="sec alt" id="courses"><div class="wrap">
@@ -384,12 +369,13 @@ document.querySelectorAll('.arrs button').forEach(b=>b.addEventListener('click',
 
 /* hero slider */
 const sl=document.getElementById('slides'),dots=document.getElementById('dots'),n=sl.children.length;
-dots.innerHTML=[...Array(n)].map((_,i)=>`<button type="button" aria-label="स्लाइड ${i+1}" aria-current="${i===0}"></button>`).join('');
+dots.innerHTML=[...Array(n)].map((_,i)=>`<button type="button" aria-label="बैनर ${i+1}" aria-current="${i===0}"></button>`).join('');
 const idx=()=>Math.round(sl.scrollLeft/sl.clientWidth);
 const go=i=>{i=(i+n)%n;sl.scrollTo({left:i*sl.clientWidth,behavior:'smooth'})};
 sl.addEventListener('scroll',()=>{const i=idx();[...dots.children].forEach((d,j)=>d.setAttribute('aria-current',i===j))},{passive:true});
 dots.addEventListener('click',e=>{const b=e.target.closest('button');if(b){go([...dots.children].indexOf(b));stop()}});
 document.getElementById('prev').addEventListener('click',()=>{go(idx()-1);stop()});
+document.getElementById('eside').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;document.querySelectorAll('#eside button').forEach(x=>x.setAttribute('aria-pressed',x===b));document.querySelectorAll('.eg').forEach(g=>g.hidden=g.dataset.g!==b.dataset.g)});
 document.getElementById('next').addEventListener('click',()=>{go(idx()+1);stop()});
 let timer=null;const stop=()=>{clearInterval(timer);timer=null};
 if(!matchMedia('(prefers-reduced-motion: reduce)').matches){timer=setInterval(()=>go(idx()+1),6500);sl.addEventListener('pointerdown',stop,{once:true})}

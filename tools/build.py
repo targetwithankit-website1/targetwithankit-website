@@ -84,9 +84,11 @@ footer h4{color:#fff;margin:0 0 10px;font-size:17px}footer a{display:block;paddi
 @media(max-width:820px){footer .wrap{grid-template-columns:1fr 1fr}}@media(max-width:480px){footer .wrap{grid-template-columns:1fr}th{width:45%}}
 .wa{position:fixed;right:18px;bottom:18px;z-index:30;width:58px;height:58px;border-radius:50%;background:#25d366;display:grid;place-items:center;box-shadow:0 10px 24px -6px rgba(0,0,0,.4)}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+
+@media(min-width:1001px){nav{flex-wrap:nowrap}nav a{white-space:nowrap}}@media(min-width:1001px) and (max-width:1440px){nav{gap:0}nav a{padding:8px 7px;font-size:14.5px}nav a.login{padding-inline:12px}.brand b{font-size:24px}}@media(min-width:1001px) and (max-width:1220px){.brand small{display:none}.brand b{font-size:21px}nav a{font-size:13.5px;padding:8px 5px}}
 """
 
-NAV = [("current-affairs.html","करंट अफेयर्स <span class=ldot></span>"),("index.html#courses","बैच / कोर्स"),("index.html#tests","टेस्ट सीरीज़"),("sarkari-naukri.html","सरकारी नौकरी"),("yojana.html","सरकारी योजना"),("pyq.html","PYQ"),(APP+"/previous-year","फ्री टेस्ट")]
+NAV = [("current-affairs.html","Current Affairs <span class=ldot></span>"),("index.html#courses","Batches"),("index.html#tests","Test Series"),("sarkari-naukri.html","Govt Jobs"),("yojana.html","Govt Schemes"),("pyq.html","PYQ"),(APP+"/previous-year","Free Tests")]
 
 WA_SVG = '<svg width="30" height="30" viewBox="0 0 24 24" fill="#fff"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .1-3.3-.8-2.8-1.1-4.5-3.9-4.7-4.1-.1-.2-1.1-1.5-1.1-2.8s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.3.5-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.1 1.3z"/></svg>'
 
@@ -99,7 +101,7 @@ def header(cur, prefix=""):
     return f'''<div class="strip"><div class="wrap"><span>हेल्पलाइन / WhatsApp: <b>9711449696</b></span><span>सा विद्या या विमुक्तये</span></div></div>
 <header><div class="wrap"><a class="brand" href="{prefix}index.html"><img src="{prefix}assets/logo.jpg" alt="Target with Ankit लोगो" width="50" height="50"><span><b>TARGET WITH ANKIT</b><small>सरकारी परीक्षाओं की भरोसेमंद तैयारी</small></span></a>
 <button class="menu" id="menuBtn" aria-label="मेनू खोलें" aria-expanded="false">☰</button>
-<nav id="nav">{links}<a class="login" href="{APP}/">लॉगिन / साइन अप</a></nav></div></header>'''
+<nav id="nav">{links}<a class="login" href="{APP}/">Login / Sign Up</a></nav></div></header>'''
 
 def footer(prefix=""):
     from ca_build import bubble
@@ -511,14 +513,14 @@ YOJANA_URLS = _yb.build({"E": E, "page": page, "crumbs": crumbs, "SITE": SITE, "
 # ---------- home page injection ----------
 idx = open(os.path.join(ROOT, "src", "index.html"), encoding="utf-8").read()
 def chip(v): return f'<li><a href="naukri/{v["slug"]}.html"><b>{E(v["short"])}</b><span>{E(v["key"])}</span></a></li>'
-cols = [(("open","upcoming"),"ऑनलाइन फॉर्म","#0f8a4b","online-form.html","✎"),(("exam",),"एडमिट कार्ड / परीक्षा","#1E6FB8","admit-card.html","▣"),(("key",),"आंसर की","#0b7a75","answer-key.html","✓"),(("result",),"रिज़ल्ट","#b0123a","result.html","★")]
+cols = [(("open","upcoming"),"Online Form","#0f8a4b","online-form.html","✎"),(("exam",),"Admit Card / Exam","#1E6FB8","admit-card.html","▣"),(("key",),"Answer Key","#0b7a75","answer-key.html","✓"),(("result",),"Result","#b0123a","result.html","★")]
 def jrow(v): return f'<li><a href="naukri/{v["slug"]}.html"><b>{E(v["short"])}</b><span>{E(v["key"])}</span></a></li>'
-board = "".join(f'<div class="jc" style="--c:{c}"><h3><i>{ic}</i>{t}<small>{sum(1 for x in VACANCIES if x["status"] in st)}</small></h3><ul>' + "".join(jrow(v) for v in [x for x in VACANCIES if x["status"] in st][:5]) + f'</ul><a class="more" href="{u}">सभी {t} →</a></div>' for st,t,c,u,ic in cols)
+board = "".join(f'<div class="jc" style="--c:{c}"><h3><i>{ic}</i>{t}<small>{sum(1 for x in VACANCIES if x["status"] in st)}</small></h3><ul>' + "".join(jrow(v) for v in [x for x in VACANCIES if x["status"] in st][:5]) + f'</ul><a class="more" href="{u}">View all →</a></div>' for st,t,c,u,ic in cols)
 NOTIF = f'''<!--NOTIF-START-->
 <section class="jobs" aria-labelledby="nh"><div class="wrap">
-<div class="sh"><div><h2 id="nh">सरकारी नौकरी — ताज़ा अपडेट</h2><p>ऑनलाइन फॉर्म, एडमिट कार्ड, आंसर की और रिज़ल्ट — आधिकारिक लिंक के साथ · अपडेट: {UPDATED_HI}</p></div><a class="all" href="sarkari-naukri.html">सभी भर्तियाँ →</a></div>
+<div class="sh"><div><h2 id="nh">Latest Govt Jobs — सरकारी नौकरी अपडेट</h2><p>ऑनलाइन फॉर्म, एडमिट कार्ड, आंसर की और रिज़ल्ट — आधिकारिक लिंक के साथ · अपडेट: {UPDATED_HI}</p></div><a class="all" href="sarkari-naukri.html">All Jobs →</a></div>
 <div class="jb">{board}</div>
-<div class="ql"><a href="yojana.html">🏛️ सरकारी योजना</a><a href="pyq.html">📄 पिछले प्रश्न-पत्र</a><a href="ssc-gd-previous-year-paper.html">📝 SSC GD मॉक टेस्ट</a><a href="guide/index.html">📚 सिलेबस व पैटर्न</a><a href="naukri/c-up.html">UP सरकारी नौकरी</a><a href="naukri/c-teaching.html">शिक्षक भर्ती</a></div>
+<div class="ql"><a href="yojana.html">🏛️ Govt Schemes</a><a href="pyq.html">📄 Previous Papers</a><a href="ssc-gd-previous-year-paper.html">📝 SSC GD Mock Test</a><a href="guide/index.html">📚 Syllabus &amp; Pattern</a><a href="naukri/c-up.html">🗺️ UP Govt Jobs</a><a href="naukri/c-teaching.html">🎓 Teacher Jobs</a></div>
 </div></section>
 <!--NOTIF-END-->'''
 UPD = f'''<!--UPD-START-->
@@ -572,14 +574,14 @@ idx = re.sub(r"<title>.*?</title>", "<title>Target with Ankit — UPTET, SUPER T
 idx = re.sub(r'<meta name="description" content="[^"]*">', '<meta name="description" content="Target with Ankit (TWA) — UPTET, SUPER TET, MP TET, UP TGT, UPSSSC, UPSI, UP Police और सैनिक स्कूल की हिंदी में ऑनलाइन तैयारी। बैच, टेस्ट सीरीज़, फ्री मॉक टेस्ट, PYQ, करंट अफेयर्स और ताज़ा सरकारी भर्ती सूचनाएँ।">', idx, count=1)
 # home nav
 NAVH = '''<nav id="nav">
-    <a href="current-affairs.html">करंट अफेयर्स <span class="ldot"></span></a>
-    <a href="#courses">बैच / कोर्स</a>
-    <a href="#tests">टेस्ट सीरीज़</a>
-    <a href="sarkari-naukri.html">सरकारी नौकरी</a>
-    <a href="yojana.html">सरकारी योजना</a>
+    <a href="current-affairs.html">Current Affairs <span class="ldot"></span></a>
+    <a href="#courses">Batches</a>
+    <a href="#tests">Test Series</a>
+    <a href="sarkari-naukri.html">Govt Jobs</a>
+    <a href="yojana.html">Govt Schemes</a>
     <a href="pyq.html">PYQ</a>
-    <a href="https://app.targetwithankit.com/previous-year">फ्री टेस्ट</a>
-    <a class="login" href="https://app.targetwithankit.com/">लॉगिन / साइन अप</a>
+    <a href="https://app.targetwithankit.com/previous-year">Free Tests</a>
+    <a class="login" href="https://app.targetwithankit.com/">Login / Sign Up</a>
   </nav>'''
 idx = re.sub(r'<nav id="nav">.*?</nav>', NAVH, idx, count=1, flags=re.S)
 if '.ldot{' not in idx:
