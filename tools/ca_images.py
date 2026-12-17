@@ -85,7 +85,7 @@ def find_auto(d):
     kw = words(base) if base else words(d["slug"].replace("-", " "))[:4]
     if not kw: return None
     tries = [" ".join(kw)] + ([" ".join(kw[:3])] if len(kw) > 3 else []) + ([" ".join(kw[:2])] if len(kw) > 2 else [])
-    need = 1 if len(kw) == 1 else 2
+    need = 1 if len(kw) == 1 else max(2, -(-len(kw) * 3 // 5))   # at least 60% of the topic words in the file name
     for q in tries:
         qs = urllib.parse.urlencode({"action": "query", "generator": "search", "gsrnamespace": 6, "gsrlimit": 20,
             "gsrsearch": q + " filetype:bitmap", "prop": "imageinfo|categories", "clshow": "!hidden", "cllimit": "max",
@@ -136,7 +136,8 @@ def main():
                     print("auto: nothing", slug); skipped += 1; continue
                 ii, title, lic, raw = r
                 d["image_file"] = title.replace(" ", "_"); d["image_auto"] = True
-                subj = str(d.get("image_subject") or "").strip() or re.sub(r"\.(jpe?g|png)$", "", title, flags=re.I).replace("_", " ")[:70]
+                # describe what the found picture really shows: its own Commons title
+                subj = re.sub(r"\s*\(\d{6,}\)", "", re.sub(r"\.(jpe?g|png)$", "", title, flags=re.I)).replace("_", " ").strip()[:80]
                 save(path, d, ii, lic, raw, subj)
                 print("auto ok", slug, "←", title, lic); done += 1; time.sleep(1.5)
             except Exception as e:
