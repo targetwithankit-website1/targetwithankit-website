@@ -51,7 +51,7 @@ def figure(slug, cat, prefix="", title=""):
         # credit stays as small plain text (licence requires attribution) — no outgoing link
         cap = E(credit.replace(", Wikimedia Commons", " · Wikimedia Commons")) if credit else ""
         return (f'<figure class="caimg"><div class="fr" style="background-image:url(\'{E(src)}\')"><img src="{E(src)}" alt="{E(title or cat)} — प्रतीकात्मक चित्र" loading="lazy" decoding="async" referrerpolicy="no-referrer" '
-                f'onerror="this.closest(\'figure\').classList.add(\'nx\')"><span class="wm"><img src="{prefix}assets/logo.jpg" alt="" width="28" height="28">Target with Ankit</span></div><figcaption>{cap}</figcaption></figure>')
+                f'onerror="this.closest(\'figure\').classList.add(\'nx\')">' + ('' if url.startswith("/uploads/") else f'<span class="wm"><img src="{prefix}assets/logo.jpg" alt="" width="28" height="28">Target with Ankit</span>') + f'</div><figcaption>{cap}</figcaption></figure>')
     col = CAT_COL[sum(map(ord, cat)) % len(CAT_COL)]
     ico = _ICO.get(cat, _ICO["राष्ट्रीय"])
     return (f'<div class="cabn" style="--k:{col}" aria-hidden="true"><div class="cbt"><em>{E(cat)}</em><b>{E(title)}</b><span>करंट अफेयर्स · Target with Ankit</span></div>'
@@ -122,9 +122,10 @@ def build(OUT, SITE, APP, UPDATED, UPDATED_HI, page, crumbs, ld):
         desc = f"{hdate(d)} करंट अफेयर्स: {title}। " + "; ".join(pts[:3])
         html_ = page(f"ca/{slug}.html", f"{title} | करंट अफेयर्स {hdate(d)} | Target with Ankit", desc[:300], body, [cj, art], "current-affairs.html", p,
             search=f"Hindi current-affairs detail page from Target with Ankit for {d}: one news item with category tag, numbered exam points, previous/next links and same-day news list. Light coaching-site design like a revision note.")
-        if slug in IMG and IMG[slug][0].startswith("http"):
-            html_ = html_.replace(f'<meta property="og:image" content="{SITE}/assets/logo.jpg">', f'<meta property="og:image" content="{E(IMG[slug][0])}">').replace('<meta name="twitter:card" content="summary">','<meta name="twitter:card" content="summary_large_image">')
-            art["image"] = IMG[slug][0]
+        if slug in IMG and (IMG[slug][0].startswith("http") or IMG[slug][0].startswith("/uploads/")):
+            _og = IMG[slug][0] if IMG[slug][0].startswith("http") else SITE + IMG[slug][0]
+            html_ = html_.replace(f'<meta property="og:image" content="{SITE}/assets/logo.jpg">', f'<meta property="og:image" content="{E(_og)}">').replace('<meta name="twitter:card" content="summary">','<meta name="twitter:card" content="summary_large_image">')
+            art["image"] = _og
         open(f"{OUT}/ca/{slug}.html","w").write(html_)
 
     # ---------- auto SEO pages: daily, monthly, category ----------
