@@ -105,6 +105,7 @@ QCSS = """<style>.qb{background:#fff;border:1px solid var(--line);border-radius:
 .qpass{background:var(--cream);border-radius:12px;padding:10px 14px;line-height:1.6;margin-bottom:10px}
 .qnav{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;margin:16px 0}.qnav a{font-weight:800}
 .qcta{display:inline-block;background:#12a150;color:#fff!important;border-radius:999px;padding:10px 22px;font-weight:800;text-decoration:none}
+.mk-all{background:#fff;border:2px solid var(--navy);border-radius:16px;padding:0;margin:22px 0}.mk-all>summary{list-style:none;padding:14px 20px;font-size:18px;font-weight:800;color:var(--navy);cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:10px}.mk-all>summary::-webkit-details-marker{display:none}.mk-all>summary::after{content:"खोलें ▾";font-size:14px;background:var(--navy);color:#fff;border-radius:999px;padding:5px 14px;white-space:nowrap}.mk-all[open]>summary::after{content:"बंद करें ▴"}.mk-all>summary small{font-weight:600;color:var(--mute);font-size:14px}.mk-all[open]{padding-bottom:12px}.mk-all>p,.mk-all>.mk-ql{padding:0 20px}
 .mk-ql h3{margin:18px 0 6px}.mk-ql ol{padding-left:26px;margin:0}.mk-ql li{margin:6px 0;line-height:1.5}.mk-ql a{text-decoration:none}.mk-ql a:hover{text-decoration:underline}</style>"""
 
 def _clean(t):
@@ -217,7 +218,8 @@ def build(ctx):
 <div class="mk-tabs" id="mk-tabs"></div><div class="mk-grid"><div class="mk-q" id="mk-q"></div>
 <aside class="mk-pal"><h3 id="mk-palh">प्रश्न सूची</h3><div class="g" id="mk-g"></div><div class="mk-leg"><s style="background:#12a150"></s>उत्तर दिया<s style="background:#7a3fb5"></s>रिव्यू<s style="background:#fde2e2;border:1px solid #e88"></s>देखा, उत्तर नहीं<s style="background:#f4f4f4;border:1px solid #ccc"></s>नहीं देखा</div></aside></div></section>
 <section id="mk-res" hidden><div class="mk-bar"><span class="t">परिणाम / Result</span>{lang}</div><div id="mk-res-in"></div></section>
-{QCSS}<h2>इस पेपर के सभी प्रश्न — उत्तर व व्याख्या सहित</h2><p style="color:var(--mute);margin:0 0 6px">किसी भी प्रश्न पर क्लिक करके उसका सही उत्तर और हल देखें (टेस्ट देना हो तो पहले ऊपर से टेस्ट शुरू करें)।</p>{_list_html(m, E)}
+{QCSS}<details class="mk-all"><summary><span>📋 सभी प्रश्न देखें <small>(उत्तर व व्याख्या सहित)</small></span></summary>
+<p style="color:var(--mute);margin:8px 0 6px">किसी भी प्रश्न पर क्लिक करके उसका सही उत्तर और हल देखें। टेस्ट देना हो तो पहले ऊपर से टेस्ट शुरू करें।</p>{_list_html(m, E)}</details>
 <div class="note">प्रश्न आयोग की परीक्षा में पूछे गए हैं; उत्तर आयोग की उत्तर कुंजी के अनुसार हैं। व्याख्या, अनुवाद और टेस्ट का स्वरूप हमारी टीम ने तैयार किया है। कोई गलती दिखे तो WhatsApp 9711449696 पर बताएँ।</div>
 <p><a href="{p}{ex["index"]}">← {E(m["exam"])} के सभी पिछले प्रश्न-पत्र (तिथि व पाली-वार)</a></p>
 </main>
