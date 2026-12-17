@@ -511,24 +511,15 @@ YOJANA_URLS = _yb.build({"E": E, "page": page, "crumbs": crumbs, "SITE": SITE, "
 # ---------- home page injection ----------
 idx = open(os.path.join(ROOT, "src", "index.html"), encoding="utf-8").read()
 def chip(v): return f'<li><a href="naukri/{v["slug"]}.html"><b>{E(v["short"])}</b><span>{E(v["key"])}</span></a></li>'
-cols = [(("open","upcoming"),"ऑनलाइन फॉर्म","#0f8a4b","online-form.html"),(("exam",),"एडमिट कार्ड / परीक्षा","#1E6FB8","admit-card.html"),(("key",),"आंसर की","#0b7a75","answer-key.html"),(("result",),"रिज़ल्ट","#b0123a","result.html")]
-board = "".join('<div class="nbc"><h3 style="--c:%s"><i></i>%s<a href="%s">सभी →</a></h3><ul>' % (c,t,u) + "".join(chip(v) for v in [x for x in VACANCIES if x["status"] in st][:6]) + '</ul></div>' for st,t,c,u in cols)
+cols = [(("open","upcoming"),"ऑनलाइन फॉर्म","#0f8a4b","online-form.html","✎"),(("exam",),"एडमिट कार्ड / परीक्षा","#1E6FB8","admit-card.html","▣"),(("key",),"आंसर की","#0b7a75","answer-key.html","✓"),(("result",),"रिज़ल्ट","#b0123a","result.html","★")]
+def jrow(v): return f'<li><a href="naukri/{v["slug"]}.html"><b>{E(v["short"])}</b><span>{E(v["key"])}</span></a></li>'
+board = "".join(f'<div class="jc" style="--c:{c}"><h3><i>{ic}</i>{t}<small>{sum(1 for x in VACANCIES if x["status"] in st)}</small></h3><ul>' + "".join(jrow(v) for v in [x for x in VACANCIES if x["status"] in st][:5]) + f'</ul><a class="more" href="{u}">सभी {t} →</a></div>' for st,t,c,u,ic in cols)
 NOTIF = f'''<!--NOTIF-START-->
-<style>
-.notif{{background:#fff;padding:22px 0 24px;border-bottom:1px solid var(--line)}}
-.nhead{{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:6px 16px;margin-bottom:14px}}
-.nhead h2{{font-size:clamp(28px,3.2vw,38px)}}.nhead span{{font-size:14px;color:var(--mute)}}.nhead a{{font-weight:800;color:var(--red)}}
-.nb{{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}}.nbc:nth-child(4){{background:var(--pink)}}.nbc h3 a{{margin-left:auto;font-size:13px;color:var(--red)}}
-.nbc{{background:var(--peach);border-radius:18px;padding:14px 14px 10px}}.nbc:nth-child(2){{background:var(--sky)}}.nbc:nth-child(3){{background:var(--cream)}}
-.nbc h3{{display:flex;align-items:center;gap:8px;font-size:18px;font-weight:800;color:var(--navy);margin:0 0 8px}}.nbc h3 i{{width:10px;height:10px;border-radius:50%;background:var(--c);box-shadow:0 0 0 4px #fff}}
-.nbc ul{{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}}
-.nbc a{{display:flex;flex-direction:column;background:#fff;border-radius:12px;padding:9px 12px;line-height:1.3;box-shadow:0 6px 14px -12px rgba(19,49,92,.6)}}
-.nbc a:hover b{{color:var(--red)}}.nbc b{{color:var(--navy);font-size:16px}}.nbc a span{{font-size:14px;color:var(--mute);font-weight:600}}
-@media(max-width:1000px){{.nb{{grid-template-columns:1fr 1fr}}}}@media(max-width:600px){{.nb{{grid-template-columns:1fr}}}}
-</style>
-<section class="notif" aria-labelledby="nh"><div class="wrap">
-<div class="nhead"><h2 id="nh">ताज़ा भर्ती सूचनाएँ</h2><span>अपडेट: {UPDATED_HI} · <a href="sarkari-naukri.html">सभी भर्तियाँ देखें →</a></span></div>
-<div class="nb">{board}</div></div></section>
+<section class="jobs" aria-labelledby="nh"><div class="wrap">
+<div class="sh"><div><h2 id="nh">सरकारी नौकरी — ताज़ा अपडेट</h2><p>ऑनलाइन फॉर्म, एडमिट कार्ड, आंसर की और रिज़ल्ट — आधिकारिक लिंक के साथ · अपडेट: {UPDATED_HI}</p></div><a class="all" href="sarkari-naukri.html">सभी भर्तियाँ →</a></div>
+<div class="jb">{board}</div>
+<div class="ql"><a href="yojana.html">🏛️ सरकारी योजना</a><a href="pyq.html">📄 पिछले प्रश्न-पत्र</a><a href="ssc-gd-previous-year-paper.html">📝 SSC GD मॉक टेस्ट</a><a href="guide/index.html">📚 सिलेबस व पैटर्न</a><a href="naukri/c-up.html">UP सरकारी नौकरी</a><a href="naukri/c-teaching.html">शिक्षक भर्ती</a></div>
+</div></section>
 <!--NOTIF-END-->'''
 UPD = f'''<!--UPD-START-->
 <section class="band" id="updates"><div class="wrap">
@@ -553,10 +544,8 @@ TICK = "".join(f'<li><a href="naukri/{v["slug"]}.html">{E(v["short"])} — <b>{E
 idx = re.sub(r'<ul id="tick">.*?</ul>', '<ul id="tick">'+TICK+'</ul>', idx, count=1, flags=re.S)
 idx = idx.replace('<span class="lab">नए बैच</span>','<span class="lab">ताज़ा सूचना</span>')
 
-if "<!--CA-START-->" in idx:
-    idx = re.sub(r"<!--CA-START-->.*?<!--CA-END-->", lambda m: CA_BAND, idx, flags=re.S)
-else:
-    idx = idx.replace("<!--NOTIF-START-->", CA_BAND + "\n<!--NOTIF-START-->", 1)
+# current-affairs band removed from the home page by owner's choice (17 Dec 2026); the LIVE bubble stays
+idx = re.sub(r"<!--CA-START-->.*?<!--CA-END-->", "", idx, flags=re.S)
 from ca_build import bubble as _bub
 BUB = "<!--BUB-START-->" + _bub("") + "<!--BUB-END-->"
 if "<!--BUB-START-->" in idx:
