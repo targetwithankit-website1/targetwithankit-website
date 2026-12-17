@@ -25,22 +25,52 @@ def bubble(prefix=""):
     return BUBBLE_CSS + f'<a class="cab" href="{prefix}current-affairs.html" aria-label="करंट अफेयर्स — आज की ख़बरें"><span>करंट</span><b>अफेयर्स</b><i>LIVE</i></a>'
 
 CAT_COL = ["#1E6FB8","#D7193A","#0f8a4b","#6a3fb5","#c2410c","#0b7a75","#13315C","#b0123a","#a15c00"]
-def figure(slug, cat, prefix=""):
-    """Photo with credit if available; otherwise a category illustration (no stock photos of people)."""
+_ICO = {  # simple line icons per category (no photos of people)
+ "राष्ट्रीय": '<path d="M4 21V4"/><path d="M4 4h12l-2 4 2 4H4"/>',
+ "अंतरराष्ट्रीय": '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.5 3 14.5 0 18M12 3c-3 3.5-3 14.5 0 18"/>',
+ "अर्थव्यवस्था व बैंकिंग": '<path d="M7 5h10M7 9h10M10 5c4 0 4 8 0 8H7l7 7"/>',
+ "योजना व पहल": '<path d="M9 3h6v3H9z"/><path d="M15 4h3v17H6V4h3"/><path d="M9 11h6M9 15h4"/>',
+ "नियुक्ति": '<circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/>',
+ "पुरस्कार": '<circle cx="12" cy="9" r="6"/><path d="M8.5 14L7 22l5-3 5 3-1.5-8"/>',
+ "रक्षा": '<path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/>',
+ "विज्ञान व तकनीक": '<path d="M12 2c3 2 5 6 5 10l-2 3H9l-2-3c0-4 2-8 5-10z"/><path d="M9 15l-2 5 3-2M15 15l2 5-3-2"/><circle cx="12" cy="9" r="1.6"/>',
+ "खेल": '<path d="M7 4h10v4a5 5 0 0 1-10 0z"/><path d="M7 6H4c0 3 1 4 3 4M17 6h3c0 3-1 4-3 4M12 13v4M8 21h8M9 17h6"/>',
+ "रिपोर्ट व सूचकांक": '<path d="M4 20V4M4 20h16"/><path d="M8 16v-4M12 16V8M16 16v-7"/>',
+ "पर्यावरण": '<path d="M5 19c0-8 6-14 15-14 0 9-6 15-14 15"/><path d="M5 19l7-7"/>',
+ "स्वास्थ्य": '<path d="M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.5A4 4 0 0 1 19 10c0 5.5-7 10-7 10z"/><path d="M9 11h6M12 8v6"/>',
+ "शिक्षा": '<path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c3 2 9 2 12 0v-5"/>',
+ "राज्य": '<path d="M9 4l-5 2v14l5-2 6 2 5-2V4l-5 2z"/><path d="M9 4v14M15 6v14"/>',
+ "निधन": '<path d="M12 3c2 3 2 5 0 7-2-2-2-4 0-7z"/><path d="M6 21h12M8 21v-7h8v7"/>',
+ "महत्वपूर्ण दिवस": '<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>',
+}
+def figure(slug, cat, prefix="", title=""):
+    """Related photo (credit + link) fitted inside a 16:9 frame; otherwise a category graphic (no stock photos of people)."""
     if slug in IMG:
         url, credit, link = IMG[slug]
         src = url if url.startswith("http") else prefix + url.lstrip("/")
         cap = E(credit) if credit else ""
         if link: cap = f'<a href="{E(link)}" rel="nofollow noopener" target="_blank">{cap or "चित्र स्रोत"}</a>'
-        return f'<figure class="caimg"><img src="{E(src)}" alt="{E(cat)} — प्रतीकात्मक चित्र" loading="lazy" decoding="async" referrerpolicy="no-referrer"><figcaption>{cap}</figcaption></figure>'
+        return (f'<figure class="caimg"><div class="fr" style="background-image:url(\'{E(src)}\')"><img src="{E(src)}" alt="{E(title or cat)} — प्रतीकात्मक चित्र" loading="lazy" decoding="async" referrerpolicy="no-referrer" '
+                f'onerror="this.closest(\'figure\').classList.add(\'nx\')"></div><figcaption>{cap}</figcaption></figure>')
     col = CAT_COL[sum(map(ord, cat)) % len(CAT_COL)]
-    return f'<div class="cabn" style="--k:{col}" aria-hidden="true"><b>{E(cat)}</b><span>करंट अफेयर्स · Target with Ankit</span></div>'
+    ico = _ICO.get(cat, _ICO["राष्ट्रीय"])
+    return (f'<div class="cabn" style="--k:{col}" aria-hidden="true"><div class="cbt"><em>{E(cat)}</em><b>{E(title)}</b><span>करंट अफेयर्स · Target with Ankit</span></div>'
+            f'<i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">{ico}</svg></i></div>')
 
-FIG_CSS = """.caimg{margin:18px 0 0;border-radius:18px;overflow:hidden;background:#eef3fa;border:1px solid var(--line)}.caimg img{width:100%;aspect-ratio:16/9;object-fit:cover}
-.caimg figcaption{font-size:12px;color:var(--mute);padding:6px 12px}.caimg figcaption a{color:var(--mute)}
-.cabn{margin:18px 0 0;border-radius:18px;aspect-ratio:16/6;min-height:120px;display:flex;flex-direction:column;justify-content:flex-end;padding:18px 22px;color:#fff;position:relative;overflow:hidden;background:linear-gradient(120deg,var(--k),#13315C)}
-.cabn::before,.cabn::after{content:"";position:absolute;border-radius:50%;background:rgba(255,255,255,.12)}.cabn::before{width:240px;height:240px;right:-60px;top:-90px}.cabn::after{width:140px;height:140px;right:120px;bottom:-70px}
-.cabn b{font:600 clamp(34px,6vw,56px)/1 "Teko","Mukta",sans-serif;position:relative}.cabn span{font-size:14px;opacity:.85;position:relative}"""
+FIG_CSS = """.caimg{margin:4px 0 14px;border-radius:14px;overflow:hidden;background:#eef3fa;border:1px solid var(--line)}
+.caimg .fr{position:relative;aspect-ratio:16/9;background-size:cover;background-position:center;overflow:hidden}
+.caimg .fr::before{content:"";position:absolute;inset:-20px;background:inherit;filter:blur(18px) brightness(.85);transform:scale(1.1)}
+.caimg img{position:relative;z-index:1;width:100%;height:100%;object-fit:contain}
+.caimg.nx{display:none}
+.caimg figcaption{font-size:12px;color:var(--mute);padding:6px 12px;line-height:1.4}.caimg figcaption a{color:var(--mute)}
+.cabn{margin:4px 0 14px;border-radius:14px;aspect-ratio:16/7;min-height:150px;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:20px 24px;color:#fff;position:relative;overflow:hidden;background:linear-gradient(120deg,var(--k),#13315C)}
+.cabn::before{content:"";position:absolute;width:260px;height:260px;right:-70px;top:-90px;border-radius:50%;background:rgba(255,255,255,.1)}
+.cabn::after{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.1) 1.3px,transparent 1.5px);background-size:16px 16px;-webkit-mask-image:linear-gradient(90deg,transparent 40%,#000);mask-image:linear-gradient(90deg,transparent 40%,#000)}
+.cabn .cbt{position:relative;z-index:1;min-width:0}.cabn em{font-style:normal;font-size:12.5px;font-weight:800;background:rgba(255,255,255,.18);border-radius:6px;padding:3px 9px}
+.cabn b{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;margin:10px 0 8px;font:800 clamp(18px,2.6vw,26px)/1.3 "Mukta",sans-serif}
+.cabn span{font-size:13px;opacity:.85}
+.cabn i{position:relative;z-index:1;flex:none;width:clamp(76px,14vw,120px);aspect-ratio:1;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.14);box-shadow:0 0 0 12px rgba(255,255,255,.06)}
+.cabn i svg{width:52%;height:52%}"""
 
 def build(OUT, SITE, APP, UPDATED, UPDATED_HI, page, crumbs, ld):
     os.makedirs(OUT+"/ca", exist_ok=True)
@@ -59,7 +89,8 @@ def build(OUT, SITE, APP, UPDATED, UPDATED_HI, page, crumbs, ld):
         same = [x for x in order if x[1]==d and x[0]!=slug][:8]
         pts_html = "".join(f'<li><span>{j+1}</span><p>{E(t)}</p></li>' for j,t in enumerate(pts))
         _dt = DETAIL.get(slug, "")
-        detail_html = ('<section class="dtl"><h2>विस्तृत जानकारी</h2>' + "".join(f"<p>{E(par.strip())}</p>" for par in _dt.split("\n") if par.strip()) + '</section>') if _dt else ''
+        _fig = figure(slug, cat, p, title)
+        detail_html = ('<section class="dtl"><h2>विस्तृत जानकारी</h2>' + _fig + "".join(f"<p>{E(par.strip())}</p>" for par in _dt.split("\n") if par.strip()) + '</section>') if _dt else _fig
         same_html = "".join(f'<a href="{x[0]}.html"><em>{E(x[2])}</em>{E(x[3])}</a>' for x in same)
         nav = (f'<a class="pn" href="{prev_[0]}.html">← पिछली ख़बर<br><b>{E(prev_[3])}</b></a>' if prev_ else '<span></span>') + \
               (f'<a class="pn r" href="{next_[0]}.html">अगली ख़बर →<br><b>{E(next_[3])}</b></a>' if next_ else '<span></span>')
@@ -75,7 +106,7 @@ def build(OUT, SITE, APP, UPDATED, UPDATED_HI, page, crumbs, ld):
         body = f'''{css}<div class="hero-in"><div class="wrap">{ch}
 <div class="meta" style="margin-top:6px">{live}<span class="tagc">{E(cat)}</span><span>{hdate(d)}</span></div>
 <h1 style="margin-top:12px;font-size:clamp(32px,4.4vw,50px)">{E(title)}</h1></div></div>
-<main class="wrap" style="max-width:900px">{figure(slug, cat, p)}
+<main class="wrap" style="max-width:900px">
 {detail_html}
 <h2>परीक्षा के लिए महत्वपूर्ण बिंदु <small style="font-size:.55em;color:var(--mute);font-family:inherit">(शॉर्ट नोट्स)</small></h2><ol class="pts">{pts_html}</ol>
 <div class="pnav">{nav}</div>
