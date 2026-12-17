@@ -1,0 +1,2327 @@
+{
+ "slug": "ssc-gd-2024-28-feb-shift-1",
+ "exam": "SSC GD",
+ "year": 2024,
+ "date": "2024-02-28",
+ "date_hi": "28 फ़रवरी 2024",
+ "shift": 1,
+ "time": "9:00 AM – 10:00 AM",
+ "title_hi": "SSC GD 2024 — 28 फ़रवरी, पाली 1 (9:00 AM – 10:00 AM)",
+ "title_en": "SSC GD 2024 — 28 February, Shift 1 (9:00 AM – 10:00 AM)",
+ "minutes": 60,
+ "plus": 2,
+ "minus": 0.25,
+ "order": 2281,
+ "passages": {
+  "pe": {
+   "en": "Concerned (1) ______ the pollution levels and the role firecrackers played in (2) ______ it, the Supreme Court last October banned the sale, use and manufacture of crackers that (3) ______ not ‘green’. This meant that these crackers couldn’t be loud (4) ______ a certain limit and had to be (5) ______ by the Petroleum and Explosives Safety Organisation (PESO)."
+  },
+  "ph": {
+   "hi": "निःसंदेह भारत के लोग विराट (1) ______ वाले हैं। वे सबको अपना लेते हैं। (2) ______ संस्कृतियों के पश्चात भी सब आपस में (3) ______ सहयोग भाव बनाए रखते हैं। एक-दूसरे के साथ (4) ______ कर रहते हैं। यही हमारी भारतीय संस्कृति की (5) ______ है।"
+  }
+ },
+ "sections": [
+  {
+   "key": "A",
+   "hi": "सामान्य बुद्धि एवं तर्कशक्ति",
+   "en": "General Intelligence & Reasoning",
+   "q": [
+    {
+     "q": {
+      "hi": "निम्नलिखित प्रश्न में, तीन कथन और उसके बाद I और II क्रमांकित दो निष्कर्ष दिए गए हैं। दिए गए कथनों को सत्य मानते हुए, चाहे वे सामान्यतः ज्ञात तथ्यों से भिन्न प्रतीत होते हों, निश्चय कीजिए कि दिए गए निष्कर्षों में से कौन-सा निष्कर्ष कथनों का तार्किक रूप से अनुसरण करता है।\nकथन I: कुछ फ़ोन, लैपटॉप हैं।\nकथन II: कुछ लैपटॉप, टैबलेट हैं।\nकथन III: कुछ टैबलेट, डेस्कटॉप हैं।\nनिष्कर्ष I: कुछ फ़ोन, डेस्कटॉप हैं।\nनिष्कर्ष II: सभी टैबलेट, फ़ोन हैं।",
+      "en": "Assume the statements are true and decide which conclusion logically follows.\nStatement I: Some phones are laptops.\nStatement II: Some laptops are tablets.\nStatement III: Some tablets are desktops.\nConclusion I: Some phones are desktops.\nConclusion II: All tablets are phones."
+     },
+     "o": {
+      "hi": [
+       "केवल निष्कर्ष I अनुसरण करता है",
+       "न तो निष्कर्ष I और न ही II अनुसरण करता है",
+       "निष्कर्ष I और II दोनों अनुसरण करते हैं",
+       "केवल निष्कर्ष II अनुसरण करता है"
+      ],
+      "en": [
+       "Only conclusion I follows",
+       "Neither I nor II follows",
+       "Both I and II follow",
+       "Only conclusion II follows"
+      ]
+     },
+     "a": 1,
+     "x": {
+      "hi": "तीनों कथन 'कुछ' वाले हैं, इसलिए फ़ोन का डेस्कटॉप या टैबलेट से कोई पक्का संबंध नहीं बनता।",
+      "en": "All three statements are 'some' statements, so no definite link of phones with desktops or tablets follows."
+     }
+    },
+    {
+     "q": {
+      "hi": "दिए गए विकल्पों में से किन दो संख्याओं को आपस में बदलने पर निम्नलिखित समीकरण सही होगा?\n25 − 28 + 21 × 10 ÷ 5 = 43",
+      "en": "Which two numbers should be interchanged to make the equation correct?\n25 − 28 + 21 × 10 ÷ 5 = 43"
+     },
+     "o": {
+      "hi": [
+       "10 और 43",
+       "21 और 28",
+       "5 और 28",
+       "21 और 25"
+      ],
+      "en": [
+       "10 and 43",
+       "21 and 28",
+       "5 and 28",
+       "21 and 25"
+      ]
+     },
+     "a": 3,
+     "x": {
+      "hi": "21 व 25 बदलने पर: 21 − 28 + 25 × 10 ÷ 5 = 21 − 28 + 50 = 43। ✔",
+      "en": "Swapping 21 and 25: 21 − 28 + 50 = 43."
+     }
+    },
+    {
+     "q": {
+      "hi": "निम्नलिखित प्रश्न में, दिए गए विकल्पों में से संबंधित अक्षर-युग्म का चयन कीजिए।\nKX : LZ :: ?",
+      "en": "Select the related letter pair from the given options.\nKX : LZ :: ?"
+     },
+     "o": {
+      "hi": [
+       "MO : AZ",
+       "PS : QU",
+       "TU : AA",
+       "CB : AA"
+      ],
+      "en": [
+       "MO : AZ",
+       "PS : QU",
+       "TU : AA",
+       "CB : AA"
+      ]
+     },
+     "a": 1,
+     "x": {
+      "hi": "पहला अक्षर +1, दूसरा +2: KX → LZ; PS → QU।",
+      "en": "The first letter moves +1 and the second +2: KX → LZ; PS → QU."
+     }
+    },
+    {
+     "q": {
+      "hi": "निम्नलिखित प्रश्न में, दिए गए विकल्पों में से उस आकृति का चयन कीजिए जिसे प्रश्न चिह्न (?) के स्थान पर रखा जा सकता है।",
+      "en": "Select the figure that can replace the question mark (?)."
+     },
+     "o": {
+      "hi": [
+       "1",
+       "2",
+       "3",
+       "4"
+      ],
+      "en": [
+       "1",
+       "2",
+       "3",
+       "4"
+      ]
+     },
+     "a": 3,
+     "x": {
+      "hi": "संख्या −5, −6, −7, −8: 231 − 8 = 223। भुजाएँ 7, 6, 5, 4, 3 और आकृति बारी-बारी से खाली-भरी: खाली त्रिभुज — विकल्प D।",
+      "en": "The number falls by 5, 6, 7, 8: 231 − 8 = 223. Sides go 7, 6, 5, 4, 3 and shapes alternate hollow and filled, so a hollow triangle — option D."
+     },
+     "img": "uploads/mock/ssc-gd-2024-28-feb-shift-1/a4.png",
+     "oimg": [
+      "uploads/mock/ssc-gd-2024-28-feb-shift-1/a4-1.png",
+      "uploads/mock/ssc-gd-2024-28-feb-shift-1/a4-2.png",
+      "uploads/mock/ssc-gd-2024-28-feb-shift-1/a4-3.png",
+      "uploads/mock/ssc-gd-2024-28-feb-shift-1/a4-4.png"
+     ]
+    },
+    {
+     "q": {
+      "hi": "यदि 'R × S' का अर्थ है 'R, S की माँ है'।\nयदि 'R + S' का अर्थ है 'R, S का बेटा है'।\nयदि 'R ÷ S' का अर्थ है 'R, S की बेटी है'।\nयदि 'R − S' का अर्थ है 'R, S का पति है'।\nव्यंजक 'A + D − C × B' में A का B से क्या संबंध है?",
+      "en": "'R × S' means 'R is the mother of S'\n'R + S' means 'R is the son of S'\n'R ÷ S' means 'R is the daughter of S'\n'R − S' means 'R is the husband of S'\nIn 'A + D − C × B', how is A related to B?"
+     },
+     "o": {
+      "hi": [
+       "पति",
+       "पिता",
+       "बेटा",
+       "भाई"
+      ],
+      "en": [
+       "Husband",
+       "Father",
+       "Son",
+       "Brother"
+      ]
+     },
+     "a": 3,
+     "x": {
+      "hi": "A, D का बेटा है; D, C का पति है; C, B की माँ है। A और B एक ही माता-पिता की संतान हैं, इसलिए A, B का भाई है।",
+      "en": "A is D's son, D is C's husband and C is B's mother. A and B have the same parents, so A is B's brother."
+     }
+    },
+    {
+     "q": {
+      "hi": "निम्नलिखित में से कौन-सा अक्षर-समूह दी गई श्रृंखला में रिक्त स्थान पर आएगा?\nBMM, DOO, ______, HSS, JUU",
+      "en": "Which letter group will fill the blank in the series?\nBMM, DOO, ______, HSS, JUU"
+     },
+     "o": {
+      "hi": [
+       "EQQ",
+       "FQQ",
+       "FPP",
+       "ERR"
+      ],
+      "en": [
+       "EQQ",
+       "FQQ",
+       "FPP",
+       "ERR"
+      ]
+     },
+     "a": 1,
+     "x": {
+      "hi": "हर अक्षर +2: DOO → FQQ → HSS।",
+      "en": "Each letter moves +2: DOO → FQQ → HSS."
+     }
+    },
+    {
+     "q": {
+      "hi": "एक निश्चित कूट भाषा में, यदि 'PANTRY' को '274365' लिखा जाता है, 'STEADY' को '931785' लिखा जाता है, तो उसी कूट भाषा में 'DATES' को कैसे लिखा जाएगा?",
+      "en": "In a certain code, 'PANTRY' is written as '274365' and 'STEADY' as '931785'. How will 'DATES' be written?"
+     },
+     "o": {
+      "hi": [
+       "03847",
+       "87319",
+       "83974",
+       "23915"
+      ],
+      "en": [
+       "03847",
+       "87319",
+       "83974",
+       "23915"
+      ]
+     },
+     "a": 1,
+     "x": {
+      "hi": "D = 8, A = 7, T = 3, E = 1, S = 9 → 87319।",
+      "en": "D = 8, A = 7, T = 3, E = 1, S = 9, giving 87319."
+     }
+    },
+    {
+     "q": {
+      "hi": "निम्न में से कौन-सी उत्तर आकृति प्रश्न आकृति के पैटर्न को पूरा करेगी? (घूर्णन की अनुमति नहीं है)",
+      "en": "Which answer figure will complete the pattern? (Rotation not allowed)"
+     },
+     "o": {
+      "hi": [
+       "1",
+       "2",
+       "3",
+       "4"
+      ],
+      "en": [
+       "1",
+       "2",
+       "3",
+       "4"
+      ]
+     },
+     "a": 0,
+     "x": {
+      "hi": "खाली भाग दाईं ओर वाले भाग का बायाँ-दायाँ प्रतिबिंब होगा — विकल्प A।",
+      "en": "The missing part is the left-right mirror image of the part on its right — option A."
+     },
+     "img": "uploads/mock/ssc-gd-2024-28-feb-shift-1/a8.png",
+     "oimg": [
+      "uploads/mock/ssc-gd-2024-28-feb-shift-1/a8-1.png",
+      "uploads/mock/ssc-gd-2024-28-feb-shift-1/a8-2.png",
+      "uploads/mock/ssc-gd-2024-28-feb-shift-1/a8-3.png",
+      "uploads/mock/ssc-gd-2024-28-feb-shift-1/a8-4.png"
+     ]
+    },
+    {
+     "q": {
+      "hi": "एक निश्चित कूट भाषा में, 'SLOT' को 'PHLP' लिखा जाता है। उसी कूट भाषा में 'YOGA' को कैसे लिखा जाएगा?",
+      "en": "In a certain code, 'SLOT' is written as 'PHLP'. How will 'YOGA' be written?"
+     },
+     "o": {
+      "hi": [
+       "VKEW",
+       "VKDW",
+       "VKCW",
+       "VKDV"
+      ],
+      "en": [
+       "VKEW",
+       "VKDW",
+       "VKCW",
+       "VKDV"
+      ]
+     },
+     "a": 1,
+     "x": {
+      "hi": "अक्षर क्रमशः −3, −4, −3, −4: YOGA → VKDW।",
+      "en": "The letters move −3, −4, −3, −4: YOGA → VKDW."
+     }
+    },
+    {
+     "q": {
+      "hi": "पाँच व्यक्ति A, B, C, D और E एक वृत्ताकार मेज़ के चारों ओर केंद्र की ओर मुख करके बैठे हैं (परंतु ज़रूरी नहीं कि वे इसी क्रम में बैठे हों)। C और D के बीच में केवल एक व्यक्ति बैठा है (जब केवल एक तरफ़ से गिना जाता है)। B, D के बाईं ओर से दूसरे स्थान पर बैठा है। A, B के ठीक दाईं ओर बैठा है। C के ठीक दाईं ओर कौन बैठा है?",
+      "en": "Five persons A, B, C, D and E sit around a circular table facing the centre (not necessarily in this order). Only one person sits between C and D (counted from one side). B is second to the left of D. A is immediately right of B. Who sits immediately right of C?"
+     },
+     "o": {
+      "hi": [
+       "E",
+       "D",
+       "A",
+       "B"
+      ],
+      "en": [
+       "E",
+       "D",
+       "A",
+       "B"
+      ]
+     },
+     "a": 3,
+     "x": {
+      "hi": "दाईं ओर चलते हुए क्रम: B, A, D, E, C। C के ठीक दाईं ओर B है।",
+      "en": "Moving right the order is B, A, D, E, C. So B is immediately right of C."
+     }
+    },
+    {
+     "q": {
+      "hi": "दिए गए विकल्पों में से निम्नलिखित श्रृंखला से लुप्त संख्या का चयन कीजिए।\n625, 600, 575, 550, 525, ?",
+      "en": "Select the missing number in the series.\n625, 600, 575, 550, 525, ?"
+     },
+     "o": {
+      "hi": [
+       "518",
+       "500",
+       "510",
+       "490"
+      ],
+      "en": [
+       "518",
+       "500",
+       "510",
+       "490"
+      ]
+     },
+     "a": 1,
+     "x": {
+      "hi": "हर बार −25: 525 − 25 = 500।",
+      "en": "Subtract 25 each time: 525 − 25 = 500."
+     }
+    },
+    {
+     "q": {
+      "hi": "निम्नलिखित प्रश्न में दी गई आकृतियों के अनुसार कागज के एक टुकड़े को मोड़कर उसमें छेद किया जाता है। विकल्पों में दी गई आकृतियों में से बताइए कि खोले जाने पर यह कैसा दिखाई देगा?",
+      "en": "Select the related letter pair from the given options."
+     },
+     "o": {
+      "hi": [
+       "1",
+       "2",
+       "3",
+       "4"
+      ],
+      "en": [
+       "1",
+       "2",
+       "3",
+       "4"
+      ]
+     },
+     "a": 3,
+     "x": {
+      "hi": "दोनों मोड़ों की रेखाओं पर प्रतिबिंब बनेगा: छोटे छेद ऊपर-नीचे किनारे की ओर और बड़े छेद बीच की ओर — विकल्प D।",
+      "en": "The cuts are mirrored about both folds: small holes go towards the top and bottom edges and large ones towards the middle — option D."
+     },
+     "img": "uploads/mock/ssc-gd-2024-28-feb-shift-1/a12.png",
+     "oimg": [
+      "uploads/mock/ssc-gd-2024-28-feb-shift-1/a12-1.png",
+      "uploads/mock/ssc-gd-2024-28-feb-shift-1/a12-2.png",
+      "uploads/mock/ssc-gd-2024-28-feb-shift-1/a12-3.png",
+      "uploads/mock/ssc-gd-2024-28-feb-shift-1/a12-4.png"
+     ]
+    },
+    {
+     "q": {
+      "hi": "दिए गए शब्दों को उसी क्रम में व्यवस्थित कीजिए, जिस क्रम में वे अंग्रेज़ी शब्दकोश में आते हैं।\n1. Award  2. Await  3. Away  4. Awake  5. Aware",
+      "en": "Arrange the words in the order of an English dictionary.\n1. Award  2. Await  3. Away  4. Awake  5. Aware"
+     },
+     "o": {
+      "hi": [
+       "2, 4, 1, 3, 5",
+       "3, 2, 1, 4, 5",
+       "2, 4, 1, 5, 3",
+       "3, 2, 1, 5, 4"
+      ],
+      "en": [
+       "2, 4, 1, 3, 5",
+       "3, 2, 1, 4, 5",
+       "2, 4, 1, 5, 3",
+       "3, 2, 1, 5, 4"
+      ]
+     },
+     "a": 2,
+     "x": {
+      "hi": "क्रम: Await → Awake → Award → Aware → Away = 2, 4, 1, 5, 3।",
+      "en": "Order: Await, Awake, Award, Aware, Away = 2, 4, 1, 5, 3."
+     }
+    },
+    {
+     "q": {
+      "hi": "निम्नलिखित प्रश्न में, विकल्पों में दी गई उस आकृति का चयन कीजिए जिसे प्रश्न चिह्न (?) के स्थान पर रखा जा सकता है।",
+      "en": "Select the figure that can replace the question mark (?)."
+     },
+     "o": {
+      "hi": [
+       "1",
+       "2",
+       "3",
+       "4"
+      ],
+      "en": [
+       "1",
+       "2",
+       "3",
+       "4"
+      ]
+     },
+     "a": 2,
+     "x": {
+      "hi": "आकृति हर बार घड़ी की दिशा में 45° घूमती है; अब पंचभुज नीचे दाएँ और तीर ऊपर बाएँ होगा — विकल्प C।",
+      "en": "The figure turns 45° clockwise each time, so the pentagon is at the lower right and the arrow points to the upper left — option C."
+     },
+     "img": "uploads/mock/ssc-gd-2024-28-feb-shift-1/a14.png",
+     "oimg": [
+      "uploads/mock/ssc-gd-2024-28-feb-shift-1/a14-1.png",
+      "uploads/mock/ssc-gd-2024-28-feb-shift-1/a14-2.png",
+      "uploads/mock/ssc-gd-2024-28-feb-shift-1/a14-3.png",
+      "uploads/mock/ssc-gd-2024-28-feb-shift-1/a14-4.png"
+     ]
+    },
+    {
+     "q": {
+      "hi": "निम्नलिखित प्रश्न में, दिए गए विकल्पों में से संबंधित अक्षरों का चयन कीजिए।\nAZC : VUX :: SUS : ?",
+      "en": "Select the related letters from the given options.\nAZC : VUX :: SUS : ?"
+     },
+     "o": {
+      "hi": [
+       "CKM",
+       "BAX",
+       "DCQ",
+       "NPN"
+      ],
+      "en": [
+       "CKM",
+       "BAX",
+       "DCQ",
+       "NPN"
+      ]
+     },
+     "a": 3,
+     "x": {
+      "hi": "हर अक्षर −5: SUS → NPN।",
+      "en": "Each letter moves −5: SUS → NPN."
+     }
+    },
+    {
+     "q": {
+      "hi": "दिए गए विकल्पों में से किन दो चिह्नों को आपस में बदलने पर निम्नलिखित समीकरण सही होगा?\n12 × 3 + 11 ÷ 4 − 32 = 16",
+      "en": "Which two signs should be interchanged to make the equation correct?\n12 × 3 + 11 ÷ 4 − 32 = 16"
+     },
+     "o": {
+      "hi": [
+       "+ और ÷",
+       "× और ÷",
+       "× और +",
+       "× और −"
+      ],
+      "en": [
+       "+ and ÷",
+       "× and ÷",
+       "× and +",
+       "× and −"
+      ]
+     },
+     "a": 1,
+     "x": {
+      "hi": "× व ÷ बदलने पर: 12 ÷ 3 + 11 × 4 − 32 = 4 + 44 − 32 = 16। ✔",
+      "en": "Swapping × and ÷: 4 + 44 − 32 = 16."
+     }
+    },
+    {
+     "q": {
+      "hi": "नीचे दी गईं विकल्प आकृतियों में से, उस आकृति का चयन कीजिए जिसमें प्रश्न आकृति छिपी/निहित है। (घूर्णन की अनुमति नहीं है)",
+      "en": "Select the option figure in which the given figure is embedded. (Rotation not allowed)"
+     },
+     "o": {
+      "hi": [
+       "1",
+       "2",
+       "3",
+       "4"
+      ],
+      "en": [
+       "1",
+       "2",
+       "3",
+       "4"
+      ]
+     },
+     "a": 3,
+     "x": {
+      "hi": "विकल्प D में बीच की रेखाओं और विकर्णों से प्रश्न आकृति (त्रिभुज और उसके नीचे खड़ी रेखा) बनती है।",
+      "en": "In option D the diagonals and middle lines form the given triangle with the upright line below it."
+     },
+     "img": "uploads/mock/ssc-gd-2024-28-feb-shift-1/a17.png",
+     "oimg": [
+      "uploads/mock/ssc-gd-2024-28-feb-shift-1/a17-1.png",
+      "uploads/mock/ssc-gd-2024-28-feb-shift-1/a17-2.png",
+      "uploads/mock/ssc-gd-2024-28-feb-shift-1/a17-3.png",
+      "uploads/mock/ssc-gd-2024-28-feb-shift-1/a17-4.png"
+     ]
+    },
+    {
+     "q": {
+      "hi": "निम्नलिखित में से कौन-सा अक्षर समूह दी गई श्रृंखला में प्रश्न चिह्न (?) के स्थान पर आएगा?\nYT, ?, AR, BQ, CP, DO",
+      "en": "Which letter group will replace the question mark (?) in the series?\nYT, ?, AR, BQ, CP, DO"
+     },
+     "o": {
+      "hi": [
+       "XS",
+       "ZS",
+       "XU",
+       "ZU"
+      ],
+      "en": [
+       "XS",
+       "ZS",
+       "XU",
+       "ZU"
+      ]
+     },
+     "a": 1,
+     "x": {
+      "hi": "पहला अक्षर +1, दूसरा −1: YT → ZS → AR।",
+      "en": "The first letter moves +1 and the second −1: YT → ZS → AR."
+     }
+    },
+    {
+     "q": {
+      "hi": "निम्नलिखित में से कौन-सी संख्या दी गई श्रृंखला में प्रश्न चिह्न (?) के स्थान पर आएगी?\n83, 79, 74, 68, 61, 53, ?",
+      "en": "Which number will replace the question mark (?) in the series?\n83, 79, 74, 68, 61, 53, ?"
+     },
+     "o": {
+      "hi": [
+       "48",
+       "44",
+       "42",
+       "46"
+      ],
+      "en": [
+       "48",
+       "44",
+       "42",
+       "46"
+      ]
+     },
+     "a": 1,
+     "x": {
+      "hi": "−4, −5, −6, −7, −8, −9: 53 − 9 = 44।",
+      "en": "Subtract 4, 5, 6, 7, 8, 9: 53 − 9 = 44."
+     }
+    },
+    {
+     "q": {
+      "hi": "पाँच सहकर्मी आलोक, भावना, चेतन, दिव्या और एकता एक वृत्ताकार मेज़ पर केंद्र की ओर मुख करके बैठे हैं। चेतन, जो एकता के ठीक बाईं ओर बैठा है, दिव्या के दाईं ओर से दूसरे स्थान पर बैठा है। भावना चेतन के बगल में नहीं बैठी है। भावना के दाईं ओर से दूसरे स्थान पर कौन बैठा/बैठी है?",
+      "en": "Five colleagues Alok, Bhavna, Chetan, Divya and Ekta sit around a circular table facing the centre. Chetan, immediately left of Ekta, is second to the right of Divya. Bhavna is not next to Chetan. Who is second to the right of Bhavna?"
+     },
+     "o": {
+      "hi": [
+       "एकता",
+       "आलोक",
+       "चेतन",
+       "दिव्या"
+      ],
+      "en": [
+       "Ekta",
+       "Alok",
+       "Chetan",
+       "Divya"
+      ]
+     },
+     "a": 1,
+     "x": {
+      "hi": "दाईं ओर चलते हुए क्रम: दिव्या, आलोक, चेतन, एकता, भावना। भावना से दाईं ओर दूसरा आलोक है।",
+      "en": "Moving right the order is Divya, Alok, Chetan, Ekta, Bhavna. Second to the right of Bhavna is Alok."
+     }
+    }
+   ]
+  },
+  {
+   "key": "B",
+   "hi": "सामान्य ज्ञान एवं सामान्य जागरूकता",
+   "en": "General Knowledge & General Awareness",
+   "q": [
+    {
+     "q": {
+      "hi": "विंबलडन ट्रॉफी (Wimbledon trophy) का संबंध निम्नलिखित में से किस खेल से है?",
+      "en": "Which sport is the Wimbledon trophy associated with?"
+     },
+     "o": {
+      "hi": [
+       "हॉकी",
+       "पोलो",
+       "क्रिकेट",
+       "लॉन टेनिस"
+      ],
+      "en": [
+       "Hockey",
+       "Polo",
+       "Cricket",
+       "Lawn tennis"
+      ]
+     },
+     "a": 3,
+     "x": {
+      "hi": "विंबलडन (लंदन, 1877 से) सबसे पुराना टेनिस टूर्नामेंट है और घास के कोर्ट पर होने वाला एकमात्र ग्रैंड स्लैम है।",
+      "en": "Wimbledon (London, since 1877) is the oldest tennis tournament and the only Grand Slam on grass."
+     }
+    },
+    {
+     "q": {
+      "hi": "भारत की संविधान सभा की स्थापना किस वर्ष की गई थी?",
+      "en": "In which year was the Constituent Assembly of India set up?"
+     },
+     "o": {
+      "hi": [
+       "1947",
+       "1946",
+       "1948",
+       "1945"
+      ],
+      "en": [
+       "1947",
+       "1946",
+       "1948",
+       "1945"
+      ]
+     },
+     "a": 1,
+     "x": {
+      "hi": "कैबिनेट मिशन योजना के तहत 1946 में; स्थायी अध्यक्ष डॉ. राजेंद्र प्रसाद और प्रारूप समिति के अध्यक्ष डॉ. आंबेडकर थे।",
+      "en": "In 1946 under the Cabinet Mission Plan; Dr Rajendra Prasad was President and Dr Ambedkar chaired the Drafting Committee."
+     }
+    },
+    {
+     "q": {
+      "hi": "निम्नलिखित में से कौन-सा उपाय ऋण-ग्रहण को छोड़कर, सरकार के कुल व्यय और कुल प्राप्तियों के बीच अंतर को दर्शाता है?",
+      "en": "Which measure shows the gap between the government's total expenditure and its total receipts excluding borrowings?"
+     },
+     "o": {
+      "hi": [
+       "प्राथमिक घाटा",
+       "राजकोषीय घाटा",
+       "राजस्व घाटा",
+       "सकल राजकोषीय घाटा"
+      ],
+      "en": [
+       "Primary deficit",
+       "Fiscal deficit",
+       "Revenue deficit",
+       "Gross fiscal deficit"
+      ]
+     },
+     "a": 1,
+     "x": {
+      "hi": "प्राथमिक घाटा = राजकोषीय घाटा − ब्याज भुगतान; राजस्व घाटा = राजस्व व्यय − राजस्व प्राप्तियाँ।",
+      "en": "Primary deficit = fiscal deficit − interest payments; revenue deficit = revenue expenditure − revenue receipts."
+     }
+    },
+    {
+     "q": {
+      "hi": "निम्नलिखित में से किसने राष्ट्रीय खेल (National Games) 2023 में कुल पदकों में से अधिकतम संख्या में पदक जीते?",
+      "en": "Who won the highest number of total medals at the National Games 2023?"
+     },
+     "o": {
+      "hi": [
+       "केरल",
+       "महाराष्ट्र",
+       "सर्विसेस",
+       "दिल्ली"
+      ],
+      "en": [
+       "Kerala",
+       "Maharashtra",
+       "Services",
+       "Delhi"
+      ]
+     },
+     "a": 1,
+     "x": {
+      "hi": "गोवा में हुए 37वें राष्ट्रीय खेलों में महाराष्ट्र ने 228 पदक (80 स्वर्ण) जीते। 38वें खेल 2025 में उत्तराखंड में हुए।",
+      "en": "At the 37th Games in Goa, Maharashtra won 228 medals (80 gold). The 38th were held in Uttarakhand in 2025."
+     }
+    },
+    {
+     "q": {
+      "hi": "गौतम बुद्ध ने बोध के लिए अपना रास्ता खोजने का फैसला किया, और बिहार के बोधगया में ______ के पेड़ के नीचे कई दिनों तक ध्यान किया।",
+      "en": "Gautama Buddha decided to find his own path to enlightenment and meditated for days under a ______ tree at Bodh Gaya in Bihar."
+     },
+     "o": {
+      "hi": [
+       "साल",
+       "पीपल",
+       "नीम",
+       "टीक"
+      ],
+      "en": [
+       "Sal",
+       "Peepal",
+       "Neem",
+       "Teak"
+      ]
+     },
+     "a": 1,
+     "x": {
+      "hi": "जन्म लुंबिनी (साल वृक्ष), ज्ञान बोधगया (पीपल), पहला उपदेश सारनाथ, महापरिनिर्वाण कुशीनगर।",
+      "en": "Birth at Lumbini, enlightenment at Bodh Gaya, first sermon at Sarnath and death at Kushinagar."
+     }
+    },
+    {
+     "q": {
+      "hi": "होली का वसंत त्योहार ______ राज्य में मैतेई जनजाति द्वारा याओशांग (Yaoshang) के रूप में मनाया जाता है, जो लगभग छः दिनों तक चलता है।",
+      "en": "The spring festival of Holi is celebrated as Yaoshang by the Meitei people of ______ for about six days."
+     },
+     "o": {
+      "hi": [
+       "मणिपुर",
+       "महाराष्ट्र",
+       "पश्चिम बंगाल",
+       "गोवा"
+      ],
+      "en": [
+       "Manipur",
+       "Maharashtra",
+       "West Bengal",
+       "Goa"
+      ]
+     },
+     "a": 0,
+     "x": {
+      "hi": "याओशांग में 'थाबल चोंगबा' नृत्य चाँदनी रात में होता है।",
+      "en": "During Yaoshang the 'Thabal Chongba' dance is held in moonlight."
+     }
+    },
+    {
+     "q": {
+      "hi": "निम्नलिखित में से कौन-सा अधिनियम राजनीतिक कैदियों को बिना मुकदमा चलाए दो साल तक हिरासत में रखने की अनुमति देता है?",
+      "en": "Which Act allowed the detention of political prisoners without trial for two years?"
+     },
+     "o": {
+      "hi": [
+       "भारत सरकार अधिनियम 1935 (Government of India Act 1935)",
+       "आर्म्स एक्ट (Arms Act)",
+       "रौलेट एक्ट (Rowlatt Act)",
+       "वर्नाक्युलर प्रेस एक्ट (Vernacular Press Act)"
+      ],
+      "en": [
+       "Government of India Act 1935",
+       "Arms Act",
+       "Rowlatt Act",
+       "Vernacular Press Act"
+      ]
+     },
+     "a": 2,
+     "x": {
+      "hi": "1919 का यह 'काला क़ानून' न्यायाधीश सिडनी रौलेट की समिति पर आधारित था; गांधीजी ने इसके विरुद्ध सत्याग्रह किया।",
+      "en": "This 1919 'black law' was based on Justice Sidney Rowlatt's committee; Gandhi launched a satyagraha against it."
+     }
+    },
+    {
+     "q": {
+      "hi": "भारत में, \"APEDA\" का संबंध निम्नलिखित में से किससे है?",
+      "en": "In India, what is APEDA related to?"
+     },
+     "o": {
+      "hi": [
+       "कृषि",
+       "हथियार और गोला बारूद",
+       "सूचना प्रौद्योगिकी सेवाएं",
+       "राजमार्ग"
+      ],
+      "en": [
+       "Agriculture",
+       "Arms and ammunition",
+       "Information technology services",
+       "Highways"
+      ]
+     },
+     "a": 0,
+     "x": {
+      "hi": "कृषि एवं प्रसंस्कृत खाद्य उत्पाद निर्यात विकास प्राधिकरण; 1986 में बना, वाणिज्य मंत्रालय के अधीन।",
+      "en": "Agricultural and Processed Food Products Export Development Authority, set up in 1986 under the Commerce Ministry."
+     }
+    },
+    {
+     "q": {
+      "hi": "न्यूटन के किस नियम के अनुसार प्रकृति में प्रत्येक क्रिया (बल) के लिए एक समान और विपरीत प्रतिक्रिया होती है?",
+      "en": "According to which law of Newton does every action (force) have an equal and opposite reaction?"
+     },
+     "o": {
+      "hi": [
+       "दूसरे",
+       "पहले",
+       "तीसरे",
+       "चौथे"
+      ],
+      "en": [
+       "Second",
+       "First",
+       "Third",
+       "Fourth"
+      ]
+     },
+     "a": 2,
+     "x": {
+      "hi": "उदाहरण: रॉकेट का ऊपर जाना, बंदूक का पीछे झटका देना, तैरना।",
+      "en": "Examples are a rocket's launch, a gun's recoil and swimming."
+     }
+    },
+    {
+     "q": {
+      "hi": "हर वर्ष फ्लेमिंगो महोत्सव (Flamingo festival) ______ में स्थित नेलापट्टू पक्षी अभयारण्य (Nellapattu Bird Sanctuary) के पास पुलिकट झील पर मनाया जाता है।",
+      "en": "Every year the Flamingo Festival is held at Pulicat Lake near the Nelapattu Bird Sanctuary in ______."
+     },
+     "o": {
+      "hi": [
+       "महाराष्ट्र",
+       "आंध्रप्रदेश",
+       "केरल",
+       "गोवा"
+      ],
+      "en": [
+       "Maharashtra",
+       "Andhra Pradesh",
+       "Kerala",
+       "Goa"
+      ]
+     },
+     "a": 1,
+     "x": {
+      "hi": "पुलिकट चिल्का के बाद भारत की दूसरी सबसे बड़ी खारे पानी की झील है; श्रीहरिकोटा इसी के पास है।",
+      "en": "Pulicat is India's second-largest brackish lagoon after Chilika; Sriharikota lies beside it."
+     }
+    },
+    {
+     "q": {
+      "hi": "भारत की छठी आर्थिक जनगणना निम्नलिखित में से किस वर्ष में आयोजित की गई थी?",
+      "en": "In which year was India's Sixth Economic Census conducted?"
+     },
+     "o": {
+      "hi": [
+       "2009",
+       "2013",
+       "2017",
+       "2019"
+      ],
+      "en": [
+       "2009",
+       "2013",
+       "2017",
+       "2019"
+      ]
+     },
+     "a": 1,
+     "x": {
+      "hi": "पहली 1977 में, छठी जनवरी 2013–अप्रैल 2014 में और सातवीं 2019 में शुरू हुई।",
+      "en": "The first was in 1977, the sixth in January 2013–April 2014 and the seventh began in 2019."
+     }
+    },
+    {
+     "q": {
+      "hi": "टेबल टेनिस में, एक सर्व (serve) जो नेट से टकराता है लेकिन फिर भी आगे निकल जाता है और प्रतिद्वंद्वी के सर्विस क्षेत्र (service area) में गिरता है, वह क्या कहलाता है?",
+      "en": "In table tennis, what is a serve called that touches the net but still lands in the opponent's service area?"
+     },
+     "o": {
+      "hi": [
+       "नेट बॉल (Net ball)",
+       "स्ट्रोक (Stroke)",
+       "फॉल्ट (Fault)",
+       "लेट (Let)"
+      ],
+      "en": [
+       "Net ball",
+       "Stroke",
+       "Fault",
+       "Let"
+      ]
+     },
+     "a": 3,
+     "x": {
+      "hi": "'लेट' में कोई अंक नहीं मिलता और सर्व दोबारा होती है।",
+      "en": "No point is scored on a let and the serve is taken again."
+     }
+    },
+    {
+     "q": {
+      "hi": "भारत में हरित क्रांति के प्रभाव के बारे में निम्नलिखित कथनों को पढ़िए।\nA. भारत खाद्यान्न के मामले में आत्मनिर्भर हो गया और केंद्रीय पूल में भी पर्याप्त भंडार था, यहां तक कि एक समय पर, भारत खाद्यान्न निर्यात करने की स्थिति में भी था।\nB. प्रति व्यक्ति खाद्यान्न की निवल उपलब्धता में भी वृद्धि हुई है।\nसही कथन/कथनों की पहचान कीजिए।",
+      "en": "Read the statements about the impact of the Green Revolution in India.\nA. India became self-sufficient in foodgrains with ample central stock and could even export at one time.\nB. Net per capita availability of foodgrains also rose.\nIdentify the correct statement(s)."
+     },
+     "o": {
+      "hi": [
+       "केवल A",
+       "A और B दोनों",
+       "केवल B",
+       "न तो A और न ही B"
+      ],
+      "en": [
+       "Only A",
+       "Both A and B",
+       "Only B",
+       "Neither A nor B"
+      ]
+     },
+     "a": 1,
+     "x": {
+      "hi": "दोनों सही हैं। सबसे अधिक लाभ गेहूँ को मिला; पंजाब, हरियाणा और पश्चिमी उत्तर प्रदेश आगे रहे।",
+      "en": "Both are correct. Wheat gained most; Punjab, Haryana and western UP led."
+     }
+    },
+    {
+     "q": {
+      "hi": "1947 में स्वतंत्रता के समय भारत की साक्षरता दर कितनी थी?",
+      "en": "What was India's literacy rate at independence in 1947?"
+     },
+     "o": {
+      "hi": [
+       "34%",
+       "23%",
+       "12%",
+       "25%"
+      ],
+      "en": [
+       "34%",
+       "23%",
+       "12%",
+       "25%"
+      ]
+     },
+     "a": 2,
+     "x": {
+      "hi": "1947 में लगभग 12%; 1951 की जनगणना में 18.33% और 2011 में 74.04% (अंतिम आँकड़ा 72.98%)।",
+      "en": "About 12% in 1947; 18.33% in 1951 and 74.04% (final 72.98%) in 2011."
+     }
+    },
+    {
+     "q": {
+      "hi": "घूमर नृत्य का संबंध निम्नलिखित में से किस राज्य से है?",
+      "en": "Which state is the Ghoomar dance associated with?"
+     },
+     "o": {
+      "hi": [
+       "राजस्थान",
+       "पंजाब",
+       "मध्यप्रदेश",
+       "महाराष्ट्र"
+      ],
+      "en": [
+       "Rajasthan",
+       "Punjab",
+       "Madhya Pradesh",
+       "Maharashtra"
+      ]
+     },
+     "a": 0,
+     "x": {
+      "hi": "घूमर भील जनजाति से शुरू हुआ और राजपूत महिलाओं ने अपनाया; राजस्थान का राज्य नृत्य माना जाता है। कालबेलिया भी यहीं का है।",
+      "en": "Ghoomar began with the Bhils and was adopted by Rajput women. Kalbelia is also from Rajasthan."
+     }
+    },
+    {
+     "q": {
+      "hi": "______ पहली ट्रांसजेंडर भारतीय नर्तकी हैं, जिन्हे पद्म श्री से सम्मानित किया गया है।",
+      "en": "______ is the first transgender Indian dancer to be honoured with the Padma Shri."
+     },
+     "o": {
+      "hi": [
+       "अलार्मेल वल्ली",
+       "प्रोतिमा बेदी",
+       "यामिनी कृष्णमूर्ति",
+       "नर्तकी नटराज"
+      ],
+      "en": [
+       "Alarmel Valli",
+       "Protima Bedi",
+       "Yamini Krishnamurthy",
+       "Narthaki Nataraj"
+      ]
+     },
+     "a": 3,
+     "x": {
+      "hi": "भरतनाट्यम नृत्यांगना नर्तकी नटराज को 2019 में पद्म श्री मिला।",
+      "en": "Bharatanatyam dancer Narthaki Nataraj received it in 2019."
+     }
+    },
+    {
+     "q": {
+      "hi": "भारतीय संविधान का अनुच्छेद 163 निम्नलिखित में से किससे संबंधित है?",
+      "en": "What does Article 163 of the Indian Constitution deal with?"
+     },
+     "o": {
+      "hi": [
+       "किसी राज्य की सरकार के कामकाज का संचालन",
+       "राज्यों में विधानमंडलों का गठन",
+       "राज्यपाल को सहायता और सलाह देने के लिए मंत्रिपरिषद",
+       "राज्य के महाधिवक्ता"
+      ],
+      "en": [
+       "Conduct of business of a state government",
+       "Constitution of state legislatures",
+       "Council of Ministers to aid and advise the Governor",
+       "Advocate General of a state"
+      ]
+     },
+     "a": 2,
+     "x": {
+      "hi": "165 = महाधिवक्ता, 166 = सरकार के कार्य का संचालन, 168 = विधानमंडल। केंद्र में इसके समान अनुच्छेद 74 है।",
+      "en": "165 is Advocate General, 166 conduct of business and 168 legislatures. Article 74 is its Union counterpart."
+     }
+    },
+    {
+     "q": {
+      "hi": "जुलाई 2023 तक, निम्नलिखित में से कौन किसी भारतीय राज्य के दूसरे सबसे लंबे समय तक पद पर रहने वाले मुख्यमंत्री बन गए हैं?",
+      "en": "As of July 2023, who became the second longest-serving Chief Minister of an Indian state?"
+     },
+     "o": {
+      "hi": [
+       "पवन कुमार चामलिंग",
+       "योगी आदित्यनाथ",
+       "नवीन पटनायक",
+       "शिवराज सिंह चौहान"
+      ],
+      "en": [
+       "Pawan Kumar Chamling",
+       "Yogi Adityanath",
+       "Naveen Patnaik",
+       "Shivraj Singh Chouhan"
+      ]
+     },
+     "a": 2,
+     "x": {
+      "hi": "नवीन पटनायक (ओडिशा, 2000–2024) ने ज्योति बसु को पीछे छोड़ा; पहले स्थान पर सिक्किम के पवन चामलिंग हैं।",
+      "en": "Naveen Patnaik (Odisha, 2000–2024) passed Jyoti Basu; Pawan Chamling of Sikkim is first."
+     }
+    },
+    {
+     "q": {
+      "hi": "निम्नलिखित में से कौन एक प्रसिद्ध भारतीय कर्नाटक गायक/गायिका थे/थीं और भारत रत्न और रेमन मैग्सेसे पुरस्कार दोनों प्राप्त करने वाले पहले कलाकार थे?",
+      "en": "Which famous Carnatic singer was the first musician to receive both the Bharat Ratna and the Ramon Magsaysay Award?"
+     },
+     "o": {
+      "hi": [
+       "एम. बालमुरलीकृष्ण",
+       "आशा भोसले",
+       "लता मंगेशकर",
+       "एम.एस. सुब्बुलक्ष्मी"
+      ],
+      "en": [
+       "M. Balamuralikrishna",
+       "Asha Bhosle",
+       "Lata Mangeshkar",
+       "M.S. Subbulakshmi"
+      ]
+     },
+     "a": 3,
+     "x": {
+      "hi": "मैग्सेसे 1974 में और भारत रत्न 1998 में मिला; 1966 में उन्होंने संयुक्त राष्ट्र महासभा में गाया।",
+      "en": "She got the Magsaysay in 1974 and the Bharat Ratna in 1998, and sang at the UN in 1966."
+     }
+    },
+    {
+     "q": {
+      "hi": "______ को भारत के गणतंत्र दिवस समारोह 2023 के लिए मुख्य अतिथि के रूप में आमंत्रित किया गया, जो इस देश के राष्ट्रपति को यह सम्मान प्राप्त होने का पहला अवसर था।",
+      "en": "______ was invited as Chief Guest for India's Republic Day 2023, the first time a President of that country was given this honour."
+     },
+     "o": {
+      "hi": [
+       "व्लादिमीर पुतिन (Vladimir Putin)",
+       "शी जिनपिंग (Xi Jinping)",
+       "अब्देल फतह अल-सिसी (Abdel Fattah El-Sisi)",
+       "एन्जेला मार्केल (Angela Merkel)"
+      ],
+      "en": [
+       "Vladimir Putin",
+       "Xi Jinping",
+       "Abdel Fattah El-Sisi",
+       "Angela Merkel"
+      ]
+     },
+     "a": 2,
+     "x": {
+      "hi": "वे मिस्र के राष्ट्रपति हैं। 2024 में फ्रांस के मैक्रों और 2025 में इंडोनेशिया के प्रबोवो सुबियांतो मुख्य अतिथि रहे।",
+      "en": "He is President of Egypt. Macron of France came in 2024 and Prabowo Subianto of Indonesia in 2025."
+     }
+    }
+   ]
+  },
+  {
+   "key": "C",
+   "hi": "प्रारंभिक गणित",
+   "en": "Elementary Mathematics",
+   "q": [
+    {
+     "q": {
+      "hi": "यदि मनीष किसी काम का 3/5 भाग 48 दिनों में पूरा कर सकता है, तो मनीष उसी काम का 1/5 भाग कितने दिनों में पूरा करेगा?",
+      "en": "If Manish does 3/5 of a work in 48 days, in how many days will he do 1/5 of it?"
+     },
+     "o": {
+      "hi": [
+       "20 दिन",
+       "16 दिन",
+       "14 दिन",
+       "12 दिन"
+      ],
+      "en": [
+       "20 days",
+       "16 days",
+       "14 days",
+       "12 days"
+      ]
+     },
+     "a": 1,
+     "x": {
+      "hi": "48/3 = 16 दिन।",
+      "en": "48/3 = 16 days."
+     }
+    },
+    {
+     "q": {
+      "hi": "एक वृत्त की त्रिज्या में 35 प्रतिशत की वृद्धि की जाती है। इसके क्षेत्रफल में कितने प्रतिशत की वृद्धि होगी?",
+      "en": "The radius of a circle is increased by 35%. By what percent will its area increase?"
+     },
+     "o": {
+      "hi": [
+       "75 प्रतिशत",
+       "70 प्रतिशत",
+       "82.25 प्रतिशत",
+       "92.5 प्रतिशत"
+      ],
+      "en": [
+       "75 %",
+       "70 %",
+       "82.25 %",
+       "92.5 %"
+      ]
+     },
+     "a": 2,
+     "x": {
+      "hi": "1.35² = 1.8225 → 82.25%।",
+      "en": "1.35² = 1.8225, so 82.25%."
+     }
+    },
+    {
+     "q": {
+      "hi": "20 − 3 × (4 + 1) ÷ 2 का मान ज्ञात कीजिए।",
+      "en": "Find the value of 20 − 3 × (4 + 1) ÷ 2."
+     },
+     "o": {
+      "hi": [
+       "13.5",
+       "17.5",
+       "12.5",
+       "14.5"
+      ],
+      "en": [
+       "13.5",
+       "17.5",
+       "12.5",
+       "14.5"
+      ]
+     },
+     "a": 2,
+     "x": {
+      "hi": "20 − 7.5 = 12.5।",
+      "en": "20 − 7.5 = 12.5."
+     }
+    },
+    {
+     "q": {
+      "hi": "12, 46, 11 और 43 में से प्रत्येक में कौन-सी संख्या जोड़ी जानी चाहिए ताकि परिणामी संख्याएँ अनुपात में हों?",
+      "en": "What number should be added to each of 12, 46, 11 and 43 so that they are in proportion?"
+     },
+     "o": {
+      "hi": [
+       "5",
+       "4",
+       "2",
+       "3"
+      ],
+      "en": [
+       "5",
+       "4",
+       "2",
+       "3"
+      ]
+     },
+     "a": 0,
+     "x": {
+      "hi": "5 जोड़ने पर 17 : 51 = 16 : 48 = 1 : 3।",
+      "en": "Adding 5 gives 17 : 51 = 16 : 48 = 1 : 3."
+     }
+    },
+    {
+     "q": {
+      "hi": "किसी वस्तु के क्रय मूल्य का 40 प्रतिशत उसके विक्रय मूल्य के 30 प्रतिशत के बराबर है। वस्तु पर लाभ प्रतिशत कितना है?",
+      "en": "40% of the cost price equals 30% of the selling price. Find the profit percent."
+     },
+     "o": {
+      "hi": [
+       "66.66 प्रतिशत",
+       "50 प्रतिशत",
+       "30 प्रतिशत",
+       "33.33 प्रतिशत"
+      ],
+      "en": [
+       "66.66 %",
+       "50 %",
+       "30 %",
+       "33.33 %"
+      ]
+     },
+     "a": 3,
+     "x": {
+      "hi": "SP/CP = 4/3 → 33.33%।",
+      "en": "SP/CP = 4/3, so 33.33%."
+     }
+    },
+    {
+     "q": {
+      "hi": "6.5 × 6.5 − 2.5 × 2.5 का मान कितना है?",
+      "en": "Find the value of 6.5 × 6.5 − 2.5 × 2.5."
+     },
+     "o": {
+      "hi": [
+       "24",
+       "36",
+       "25",
+       "35"
+      ],
+      "en": [
+       "24",
+       "36",
+       "25",
+       "35"
+      ]
+     },
+     "a": 1,
+     "x": {
+      "hi": "(6.5 + 2.5)(6.5 − 2.5) = 9 × 4 = 36।",
+      "en": "(6.5 + 2.5)(6.5 − 2.5) = 9 × 4 = 36."
+     }
+    },
+    {
+     "q": {
+      "hi": "किसी धनराशि पर पहले वर्ष के लिए चक्रवृद्धि ब्याज (वार्षिक रूप से संयोजित) 600 रुपए है, और दूसरे वर्ष के लिए यह 660 रुपए है। वार्षिक ब्याज दर ज्ञात कीजिए।",
+      "en": "The compound interest (yearly) is ₹600 for the first year and ₹660 for the second. Find the rate."
+     },
+     "o": {
+      "hi": [
+       "10%",
+       "12%",
+       "11%",
+       "8%"
+      ],
+      "en": [
+       "10%",
+       "12%",
+       "11%",
+       "8%"
+      ]
+     },
+     "a": 0,
+     "x": {
+      "hi": "60/600 = 10%।",
+      "en": "60/600 = 10%."
+     }
+    },
+    {
+     "q": {
+      "hi": "उस त्रिभुज का क्षेत्रफल ज्ञात कीजिए जिसकी ऊँचाई 35.7 cm है और आधार, ऊँचाई का 1/7वां हिस्सा है।",
+      "en": "Find the area of a triangle whose height is 35.7 cm and whose base is 1/7 of the height."
+     },
+     "o": {
+      "hi": [
+       "81.055 cm²",
+       "80.055 cm²",
+       "85.35 cm²",
+       "91.035 cm²"
+      ],
+      "en": [
+       "81.055 cm²",
+       "80.055 cm²",
+       "85.35 cm²",
+       "91.035 cm²"
+      ]
+     },
+     "a": 3,
+     "x": {
+      "hi": "आधार 5.1; ½ × 5.1 × 35.7 = 91.035 cm²।",
+      "en": "Base 5.1, so ½ × 5.1 × 35.7 = 91.035 cm²."
+     }
+    },
+    {
+     "q": {
+      "hi": "एक निश्चित यात्रा का एक तिहाई भाग 24 km/hr की चाल से, एक चौथाई भाग 36 km/hr की चाल से और शेष भाग 60 km/hr की चाल से तय किया जाता है। पूरी यात्रा के लिए औसत चाल क्या होगी?",
+      "en": "One-third of a journey is covered at 24 km/h, one-fourth at 36 km/h and the rest at 60 km/h. Find the average speed."
+     },
+     "o": {
+      "hi": [
+       "36 km/hr",
+       "28 km/hr",
+       "42 km/hr",
+       "38 km/hr"
+      ],
+      "en": [
+       "36 km/hr",
+       "28 km/hr",
+       "42 km/hr",
+       "38 km/hr"
+      ]
+     },
+     "a": 0,
+     "x": {
+      "hi": "समय = 1/72 + 1/144 + 1/144 = 1/36 → 36 km/hr।",
+      "en": "Time = 1/72 + 1/144 + 1/144 = 1/36, so 36 km/h."
+     }
+    },
+    {
+     "q": {
+      "hi": "M, N से दोगुना कुशल है। M किसी काम को N से 66 दिन कम में पूरा कर सकता है। यदि दोनों एक साथ मिलकर काम करते हैं, तो वही काम कितने दिनों में पूरा होगा?",
+      "en": "M is twice as efficient as N and takes 66 days less. How long will they take together?"
+     },
+     "o": {
+      "hi": [
+       "44 दिन",
+       "132 दिन",
+       "123 दिन",
+       "46 दिन"
+      ],
+      "en": [
+       "44 days",
+       "132 days",
+       "123 days",
+       "46 days"
+      ]
+     },
+     "a": 0,
+     "x": {
+      "hi": "M 66, N 132 दिन; 66 × 132/198 = 44 दिन।",
+      "en": "M takes 66 and N 132 days; together 66 × 132/198 = 44 days."
+     }
+    },
+    {
+     "q": {
+      "hi": "एक क्रॉकरी का अंकित मूल्य 15400/- रुपए था और उस पर 12% की छूट दी जा रही थी। हर्ष ने दूसरी छूट पाने के लिए दुकानदार से मोलभाव किया और उसने क्रॉकरी को 10164/- रुपए में खरीदा, दुकानदार द्वारा दी गई दूसरी छूट कितनी थी?",
+      "en": "Crockery marked ₹15400 had a 12% discount. After bargaining for a second discount Harsh paid ₹10164. Find the second discount."
+     },
+     "o": {
+      "hi": [
+       "15%",
+       "10%",
+       "25%",
+       "30%"
+      ],
+      "en": [
+       "15%",
+       "10%",
+       "25%",
+       "30%"
+      ]
+     },
+     "a": 2,
+     "x": {
+      "hi": "15400 × 0.88 = 13552; 10164/13552 = 0.75 → 25%।",
+      "en": "15400 × 0.88 = 13552 and 10164/13552 = 0.75, so 25%."
+     }
+    },
+    {
+     "q": {
+      "hi": "यदि (5m + n) : (5m − n) = 5 : 2, तो m : n का मान कितना है?",
+      "en": "If (5m + n) : (5m − n) = 5 : 2, find m : n."
+     },
+     "o": {
+      "hi": [
+       "8 : 9",
+       "7 : 15",
+       "9 : 17",
+       "5 : 9"
+      ],
+      "en": [
+       "8 : 9",
+       "7 : 15",
+       "9 : 17",
+       "5 : 9"
+      ]
+     },
+     "a": 1,
+     "x": {
+      "hi": "10m + 2n = 25m − 5n → 7n = 15m → 7 : 15।",
+      "en": "10m + 2n = 25m − 5n gives 15m = 7n, so 7 : 15."
+     }
+    },
+    {
+     "q": {
+      "hi": "9 के प्रथम पाँच विषम गुणजों का औसत ज्ञात कीजिए।",
+      "en": "Find the average of the first five odd multiples of 9."
+     },
+     "o": {
+      "hi": [
+       "55",
+       "35",
+       "50",
+       "45"
+      ],
+      "en": [
+       "55",
+       "35",
+       "50",
+       "45"
+      ]
+     },
+     "a": 3,
+     "x": {
+      "hi": "9, 27, 45, 63, 81 का औसत 45।",
+      "en": "The average of 9, 27, 45, 63, 81 is 45."
+     }
+    },
+    {
+     "q": {
+      "hi": "एक इलेक्ट्रॉनिक गैजेट को 15% की छूट पर ₹25,500 में बेचा जाता है। इसका अंकित मूल्य कितना है?",
+      "en": "A gadget is sold for ₹25,500 at a 15% discount. Find its marked price."
+     },
+     "o": {
+      "hi": [
+       "₹33,000",
+       "₹30,000",
+       "₹28,000",
+       "₹29,000"
+      ],
+      "en": [
+       "₹33,000",
+       "₹30,000",
+       "₹28,000",
+       "₹29,000"
+      ]
+     },
+     "a": 1,
+     "x": {
+      "hi": "25500/0.85 = 30,000।",
+      "en": "25500/0.85 = 30,000."
+     }
+    },
+    {
+     "q": {
+      "hi": "एक शर्ट $30 में खरीदी जाती है और $40 में बेची जाती है। लाभ प्रतिशत ज्ञात कीजिए।",
+      "en": "A shirt is bought for $30 and sold for $40. Find the profit percent."
+     },
+     "o": {
+      "hi": [
+       "30%",
+       "33.33%",
+       "25%",
+       "11.11%"
+      ],
+      "en": [
+       "30%",
+       "33.33%",
+       "25%",
+       "11.11%"
+      ]
+     },
+     "a": 1,
+     "x": {
+      "hi": "10/30 = 33.33%।",
+      "en": "10/30 = 33.33%."
+     }
+    },
+    {
+     "q": {
+      "hi": "9 सदस्यों के एक समूह की औसत आयु 42 वर्ष है। सबसे बड़े सदस्य की आयु 58 वर्ष है। यदि हम उस सबसे बड़े सदस्य को समूह से बाहर कर दें, तो शेष सदस्यों की औसत आयु कितनी होगी?",
+      "en": "The average age of 9 members is 42 years. If the oldest member, aged 58, is left out, find the average of the rest."
+     },
+     "o": {
+      "hi": [
+       "47 वर्ष",
+       "43 वर्ष",
+       "49 वर्ष",
+       "40 वर्ष"
+      ],
+      "en": [
+       "47 years",
+       "43 years",
+       "49 years",
+       "40 years"
+      ]
+     },
+     "a": 3,
+     "x": {
+      "hi": "(378 − 58)/8 = 40 वर्ष।",
+      "en": "(378 − 58)/8 = 40 years."
+     }
+    },
+    {
+     "q": {
+      "hi": "साधारण ब्याज पर निवेश करने पर एक धनराशि 19/5 वर्षों में स्वयं की 69/50 हो जाती है। वार्षिक ब्याज दर क्या है?",
+      "en": "At simple interest a sum becomes 69/50 of itself in 19/5 years. Find the annual rate."
+     },
+     "o": {
+      "hi": [
+       "15 प्रतिशत",
+       "10 प्रतिशत",
+       "5 प्रतिशत",
+       "20 प्रतिशत"
+      ],
+      "en": [
+       "15 %",
+       "10 %",
+       "5 %",
+       "20 %"
+      ]
+     },
+     "a": 1,
+     "x": {
+      "hi": "ब्याज 19/50; (19/50) ÷ (19/5) = 1/10 = 10%।",
+      "en": "Interest is 19/50, and (19/50) ÷ (19/5) = 1/10 = 10%."
+     }
+    },
+    {
+     "q": {
+      "hi": "13 [45 + 4 {257 − 3 (29 + 33)}] का मान ज्ञात कीजिए।",
+      "en": "Find the value of 13 [45 + 4 {257 − 3 (29 + 33)}]."
+     },
+     "o": {
+      "hi": [
+       "5244",
+       "3266",
+       "6288",
+       "4277"
+      ],
+      "en": [
+       "5244",
+       "3266",
+       "6288",
+       "4277"
+      ]
+     },
+     "a": 3,
+     "x": {
+      "hi": "257 − 186 = 71; 45 + 284 = 329; 13 × 329 = 4277।",
+      "en": "257 − 186 = 71; 45 + 284 = 329; 13 × 329 = 4277."
+     }
+    },
+    {
+     "q": {
+      "hi": "42 ÷ 3 × [7 + (42 ÷ 6)] ÷ 2 of 7 का मान कितना है?",
+      "en": "Find the value of 42 ÷ 3 × [7 + (42 ÷ 6)] ÷ 2 of 7."
+     },
+     "o": {
+      "hi": [
+       "14",
+       "196",
+       "56",
+       "28"
+      ],
+      "en": [
+       "14",
+       "196",
+       "56",
+       "28"
+      ]
+     },
+     "a": 0,
+     "x": {
+      "hi": "14 × 14 ÷ 14 = 14।",
+      "en": "14 × 14 ÷ 14 = 14."
+     }
+    },
+    {
+     "q": {
+      "hi": "सनी की आय, सोनू की आय से 15 प्रतिशत अधिक है और सोनू की आय, मोनू की आय से 30 प्रतिशत अधिक है। सनी की आय, मोनू की आय से कितने प्रतिशत अधिक है?",
+      "en": "Sunny's income is 15% more than Sonu's, and Sonu's is 30% more than Monu's. By what percent is Sunny's more than Monu's?"
+     },
+     "o": {
+      "hi": [
+       "50 प्रतिशत",
+       "60 प्रतिशत",
+       "49.5 प्रतिशत",
+       "59.5 प्रतिशत"
+      ],
+      "en": [
+       "50 %",
+       "60 %",
+       "49.5 %",
+       "59.5 %"
+      ]
+     },
+     "a": 2,
+     "x": {
+      "hi": "1.15 × 1.3 = 1.495 → 49.5%।",
+      "en": "1.15 × 1.3 = 1.495, so 49.5%."
+     }
+    }
+   ]
+  },
+  {
+   "key": "D-EN",
+   "hi": "अंग्रेज़ी",
+   "en": "English",
+   "lang": "en",
+   "q": [
+    {
+     "q": {
+      "en": "Select the most appropriate meaning of the given idiom.\nOn the rocks"
+     },
+     "o": {
+      "en": [
+       "Financially Ruined",
+       "Totally unexpected",
+       "The specific matter of heart",
+       "Past one's prime"
+      ]
+     },
+     "a": 0,
+     "x": {
+      "hi": "On the rocks = संकट या बरबादी की हालत में।",
+      "en": "It means in serious difficulty or ruined."
+     }
+    },
+    {
+     "q": {
+      "en": "Select the most appropriate option for the given blank.\nI am well aware ______ all the mishaps."
+     },
+     "o": {
+      "en": [
+       "of",
+       "with",
+       "by",
+       "from"
+      ]
+     },
+     "a": 0,
+     "x": {
+      "hi": "'aware of' सही प्रयोग है।",
+      "en": "'Aware' takes 'of'."
+     }
+    },
+    {
+     "q": {
+      "en": "Select the most appropriate word to fill in the blank.\n______ studies show that students who are not given adequate preparation are prone to failure."
+     },
+     "o": {
+      "en": [
+       "Them",
+       "The",
+       "A",
+       "An"
+      ]
+     },
+     "a": 1,
+     "x": {
+      "hi": "निश्चित 'studies' के लिए 'The'; A/An एकवचन के साथ आते हैं।",
+      "en": "'The' suits the plural 'studies'; 'a' and 'an' need a singular noun."
+     }
+    },
+    {
+     "q": {
+      "en": "Choose the most appropriate antonym of the underlined word.\nIn all cases, they [bestow] credits on manufacturers that exceed the standards."
+     },
+     "o": {
+      "en": [
+       "Grant",
+       "Confer",
+       "Preserve",
+       "Award"
+      ]
+     },
+     "a": 2,
+     "x": {
+      "hi": "Bestow = देना; यहाँ विलोम preserve (अपने पास बनाए रखना)।",
+      "en": "'Bestow' means to give; the opposite here is 'preserve' (keep)."
+     }
+    },
+    {
+     "q": {
+      "en": "Choose the word that means the same as the given word.\nClashed"
+     },
+     "o": {
+      "en": [
+       "Concurred",
+       "Consented",
+       "Calculative",
+       "Conflicted"
+      ]
+     },
+     "a": 3,
+     "x": {
+      "hi": "Clashed = टकराए = conflicted।",
+      "en": "'Clashed' means 'conflicted'."
+     }
+    },
+    {
+     "q": {
+      "en": "Improve the underlined part of the sentence. Choose ‘No improvement’ as an answer if the sentence is grammatically correct.\nThere's [no waters] in the swimming pool."
+     },
+     "o": {
+      "en": [
+       "no water",
+       "No improvement",
+       "none water",
+       "no watering"
+      ]
+     },
+     "a": 0,
+     "x": {
+      "hi": "'water' अगणनीय है, इसलिए 'no water'।",
+      "en": "'Water' is uncountable: 'no water'."
+     }
+    },
+    {
+     "q": {
+      "en": "Select the incorrectly spelt word from the given sentence.\nThe German advance that ended in this dibacle has been the costliest defeat in point of materials that they have yet suffered."
+     },
+     "o": {
+      "en": [
+       "dibacle",
+       "materials",
+       "costliest",
+       "advance"
+      ]
+     },
+     "a": 0,
+     "x": {
+      "hi": "सही वर्तनी 'debacle' है।",
+      "en": "The correct spelling is 'debacle'."
+     }
+    },
+    {
+     "q": {
+      "en": "Find the part of the given sentence that has an error in it. If there is no error, choose ‘No error’.\nMountain biking have always attracted non-conformists and strong personalities."
+     },
+     "o": {
+      "en": [
+       "and strong personalities.",
+       "Mountain biking have",
+       "No error",
+       "always attracted non-conformists"
+      ]
+     },
+     "a": 1,
+     "x": {
+      "hi": "एकवचन 'Mountain biking' के साथ 'has'।",
+      "en": "The singular 'Mountain biking' takes 'has'."
+     }
+    },
+    {
+     "q": {
+      "en": "Improve the underlined part of the sentence. Choose ‘No improvement’ as an answer if the sentence is grammatically correct.\nThe flower [had bright red] petals."
+     },
+     "o": {
+      "en": [
+       "has brighter red",
+       "No improvement",
+       "has bright redder",
+       "have bright red"
+      ]
+     },
+     "a": 1,
+     "x": {
+      "hi": "'had bright red petals' सही है।",
+      "en": "'Had bright red petals' is already correct."
+     }
+    },
+    {
+     "q": {
+      "en": "Find the part of the given sentence that has an error in it. If there is no error, choose ‘No error’.\nOne of the most common causes of anosmia and hyposmia is a virus that producing upper respiratory infections."
+     },
+     "o": {
+      "en": [
+       "No error",
+       "One of the most common causes of",
+       "anosmia and hyposmia is a virus",
+       "that producing upper respiratory infections."
+      ]
+     },
+     "a": 3,
+     "x": {
+      "hi": "'that' के बाद क्रिया 'produces'।",
+      "en": "'That' needs a finite verb: 'that produces'."
+     }
+    },
+    {
+     "q": {
+      "en": "Choose the word that is opposite in meaning to the given word.\nAbrasive"
+     },
+     "o": {
+      "en": [
+       "Mourn",
+       "Delightful",
+       "Reprimand",
+       "Slavish"
+      ]
+     },
+     "a": 1,
+     "x": {
+      "hi": "Abrasive = रूखा, कठोर; विलोम delightful।",
+      "en": "'Abrasive' means harsh; the opposite here is 'delightful'."
+     }
+    },
+    {
+     "q": {
+      "en": "In the following question, out of the given four alternatives, select the alternative which best expresses the meaning of the Idiom/Phrase.\nSmell blood"
+     },
+     "o": {
+      "en": [
+       "To sense malpractice",
+       "To sense a weakness in your opponent",
+       "Restart a work",
+       "To be suspicious about something"
+      ]
+     },
+     "a": 1,
+     "x": {
+      "hi": "अर्थ: विरोधी की कमज़ोरी भाँप लेना।",
+      "en": "It means to sense a weakness in your opponent."
+     }
+    },
+    {
+     "q": {
+      "en": "Identify the segment that contains a grammatical error. If there is no error, select 'No error’.\nI told him I must go, / but he took no notice, / so I thought the better thing I could do was to slip off."
+     },
+     "o": {
+      "en": [
+       "No error",
+       "so I thought the better thing I could do was to slip off.",
+       "I told him I must go,",
+       "but he took no notice,"
+      ]
+     },
+     "a": 1,
+     "x": {
+      "hi": "यहाँ 'the best thing I could do' चाहिए।",
+      "en": "It should be 'the best thing I could do'."
+     }
+    },
+    {
+     "q": {
+      "en": "Improve the underlined part of the sentence. Choose ‘No improvement’ as an answer if the sentence is grammatically correct.\nRemember to insure your vehicle before you [drive it]."
+     },
+     "o": {
+      "en": [
+       "driving it",
+       "No improvement",
+       "drove it",
+       "driven it"
+      ]
+     },
+     "a": 1,
+     "x": {
+      "hi": "'before you drive it' सही है।",
+      "en": "'Before you drive it' is already correct."
+     }
+    },
+    {
+     "q": {
+      "en": "Select the sentence with no spelling errors."
+     },
+     "o": {
+      "en": [
+       "At the end of my five-day experement, I created a spreadsheet of my results, with each group getting its own column.",
+       "At the end of my five-day experiment, I created a spreadsheet of my results, with each group getting its own column.",
+       "At the end of my five-day experiment, I created a spreadsheet of my results, with each group getting its own colunm.",
+       "At the end of my five-day experiment, I created a spredsheet of my results, with each group getting its own column."
+      ]
+     },
+     "a": 1,
+     "x": {
+      "hi": "केवल विकल्प B में experiment, spreadsheet और column सभी सही हैं।",
+      "en": "Only option B spells experiment, spreadsheet and column correctly."
+     }
+    },
+    {
+     "q": {
+      "en": "Select the most appropriate option for blank (1)."
+     },
+     "o": {
+      "en": [
+       "on",
+       "at",
+       "about",
+       "over"
+      ]
+     },
+     "a": 2,
+     "x": {
+      "hi": "'concerned about' = के बारे में चिंतित।",
+      "en": "'Concerned about' means worried."
+     },
+     "p": "pe"
+    },
+    {
+     "q": {
+      "en": "Select the most appropriate option for blank (2)"
+     },
+     "o": {
+      "en": [
+       "reducing",
+       "exacerbating",
+       "destroy",
+       "augmenting"
+      ]
+     },
+     "a": 1,
+     "x": {
+      "hi": "Exacerbating = और बिगाड़ना।",
+      "en": "'Exacerbating' means making worse."
+     },
+     "p": "pe"
+    },
+    {
+     "q": {
+      "en": "Select the most appropriate option for blank (3)"
+     },
+     "o": {
+      "en": [
+       "are",
+       "is",
+       "was",
+       "were"
+      ]
+     },
+     "a": 3,
+     "x": {
+      "hi": "भूतकाल और बहुवचन 'crackers' के साथ 'were'।",
+      "en": "Past tense with the plural 'crackers': 'were'."
+     },
+     "p": "pe"
+    },
+    {
+     "q": {
+      "en": "Select the most appropriate option for blank (4)"
+     },
+     "o": {
+      "en": [
+       "behind",
+       "beneath",
+       "beside",
+       "beyond"
+      ]
+     },
+     "a": 3,
+     "x": {
+      "hi": "'beyond a certain limit' = एक सीमा से अधिक।",
+      "en": "The phrase is 'beyond a certain limit'."
+     },
+     "p": "pe"
+    },
+    {
+     "q": {
+      "en": "Select the most appropriate option for blank (5)"
+     },
+     "o": {
+      "en": [
+       "resumed",
+       "approved",
+       "endorsed",
+       "added"
+      ]
+     },
+     "a": 1,
+     "x": {
+      "hi": "संस्था द्वारा 'approved' (स्वीकृत)।",
+      "en": "Crackers are 'approved' by the organisation."
+     },
+     "p": "pe"
+    }
+   ]
+  },
+  {
+   "key": "D-HI",
+   "hi": "हिंदी",
+   "en": "Hindi",
+   "lang": "hi",
+   "q": [
+    {
+     "q": {
+      "hi": "दिए गए विकल्पों में से अशुद्ध वर्तनी वाले विकल्प का चयन करें।"
+     },
+     "o": {
+      "hi": [
+       "अपनी प्रतिभा से ही तुम आगे जा सकते हो।",
+       "हमारे लिए सव्रप्रथमच हमारे माता-पिता आते है।",
+       "साहसी मनुष्य ही सेना में भर्ती होते हैं।",
+       "किशोर तो गुरूकुल में पढ़ता है।"
+      ]
+     },
+     "a": 1,
+     "x": {
+      "hi": "'सव्रप्रथमच' अशुद्ध है; सही 'सर्वप्रथम' है।",
+      "en": "'सव्रप्रथमच' is wrong; the correct word is 'सर्वप्रथम'."
+     }
+    },
+    {
+     "q": {
+      "hi": "दिए गए वाक्य में रेखांकित शब्द का तद्भव शब्द ज्ञात कीजिए।\nडॉक्टर ने उसे [जिह्वा] दिखाने को कहा।"
+     },
+     "o": {
+      "hi": [
+       "जीभ",
+       "हाथ",
+       "मुँह",
+       "दाँत"
+      ]
+     },
+     "a": 0,
+     "x": {
+      "hi": "जिह्वा (तत्सम) का तद्भव जीभ है।",
+      "en": "The tadbhav of 'jihva' (tongue) is 'jeebh'."
+     }
+    },
+    {
+     "q": {
+      "hi": "निम्नलिखित प्रश्न में, चार विकल्पों में से, उस विकल्प का चयन करें जो कोष्ठक में दिए गए शब्द के विलोम शब्द का सही विकल्प है।\nमेरे मकान का जो कार्य (आगामी) ______ समय में चल रहा है वह सही नहीं लग रहा है।"
+     },
+     "o": {
+      "hi": [
+       "विगत",
+       "आगत",
+       "विगामी",
+       "द्रुतगामी"
+      ]
+     },
+     "a": 0,
+     "x": {
+      "hi": "आगामी (आने वाला) का विलोम विगत (बीता हुआ) है।",
+      "en": "The opposite of 'aagaami' (coming) is 'vigat' (past)."
+     }
+    },
+    {
+     "q": {
+      "hi": "निम्नलिखित प्रश्न में, चार विकल्पों में से, उस विकल्प का चयन करें जो रिक्त स्थान के लिए सही भाववाचक संज्ञा वाला विकल्प हो।\n______ में इंसान एकदम बच्चा बन जाता है।"
+     },
+     "o": {
+      "hi": [
+       "बुढ़ापे",
+       "घर",
+       "परिवार",
+       "दिन"
+      ]
+     },
+     "a": 0,
+     "x": {
+      "hi": "बूढ़ा + पा = बुढ़ापा भाववाचक संज्ञा है।",
+      "en": "'Budhaapa' (old age) is the abstract noun."
+     }
+    },
+    {
+     "q": {
+      "hi": "दिए गए वाक्यांश के लिए सार्थक शब्द ज्ञात कीजिए।\nजिस पर आक्रमण किया गया हो"
+     },
+     "o": {
+      "hi": [
+       "आक्रांत",
+       "आत्मघाती",
+       "आक्रमण",
+       "आक्रामक"
+      ]
+     },
+     "a": 0,
+     "x": {
+      "hi": "जिस पर आक्रमण हुआ हो = आक्रांत; करने वाला = आक्रामक।",
+      "en": "One who has been attacked = 'aakraant'."
+     }
+    },
+    {
+     "q": {
+      "hi": "दिए गए वाक्य में रेखांकित शब्दों के लिए सही शब्दों वाले विकल्प का चयन करें।\nअमन [अपनो स्वेच्छा] से सेवानिवृत्त हो रहा है।"
+     },
+     "o": {
+      "hi": [
+       "अमन अपना स्वेच्छा से सेवानिवृत्त हो रहा है।",
+       "अमन स्वेच्छा से सेवानिवृत्त हो रहा है।",
+       "परिवर्तन की आवश्यकता नहीं है।",
+       "अमन अपने स्वेच्छा से सेवानिवृत्त हो रहा है।"
+      ]
+     },
+     "a": 1,
+     "x": {
+      "hi": "'स्व' का अर्थ ही 'अपना' है, इसलिए केवल 'स्वेच्छा से'।",
+      "en": "'Sva' already means 'own', so only 'svechchha se' is needed."
+     }
+    },
+    {
+     "q": {
+      "hi": "निम्नलिखित प्रश्न में, दिए गए चार विकल्पों में से, उस विकल्प का चयन करें जो दिए गए मुहावरे के अर्थ को सर्वश्रेष्ठ रूप से व्यक्त करता है।\nनाम कमाना"
+     },
+     "o": {
+      "hi": [
+       "यश प्राप्त करना",
+       "वंश चलाना",
+       "बहुत अमीर हो जाना",
+       "बहुत कुख्यात होना"
+      ]
+     },
+     "a": 0,
+     "x": {
+      "hi": "अर्थ: प्रसिद्धि पाना।",
+      "en": "It means to earn fame."
+     }
+    },
+    {
+     "q": {
+      "hi": "दिए गए विकल्पों में से तीन विकल्प त्रुटियुक्त हैं, जबकि एक सही है। उस सही विकल्प का चयन करें।"
+     },
+     "o": {
+      "hi": [
+       "वह वो खाना खाके और दूध पीकर सो गया।",
+       "वह तो खाना खाकर और दूध पीकर सो गया।",
+       "वह तो खाना खाकर और दूध पीके सो गया।",
+       "वह तो खाना खाके और दूध पीकर सो गया।"
+      ]
+     },
+     "a": 1,
+     "x": {
+      "hi": "'खाकर' और 'पीकर' दोनों शुद्ध रूप हैं; 'खाके', 'पीके' अशुद्ध हैं।",
+      "en": "'Khaakar' and 'peekar' are both the standard forms."
+     }
+    },
+    {
+     "q": {
+      "hi": "निम्नलिखित प्रश्न में, चार विकल्पों में से, उस विकल्प का चयन करें जो रिक्त स्थान के लिए सही शब्द वाला विकल्प हो।\nश्रम के उपरांत थकान होना ______ है।"
+     },
+     "o": {
+      "hi": [
+       "स्वाभाविक",
+       "कैसे",
+       "निष्ठां",
+       "गलत"
+      ]
+     },
+     "a": 0,
+     "x": {
+      "hi": "मेहनत के बाद थकान होना 'स्वाभाविक' है।",
+      "en": "Feeling tired after labour is 'natural' (svaabhaavik)."
+     }
+    },
+    {
+     "q": {
+      "hi": "निम्नलिखित वाक्यों में, चार विकल्प में, कोष्ठक में दिए गये शब्द का सही तद्भव वाला विकल्प चुनें।\n(श्यामल) सा आदमी था, जिसके चेहरे पर भद्दे दाग थे।"
+     },
+     "o": {
+      "hi": [
+       "काला",
+       "अँधेरा",
+       "साँवला",
+       "कालिमा"
+      ]
+     },
+     "a": 2,
+     "x": {
+      "hi": "श्यामल (तत्सम) का तद्भव साँवला है।",
+      "en": "The tadbhav of 'shyaamal' is 'saanvla'."
+     }
+    },
+    {
+     "q": {
+      "hi": "दिए गए वाक्य में रेखांकित शब्द का तत्सम शब्द ज्ञात कीजिए।\nपेड़ से [पत्ते] गिर रहे है।"
+     },
+     "o": {
+      "hi": [
+       "पुत्र",
+       "पौत्र",
+       "पत्र",
+       "प्राण"
+      ]
+     },
+     "a": 2,
+     "x": {
+      "hi": "पत्ता का तत्सम पत्र है।",
+      "en": "The tatsam of 'patta' (leaf) is 'patra'."
+     }
+    },
+    {
+     "q": {
+      "hi": "दिए गए वाक्य में रेखांकित शब्द का विलोम शब्द ज्ञात कीजिए।\nबच्चे [ग्रीष्मावकाश] में घूमने जाएँगे।"
+     },
+     "o": {
+      "hi": [
+       "गर्मी",
+       "फालगुन",
+       "वर्षावकाश",
+       "शीतावकाश"
+      ]
+     },
+     "a": 3,
+     "x": {
+      "hi": "ग्रीष्म (गर्मी) का विलोम शीत, इसलिए शीतावकाश।",
+      "en": "The opposite of summer vacation is winter vacation, 'sheetaavkaash'."
+     }
+    },
+    {
+     "q": {
+      "hi": "निम्नलिखित प्रश्न में, चार विकल्पों में से, उस विकल्प का चयन करें जो कोष्ठक में दिए गए शब्द के पर्यायवाची शब्द का सही विकल्प है।\nमेरे पड़ोसी की हरकतें ऐसी है कि मुझे उससे (घृणा) ______ होने लगी है।"
+     },
+     "o": {
+      "hi": [
+       "तृण",
+       "जुगुप्सा",
+       "आज्य",
+       "कुट"
+      ]
+     },
+     "a": 1,
+     "x": {
+      "hi": "घृणा = जुगुप्सा; यही वीभत्स रस का स्थायी भाव है।",
+      "en": "'Ghrina' (disgust) = 'jugupsa'."
+     }
+    },
+    {
+     "q": {
+      "hi": "निम्नलिखित प्रश्न में, चार विकल्पों में से, उस विकल्प का चयन करें जो दिए गए मुहावरे का सही अर्थ वाला विकल्प है।\nतौबा करना"
+     },
+     "o": {
+      "hi": [
+       "भविष्य में किसी काम को न करने की प्रतिज्ञा करना",
+       "नुकसान पहुचाना",
+       "संदेह होना",
+       "निरर्थक व्यक्ति"
+      ]
+     },
+     "a": 0,
+     "x": {
+      "hi": "अर्थ: आगे से कोई काम न करने की क़सम खाना।",
+      "en": "It means to vow never to do something again."
+     }
+    },
+    {
+     "q": {
+      "hi": "दिए गए शब्द का पर्यायवाची ज्ञात कीजिए।\nबहुत"
+     },
+     "o": {
+      "hi": [
+       "अति",
+       "बंधु",
+       "क्षय",
+       "रूकावट"
+      ]
+     },
+     "a": 0,
+     "x": {
+      "hi": "बहुत = अति, अधिक, प्रचुर।",
+      "en": "'Bahut' (very, much) = 'ati'."
+     }
+    },
+    {
+     "q": {
+      "hi": "रिक्त 1 के लिए सबसे उपयुक्त विकल्प का चयन कीजिए।"
+     },
+     "o": {
+      "hi": [
+       "हर्ष",
+       "ग्रीवा",
+       "पादुका",
+       "ह्रदय"
+      ]
+     },
+     "a": 3,
+     "x": {
+      "hi": "'विराट हृदय वाले' = बड़े दिल वाले।",
+      "en": "'Viraat hriday' means large-hearted."
+     },
+     "p": "ph"
+    },
+    {
+     "q": {
+      "hi": "रिक्त 2 के लिए सबसे उपयुक्त विकल्प का चयन कीजिए।"
+     },
+     "o": {
+      "hi": [
+       "अजीबोगरीब",
+       "विभिन्न",
+       "बेकार",
+       "अध्ययन"
+      ]
+     },
+     "a": 1,
+     "x": {
+      "hi": "'विभिन्न संस्कृतियों' = अलग-अलग संस्कृतियाँ।",
+      "en": "'Vibhinn' means various."
+     },
+     "p": "ph"
+    },
+    {
+     "q": {
+      "hi": "रिक्त 3 के लिए सबसे उपयुक्त विकल्प का चयन कीजिए।"
+     },
+     "o": {
+      "hi": [
+       "भेदभाव",
+       "सम्मान",
+       "परस्पर",
+       "हीन"
+      ]
+     },
+     "a": 2,
+     "x": {
+      "hi": "'परस्पर सहयोग' = आपसी सहयोग।",
+      "en": "'Paraspar' means mutual."
+     },
+     "p": "ph"
+    },
+    {
+     "q": {
+      "hi": "रिक्त 4 के लिए सबसे उपयुक्त विकल्प का चयन कीजिए।"
+     },
+     "o": {
+      "hi": [
+       "तू तड़ाक",
+       "मिलजुल",
+       "बड़बोले",
+       "मारपीट"
+      ]
+     },
+     "a": 1,
+     "x": {
+      "hi": "'मिलजुल कर रहना' = मेल से रहना।",
+      "en": "'Miljul kar rehna' means to live in harmony."
+     },
+     "p": "ph"
+    },
+    {
+     "q": {
+      "hi": "रिक्त 5 के लिए सबसे उपयुक्त विकल्प का चयन कीजिए।"
+     },
+     "o": {
+      "hi": [
+       "दुःख दर्दनाक",
+       "उदासी",
+       "महानता",
+       "बढ़ोतरी"
+      ]
+     },
+     "a": 2,
+     "x": {
+      "hi": "यह संस्कृति की 'महानता' है।",
+      "en": "It is the 'greatness' (mahaanta) of the culture."
+     },
+     "p": "ph"
+    }
+   ]
+  }
+ ]
+}
