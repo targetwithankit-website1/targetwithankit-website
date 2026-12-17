@@ -48,10 +48,10 @@ def figure(slug, cat, prefix="", title=""):
     if slug in IMG:
         url, credit, link = IMG[slug]
         src = url if url.startswith("http") else prefix + url.lstrip("/")
-        cap = E(credit) if credit else ""
-        if link: cap = f'<a href="{E(link)}" rel="nofollow noopener" target="_blank">{cap or "चित्र स्रोत"}</a>'
+        # credit stays as small plain text (licence requires attribution) — no outgoing link
+        cap = E(credit.replace(", Wikimedia Commons", " · Wikimedia Commons")) if credit else ""
         return (f'<figure class="caimg"><div class="fr" style="background-image:url(\'{E(src)}\')"><img src="{E(src)}" alt="{E(title or cat)} — प्रतीकात्मक चित्र" loading="lazy" decoding="async" referrerpolicy="no-referrer" '
-                f'onerror="this.closest(\'figure\').classList.add(\'nx\')"></div><figcaption>{cap}</figcaption></figure>')
+                f'onerror="this.closest(\'figure\').classList.add(\'nx\')"><span class="wm"><img src="{prefix}assets/logo.jpg" alt="" width="28" height="28">Target with Ankit</span></div><figcaption>{cap}</figcaption></figure>')
     col = CAT_COL[sum(map(ord, cat)) % len(CAT_COL)]
     ico = _ICO.get(cat, _ICO["राष्ट्रीय"])
     return (f'<div class="cabn" style="--k:{col}" aria-hidden="true"><div class="cbt"><em>{E(cat)}</em><b>{E(title)}</b><span>करंट अफेयर्स · Target with Ankit</span></div>'
@@ -62,7 +62,10 @@ FIG_CSS = """.caimg{margin:4px 0 14px;border-radius:14px;overflow:hidden;backgro
 .caimg .fr::before{content:"";position:absolute;inset:-20px;background:inherit;filter:blur(18px) brightness(.85);transform:scale(1.1)}
 .caimg img{position:relative;z-index:1;width:100%;height:100%;object-fit:contain}
 .caimg.nx{display:none}
-.caimg figcaption{font-size:12px;color:var(--mute);padding:6px 12px;line-height:1.4}.caimg figcaption a{color:var(--mute)}
+.caimg .wm{position:absolute;z-index:2;right:10px;bottom:10px;display:flex;align-items:center;gap:6px;background:rgba(255,255,255,.92);color:#D7193A;font:800 13px/1 "Mukta",sans-serif;border-radius:999px;padding:3px 10px 3px 3px;box-shadow:0 4px 12px -4px rgba(0,0,0,.45);pointer-events:none}
+.caimg .wm img{position:static;width:24px;height:24px;border-radius:50%;object-fit:cover}
+@media(max-width:600px){.caimg .wm{font-size:11px;right:6px;bottom:6px}.caimg .wm img{width:20px;height:20px}}
+.caimg figcaption{font-size:11px;color:#8a93a8;padding:5px 12px;line-height:1.4}
 .cabn{margin:4px 0 14px;border-radius:14px;aspect-ratio:16/7;min-height:150px;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:20px 24px;color:#fff;position:relative;overflow:hidden;background:linear-gradient(120deg,var(--k),#13315C)}
 .cabn::before{content:"";position:absolute;width:260px;height:260px;right:-70px;top:-90px;border-radius:50%;background:rgba(255,255,255,.1)}
 .cabn::after{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.1) 1.3px,transparent 1.5px);background-size:16px 16px;-webkit-mask-image:linear-gradient(90deg,transparent 40%,#000);mask-image:linear-gradient(90deg,transparent 40%,#000)}
