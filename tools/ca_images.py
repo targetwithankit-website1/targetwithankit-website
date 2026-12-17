@@ -85,7 +85,7 @@ def find_auto(d):
     kw = words(base) if base else words(d["slug"].replace("-", " "))[:4]
     if not kw: return None
     tries = [" ".join(kw)] + ([" ".join(kw[:3])] if len(kw) > 3 else []) + ([" ".join(kw[:2])] if len(kw) > 2 else [])
-    need = 1 if len(kw) == 1 else max(2, -(-len(kw) * 3 // 5))   # at least 60% of the topic words in the file name
+    need = len(kw) if len(kw) <= 3 else -(-len(kw) * 3 // 4)   # all topic words (or 75% of a long list) must be in the file name
     for q in tries:
         qs = urllib.parse.urlencode({"action": "query", "generator": "search", "gsrnamespace": 6, "gsrlimit": 20,
             "gsrsearch": q + " filetype:bitmap", "prop": "imageinfo|categories", "clshow": "!hidden", "cllimit": "max",
