@@ -514,7 +514,7 @@ YOJANA_URLS = _yb.build({"E": E, "page": page, "crumbs": crumbs, "SITE": SITE, "
 idx = open(os.path.join(ROOT, "src", "index.html"), encoding="utf-8").read()
 def chip(v): return f'<li><a href="naukri/{v["slug"]}.html"><b>{E(v["short"])}</b><span>{E(v["key"])}</span></a></li>'
 cols = [(("open","upcoming"),"Online Form","#0f8a4b","online-form.html","✎"),(("exam",),"Admit Card / Exam","#1E6FB8","admit-card.html","▣"),(("key",),"Answer Key","#0b7a75","answer-key.html","✓"),(("result",),"Result","#b0123a","result.html","★")]
-def jrow(v): return f'<li><a href="naukri/{v["slug"]}.html"><b>{E(v["short"])}</b><span>{E(v["key"])}</span></a></li>'
+def jrow(v): return f'<li><a href="naukri/{v["slug"]}.html"><b>{E(v["short"])}' + ('<em class="nw">NEW</em>' if v.get('_new') else '') + f'</b><span>{E(v["key"])}</span></a></li>'
 board = "".join(f'<div class="jc" style="--c:{c}"><h3><i>{ic}</i>{t}<small>{sum(1 for x in VACANCIES if x["status"] in st)}</small></h3><ul>' + "".join(jrow(v) for v in [x for x in VACANCIES if x["status"] in st][:5]) + f'</ul><a class="more" href="{u}">View all →</a></div>' for st,t,c,u,ic in cols)
 NOTIF = f'''<!--NOTIF-START-->
 <section class="jobs" aria-labelledby="nh"><div class="wrap">
