@@ -51,62 +51,141 @@ MCSS = """<style>
 
 ENGINE = r"""<script>
 (()=>{
-const D=JSON.parse(document.getElementById('mkdata').textContent),P=document.body.dataset.p||'';
-let L='hi',part='D-HI',Q=[],ans=[],rev=[],vis=[],cur=0,left=D.minutes*60,tm=null,done=false;
+const D=JSON.parse(document.getElementById('mkdata').textContent),P=document.body.dataset.p||'',K={'A':'a','B':'b','C':'c','D-EN':'english','D-HI':'hindi'};
+let L='hi',part='D-HI',Q=[],ans={},rev={},vis={},cur=0,left=D.minutes*60,tm=null,done=false;
 const $=s=>document.querySelector(s),T={hi:{q:'प्रश्न',of:'में से',next:'सेव करें और आगे',prev:'पीछे',mark:'रिव्यू के लिए चिह्नित करें',clr:'उत्तर हटाएँ',sub:'टेस्ट जमा करें',left:'बचा समय',ok:'सही',no:'गलत',sk:'छोड़े',sc:'आपका स्कोर',acc:'सटीकता',exp:'व्याख्या',your:'आपका उत्तर',none:'उत्तर नहीं दिया',conf:'क्या आप टेस्ट जमा करना चाहते हैं?',pal:'प्रश्न सूची',again:'फिर से हल करें',sec:'खंड',all:'सभी',wrongOnly:'केवल गलत/छोड़े',pass:'गद्यांश'},
 en:{q:'Question',of:'of',next:'Save & Next',prev:'Previous',mark:'Mark for review',clr:'Clear',sub:'Submit test',left:'Time left',ok:'Correct',no:'Wrong',sk:'Skipped',sc:'Your score',acc:'Accuracy',exp:'Explanation',your:'Your answer',none:'Not answered',conf:'Submit the test?',pal:'Question palette',again:'Attempt again',sec:'Section',all:'All',wrongOnly:'Wrong/skipped only',pass:'Passage'}};
 const tx=o=>o?(o[L]||o.hi||o.en||''):'';const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const fmt=s=>esc(s).replace(/\[(.+?)\]/g,'<u>$1</u>');
 function seg(el,cb){el.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;el.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));cb(b.dataset.v)})}
 document.querySelectorAll('.mk-lang').forEach(el=>seg(el,v=>{L=v;document.querySelectorAll('.mk-lang button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.v===v));if(done)showRes();else if(Q.length)show()}));
-seg($('#mk-part'),v=>part=v);
-function build(){Q=[];D.sections.forEach(s=>{if(s.key.startsWith('D-')&&s.key!==part)return;s.q.forEach((q,i)=>Q.push(Object.assign({sec:s,ix:i},q)))});ans=Q.map(()=>-1);rev=Q.map(()=>false);vis=Q.map(()=>false)}
+function setPart(v){if(v===part)return;const q=Q[cur];part=v;document.querySelectorAll('.mk-part button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.v===v));if(!Q.length)return;build();if(q&&q.sec.key.startsWith('D-')){const f=Q.findIndex(x=>x.sec.key===v);cur=f+q.ix}if(done)showRes();else show()}
+document.querySelectorAll('.mk-part').forEach(el=>seg(el,setPart));
+function build(){Q=[];D.sections.forEach(s=>{if(s.key.startsWith('D-')&&s.key!==part)return;s.q.forEach((q,i)=>Q.push(Object.assign({sec:s,ix:i,id:s.key+'-'+i},q)))})}
+const A=i=>ans[Q[i].id]??-1;
 function opts(q){const o=q.o[L]||q.o.hi||q.o.en;return o.map((t,i)=>q.oimg?`<img src="${P+q.oimg[i]}" alt="${'ABCD'[i]}" loading="lazy">`:fmt(t))}
 function qhtml(q){let h='';if(q.p){const ps=D.passages[q.p];h+=`<div class="mk-pass"><b>${T[L].pass}:</b> ${esc(ps[L]||ps.hi||ps.en)}</div>`}h+=`<p class="mk-qt">${fmt(tx(q.q))}</p>`;if(q.img)h+=`<img src="${P+q.img}" alt="" loading="lazy">`;return h}
-function show(){const q=Q[cur];vis[cur]=true;const t=T[L];
+function show(){const q=Q[cur];vis[q.id]=true;const t=T[L];
 $('#mk-tabs').innerHTML=D.sections.filter(s=>!s.key.startsWith('D-')||s.key===part).map(s=>{const f=Q.findIndex(x=>x.sec===s);return `<button type="button" data-i="${f}" aria-pressed="${q.sec===s}">${esc(s[L]||s.hi)}</button>`}).join('');
-$('#mk-q').innerHTML=`<div class="mk-qn">${t.q} ${cur+1} ${t.of} ${Q.length} · ${esc(q.sec[L]||q.sec.hi)}</div>${qhtml(q)}<ol class="mk-opts">${opts(q).map((o,i)=>`<li><button type="button" data-o="${i}" aria-pressed="${ans[cur]===i}"><i>${'ABCD'[i]}</i><span>${o}</span></button></li>`).join('')}</ol>
+const ai=A(cur);$('#mk-q').innerHTML=`<div class="mk-qn">${t.q} ${cur+1} ${t.of} ${Q.length} · ${esc(q.sec[L]||q.sec.hi)}</div>${qhtml(q)}<ol class="mk-opts">${opts(q).map((o,i)=>`<li><button type="button" data-o="${i}" aria-pressed="${ai===i}"><i>${'ABCD'[i]}</i><span>${o}</span></button></li>`).join('')}</ol>
 <div class="mk-nav"><button type="button" class="mk-btn" data-a="prev">${t.prev}</button><button type="button" class="mk-btn rev" data-a="mark">${t.mark}</button><button type="button" class="mk-btn" data-a="clr">${t.clr}</button><button type="button" class="mk-btn pri" data-a="next">${t.next}</button><button type="button" class="mk-btn sub" data-a="sub">${t.sub}</button></div>`;
 $('#mk-palh').textContent=t.pal;$('#mk-lt').textContent=t.left;
-$('#mk-g').innerHTML=Q.map((x,i)=>`<button type="button" data-i="${i}" class="${rev[i]?'rv':ans[i]>=0?'an':vis[i]?'vs':''}${i===cur?' cur':''}">${i+1}</button>`).join('')}
+$('#mk-g').innerHTML=Q.map((x,i)=>`<button type="button" data-i="${i}" class="${rev[x.id]?'rv':A(i)>=0?'an':vis[x.id]?'vs':''}${i===cur?' cur':''}">${i+1}</button>`).join('')}
 function go(i){if(i>=0&&i<Q.length){cur=i;show();$('#mk-test').scrollIntoView({block:'start'})}}
 $('#mk-q').addEventListener('click',e=>{const o=e.target.closest('[data-o]'),a=e.target.closest('[data-a]');
-if(o){ans[cur]=+o.dataset.o;show()}
-if(a){const k=a.dataset.a;if(k==='prev')go(cur-1);if(k==='next')cur<Q.length-1?go(cur+1):show();if(k==='mark'){rev[cur]=!rev[cur];cur<Q.length-1?go(cur+1):show()}if(k==='clr'){ans[cur]=-1;show()}if(k==='sub'&&confirmSub())finish()}});
-function confirmSub(){const n=ans.filter(a=>a<0).length;return window.confirm(T[L].conf+(n?` (${n} ${T[L].sk})`:''))}
+if(o){ans[Q[cur].id]=+o.dataset.o;show()}
+if(a){const k=a.dataset.a;if(k==='prev')go(cur-1);if(k==='next')cur<Q.length-1?go(cur+1):show();if(k==='mark'){rev[Q[cur].id]=!rev[Q[cur].id];cur<Q.length-1?go(cur+1):show()}if(k==='clr'){delete ans[Q[cur].id];show()}if(k==='sub'&&confirmSub())finish()}});
+function confirmSub(){const n=Q.filter((x,i)=>A(i)<0).length;return window.confirm(T[L].conf+(n?` (${n} ${T[L].sk})`:''))}
 $('#mk-g').addEventListener('click',e=>{const b=e.target.closest('[data-i]');if(b)go(+b.dataset.i)});
 $('#mk-tabs').addEventListener('click',e=>{const b=e.target.closest('[data-i]');if(b)go(+b.dataset.i)});
 function tick(){left--;const m=Math.floor(left/60),s=left%60;$('#mk-time').textContent=String(m).padStart(2,'0')+':'+String(s).padStart(2,'0');if(left<=0)finish()}
-$('#mk-go').addEventListener('click',()=>{build();cur=0;left=D.minutes*60;done=false;$('#mk-intro').hidden=true;document.body.classList.add('mk-on');$('#mk-res').hidden=true;$('#mk-test').hidden=false;show();clearInterval(tm);tm=setInterval(tick,1000);tick();$('#mk-test').scrollIntoView({block:'start'})});
+$('#mk-go').addEventListener('click',()=>{ans={};rev={};vis={};build();cur=0;left=D.minutes*60;done=false;$('#mk-intro').hidden=true;document.body.classList.add('mk-on');$('#mk-res').hidden=true;$('#mk-test').hidden=false;show();clearInterval(tm);tm=setInterval(tick,1000);tick();$('#mk-test').scrollIntoView({block:'start'})});
 let filt='all';
 function finish(){clearInterval(tm);done=true;document.body.classList.remove('mk-on');$('#mk-test').hidden=true;$('#mk-res').hidden=false;showRes();$('#mk-res').scrollIntoView({block:'start'})}
 function showRes(){const t=T[L];let c=0,w=0,s=0;const bys={};
-Q.forEach((q,i)=>{const k=q.sec.key;bys[k]=bys[k]||{n:q.sec,c:0,w:0,s:0};if(ans[i]<0){s++;bys[k].s++}else if(ans[i]===q.a){c++;bys[k].c++}else{w++;bys[k].w++}});
+Q.forEach((q,i)=>{const k=q.sec.key,a=A(i);bys[k]=bys[k]||{n:q.sec,c:0,w:0,s:0};if(a<0){s++;bys[k].s++}else if(a===q.a){c++;bys[k].c++}else{w++;bys[k].w++}});
 const score=c*D.plus-w*D.minus,acc=c+w?Math.round(c*100/(c+w)):0;
 let h=`<div class="mk-score"><div><b>${score.toFixed(2).replace(/\.00$/,'')} / ${Q.length*D.plus}</b>${t.sc}</div><div><b>${c}</b>${t.ok}</div><div><b>${w}</b>${t.no}</div><div><b>${s}</b>${t.sk}</div><div><b>${acc}%</b>${t.acc}</div></div>`;
 h+=`<div class="tw"><table class="mkt"><thead><tr><th>${t.sec}</th><th>${t.ok}</th><th>${t.no}</th><th>${t.sk}</th><th>Score</th></tr></thead><tbody>`+Object.values(bys).map(b=>`<tr><td>${esc(b.n[L]||b.n.hi)}</td><td>${b.c}</td><td>${b.w}</td><td>${b.s}</td><td>${(b.c*D.plus-b.w*D.minus).toFixed(2).replace(/\.00$/,'')}</td></tr>`).join('')+'</tbody></table></div>';
 h+=`<div class="mk-row" style="margin-top:14px"><span class="mk-seg" id="mk-filt"><button type="button" data-v="all" aria-pressed="${filt==='all'}">${t.all}</button><button type="button" data-v="bad" aria-pressed="${filt==='bad'}">${t.wrongOnly}</button></span><button type="button" class="mk-go" id="mk-again" style="margin:0">${t.again}</button></div>`;
-h+=Q.map((q,i)=>{const st=ans[i]<0?'sk':ans[i]===q.a?'ok':'no';if(filt==='bad'&&st==='ok')return '';const o=opts(q);
-return `<div class="mk-sol ${st}"><div class="mk-qn">${t.q} ${i+1} · ${esc(q.sec[L]||q.sec.hi)} · ${st==='ok'?'✔ '+t.ok:st==='no'?'✘ '+t.no:t.sk}</div>${qhtml(q)}<ol type="A">${o.map((x,j)=>`<li class="${j===q.a?'c':j===ans[i]?'w':''}">${x}${j===q.a?' ✔':''}</li>`).join('')}</ol>
-<div><b>${t.your}:</b> ${ans[i]<0?t.none:'ABCD'[ans[i]]}</div><div class="mk-exp"><b>${t.exp}:</b> ${esc(tx(q.x))}</div></div>`}).join('');
+h+=Q.map((q,i)=>{const a=A(i),st=a<0?'sk':a===q.a?'ok':'no';if(filt==='bad'&&st==='ok')return '';const o=opts(q);
+return `<div class="mk-sol ${st}"><div class="mk-qn">${t.q} ${i+1} · ${esc(q.sec[L]||q.sec.hi)} · ${st==='ok'?'✔ '+t.ok:st==='no'?'✘ '+t.no:t.sk}</div>${qhtml(q)}<ol type="A">${o.map((x,j)=>`<li class="${j===q.a?'c':j===a?'w':''}">${x}${j===q.a?' ✔':''}</li>`).join('')}</ol>
+<div><b>${t.your}:</b> ${a<0?t.none:'ABCD'[a]}</div><div class="mk-exp"><b>${t.exp}:</b> ${esc(tx(q.x))}</div><a href="${D.slug}/${K[q.sec.key]}-${q.ix+1}.html" style="font-size:14px">${L==='hi'?'इस प्रश्न का अलग पेज →':'Open this question →'}</a></div>`}).join('');
 $('#mk-res-in').innerHTML=h;
 seg($('#mk-filt'),v=>{filt=v;showRes()});$('#mk-again').addEventListener('click',()=>$('#mk-go').click())}
 window.addEventListener('beforeunload',e=>{if(tm&&!done){e.preventDefault();e.returnValue=''}});
 })();
 </script>"""
 
+KMAP = {"A": "a", "B": "b", "C": "c", "D-EN": "english", "D-HI": "hindi"}
+QCSS = """<style>.qb{background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px 18px;margin:14px 0}.qb h2{margin:4px 0 10px;font-size:20px}
+.qt{font-size:18px;line-height:1.65;white-space:pre-line;margin:0 0 8px}.qb img{max-width:100%;height:auto;display:block;margin:8px 0}
+.qo{list-style:none;padding:0;margin:8px 0;display:grid;gap:6px}.qo li{border:2px solid var(--line);border-radius:12px;padding:8px 12px;font-weight:600;display:flex;gap:10px;align-items:center}.qo li i{font-style:normal;font-weight:800;color:var(--navy)}.qo li img{margin:0;max-height:130px}
+.qo li.c{border-color:#12a150;background:#f3fbf6;color:#0b7a3b}.qa{font-weight:800;color:#0b7a3b;margin:8px 0}.qx{background:#f3fbf6;border-radius:12px;padding:10px 14px;line-height:1.65}
+.qpass{background:var(--cream);border-radius:12px;padding:10px 14px;line-height:1.6;margin-bottom:10px}
+.qnav{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;margin:16px 0}.qnav a{font-weight:800}
+.qcta{display:inline-block;background:#12a150;color:#fff!important;border-radius:999px;padding:10px 22px;font-weight:800;text-decoration:none}
+.mk-ql h3{margin:18px 0 6px}.mk-ql ol{padding-left:26px;margin:0}.mk-ql li{margin:6px 0;line-height:1.5}.mk-ql a{text-decoration:none}.mk-ql a:hover{text-decoration:underline}</style>"""
+
+def _clean(t):
+    return t.replace("[", "").replace("]", "")
+
+def _fmt(t, E):
+    return E(t).replace("[", "<u>").replace("]", "</u>")
+
+def _first(t, n):
+    t = _clean(t).replace("\n", " ").strip()
+    return t if len(t) <= n else t[:n - 1].rstrip() + "…"
+
+def _core(t):
+    # the most search-specific part of a question (skip generic instruction lines)
+    ls = [x.strip() for x in _clean(t).split("\n") if x.strip()]
+    if len(ls) == 1: return ls[0]
+    last = ls[-1]
+    if last.endswith("?") and len(last) >= 25: return last
+    if last.endswith("?"): return ls[0] + " " + last
+    return ls[1]
+
+def _qnum(m, s, i):
+    n = 0
+    for x in m["sections"]:
+        if x is s: return n + i + 1
+        if not x["key"].startswith("D-"): n += len(x["q"])
+    return n + i + 1
+
 def _list_html(m, E):
-    # crawlable question list (no answers) for search engines and quick revision
+    # visible, crawlable list: every question links to its own solved page
     out = []
     for s in m["sections"]:
-        items = []
-        for i, q in enumerate(s["q"]):
-            t = q["q"].get("hi") or q["q"].get("en")
-            o = q["o"].get("hi") or q["o"].get("en")
-            opts = "" if q.get("oimg") else "<ul>" + "".join(f"<li>{E(x)}</li>" for x in o) + "</ul>"
-            items.append(f"<li>{E(t.replace('[','').replace(']',''))}{opts}</li>")
-        out.append(f'<details><summary>{E(s["hi"])} ({E(s["en"])}) — {len(s["q"])} प्रश्न</summary><ol>{"".join(items)}</ol></details>')
-    return "".join(out)
+        k = KMAP[s["key"]]; start = _qnum(m, s, 0)
+        items = "".join(f'<li><a href="{m["slug"]}/{k}-{i+1}.html">{E(_first(q["q"].get("hi") or q["q"].get("en"), 150))}</a></li>' for i, q in enumerate(s["q"]))
+        out.append(f'<h3>{E(s["hi"])} ({E(s["en"])})</h3><ol start="{start}">{items}</ol>')
+    return '<div class="mk-ql">' + "".join(out) + "</div>"
+
+def _qpages(m, E, page, crumbs, SITE, OUT, UPDATED, ex):
+    urls = []; p = "../../"; base = f'{OUT}/mock/{m["slug"]}'
+    os.makedirs(base, exist_ok=True)
+    flat = [(s, i, q) for s in m["sections"] for i, q in enumerate(s["q"])]
+    for j, (s, i, q) in enumerate(flat):
+        k = KMAP[s["key"]]; num = _qnum(m, s, i); fn = f'{k}-{i+1}.html'
+        main = q["q"].get("hi") or q["q"].get("en"); a = q["a"]
+        def block(L, head):
+            if L not in q["q"]: return ""
+            o = q["o"].get(L) or q["o"].get("hi") or q["o"].get("en")
+            ps = ""
+            if q.get("p"):
+                pp = m["passages"][q["p"]]; ps = f'<div class="qpass"><b>{"गद्यांश" if L=="hi" else "Passage"}:</b> {E(pp.get(L) or pp.get("hi") or pp.get("en"))}</div>'
+            img = f'<img src="{p}{q["img"]}" alt="{E(_first(main, 80))} — चित्र" loading="lazy">' if q.get("img") else ""
+            lis = "".join(f'<li class="{"c" if n == a else ""}"><i>{"ABCD"[n]}</i>' + (f'<img src="{p}{q["oimg"][n]}" alt="विकल्प {"ABCD"[n]}" loading="lazy">' if q.get("oimg") else f'<span>{_fmt(x, E)}</span>') + ("  ✔" if n == a else "") + '</li>' for n, x in enumerate(o))
+            ans = f'{"सही उत्तर" if L=="hi" else "Correct answer"}: ({"ABCD"[a]})' + ("" if q.get("oimg") else f' {E(_clean(o[a]))}')
+            return f'<section class="qb" lang="{L}"><h2>{head}</h2>{ps}<p class="qt">{_fmt(q["q"][L], E)}</p>{img}<ol class="qo">{lis}</ol><p class="qa">{ans}</p></section>'
+        hi_b = block("hi", "प्रश्न (हिंदी)"); en_b = block("en", "Question (English)")
+        exp = f'<section class="qb"><h2>व्याख्या / Explanation</h2><p class="qx" lang="hi">{E(q["x"]["hi"])}</p><p class="qx" lang="en" style="margin-top:8px">{E(q["x"]["en"])}</p></section>'
+        prv = flat[j-1] if j else None; nxt = flat[j+1] if j + 1 < len(flat) else None
+        lk = lambda t: f'{KMAP[t[0]["key"]]}-{t[1]+1}.html'
+        nav = '<div class="qnav">' + (f'<a href="{lk(prv)}">← पिछला प्रश्न</a>' if prv else '<span></span>') + f'<a href="../{m["slug"]}.html">पूरा पेपर</a>' + (f'<a href="{lk(nxt)}">अगला प्रश्न →</a>' if nxt else '<span></span>') + '</div>'
+        tag = f'{m["exam"]} {m["year"]} ({m["date_hi"]}, पाली {m["shift"]})'
+        title = f'{_first(_core(main), 80)} — {tag} प्रश्न {num}'
+        o_main = q["o"].get("hi") or q["o"].get("en")
+        desc = (f'{tag} में पूछा गया प्रश्न: {_first(_core(main), 110)} सही उत्तर: ' + ("विकल्प " + "ABCD"[a] if q.get("oimg") else _clean(o_main[a])) + f'। {_first(q["x"]["hi"], 80)}')[:300]
+        ch, cj = crumbs([("होम", "index.html"), ("PYQ", "pyq.html"), (f'{m["exam"]} PYQ', ex["index"]), (f'{m["date_hi"]} पाली {m["shift"]}', f'mock/{m["slug"]}.html'), (f'प्रश्न {num}', None)], p)
+        qtext = _clean(q["q"].get("en") or main) if "en" in q["q"] else _clean(main)
+        oo = q["o"].get("en") or o_main
+        qs = {"@type": "Question", "eduQuestionType": "Multiple choice", "learningResourceType": "Practice problem", "text": qtext,
+              "suggestedAnswer": [{"@type": "Answer", "position": n, "text": _clean(x)} for n, x in enumerate(oo) if n != a],
+              "acceptedAnswer": {"@type": "Answer", "position": a, "text": _clean(oo[a]), "answerExplanation": {"@type": "Comment", "text": q["x"].get("en") or q["x"]["hi"]}}}
+        quiz = {"@context": "https://schema.org", "@type": "Quiz", "name": f'{m["exam"]} {m["year"]} — {m["date_hi"]} पाली {m["shift"]}, प्रश्न {num}',
+                "about": {"@type": "Thing", "name": s["en"]}, "educationalLevel": "Competitive exam", "inLanguage": ["hi", "en"], "hasPart": [qs]}
+        body = f'''<div class="hero-in"><div class="wrap">{ch}<h1 style="font-size:clamp(22px,3.4vw,32px)">{E(_first(main, 160))}</h1>
+<div class="meta"><span>{E(tag)}</span><span>· {E(s["hi"])} · प्रश्न {num}</span></div></div></div>
+<main class="wrap">{QCSS}{hi_b}{en_b}{exp}{nav}
+<p style="text-align:center;margin:18px 0"><a class="qcta" href="../{m["slug"]}.html">यह पूरा पेपर टाइमर के साथ मॉक टेस्ट के रूप में हल करें →</a></p>
+<div class="note">प्रश्न आयोग की परीक्षा में पूछा गया है; उत्तर आयोग की उत्तर कुंजी के अनुसार है। व्याख्या व अनुवाद Target with Ankit की टीम ने तैयार किया है।</div></main>'''
+        html_ = page(f'mock/{m["slug"]}/{fn}', title, desc, body, [cj, quiz], "pyq.html", p,
+                     search=f'{m["exam"]} {m["year"]} {m["date"]} shift {m["shift"]} question {num} with answer and explanation')
+        open(f'{base}/{fn}', "w").write(html_)
+        urls.append((f'mock/{m["slug"]}/{fn}', UPDATED, 0.6, "monthly"))
+    return urls
 
 def build(ctx):
     E, page, crumbs, SITE, OUT, UPDATED = ctx["E"], ctx["page"], ctx["crumbs"], ctx["SITE"], ctx["OUT"], ctx["UPDATED"]
@@ -120,9 +199,10 @@ def build(ctx):
         desc = f'{m["exam"]} {m["year"]} परीक्षा ({m["date_hi"]}, पाली {m["shift"]}, {m["time"]}) का असली प्रश्न-पत्र ऑनलाइन मॉक टेस्ट के रूप में — {nq} प्रश्न, {total} अंक, {m["minutes"]} मिनट, हिंदी व English में, हर प्रश्न का उत्तर व व्याख्या के साथ।'
         ch, cj = crumbs([("होम", "index.html"), ("PYQ", "pyq.html"), (f'{m["exam"]} Previous Year Paper', ex["index"]), (f'{m["date_hi"]} पाली {m["shift"]}', None)], p)
         has_d = [s for s in m["sections"] if s["key"].startswith("D-")]
-        part_ui = ""
+        part_ui = part_seg = ""
         if has_d:
-            part_ui = '<div class="mk-row"><b>भाग D की भाषा:</b><span class="mk-seg" id="mk-part">' + "".join(f'<button type="button" data-v="{s["key"]}" aria-pressed="{str(s["key"]=="D-HI").lower()}">{E(s["hi"])} ({E(s["en"])})</button>' for s in sorted(has_d, key=lambda s: s["key"] != "D-HI")) + '</span></div>'
+            part_seg = '<span class="mk-seg mk-part">' + "".join(f'<button type="button" data-v="{s["key"]}" aria-pressed="{str(s["key"]=="D-HI").lower()}">{E(s["hi"])} ({E(s["en"])})</button>' for s in sorted(has_d, key=lambda s: s["key"] != "D-HI")) + '</span>'
+            part_ui = f'<div class="mk-row"><b>भाग D की भाषा:</b>{part_seg}</div>'
         lang = '<span class="mk-seg mk-lang"><button type="button" data-v="hi" aria-pressed="true">हिंदी</button><button type="button" data-v="en" aria-pressed="false">English</button></span>'
         secs = " · ".join(f'{E(s["hi"])} {len(s["q"])}' for s in m["sections"] if not s["key"].startswith("D-")) + (" · अंग्रेज़ी या हिंदी 20" if has_d else "")
         body = f'''<div class="hero-in"><div class="wrap">{ch}<h1>{E(m["title_hi"])}</h1>
@@ -133,15 +213,15 @@ def build(ctx):
 <div class="mk-row"><b>प्रश्नों की भाषा:</b>{lang}</div>{part_ui}
 <button type="button" class="mk-go" id="mk-go">टेस्ट शुरू करें →</button>
 <p style="font-size:14px;color:var(--mute);margin:10px 0 0">टेस्ट के बीच कभी भी भाषा बदल सकते हैं। टेस्ट पूरी तरह फ्री है — कोई लॉगिन नहीं।</p></section>
-<section id="mk-test" hidden><div class="mk-bar"><span><span id="mk-lt">बचा समय</span>: <span class="t" id="mk-time">{m["minutes"]}:00</span></span>{lang}</div>
+<section id="mk-test" hidden><div class="mk-bar"><span><span id="mk-lt">बचा समय</span>: <span class="t" id="mk-time">{m["minutes"]}:00</span></span><span style="display:flex;gap:8px;flex-wrap:wrap;align-items:center"><small>भाग D:</small>{part_seg.replace("(Hindi)","").replace("(English)","").replace("अंग्रेज़ी ","English")}{lang}</span></div>
 <div class="mk-tabs" id="mk-tabs"></div><div class="mk-grid"><div class="mk-q" id="mk-q"></div>
 <aside class="mk-pal"><h3 id="mk-palh">प्रश्न सूची</h3><div class="g" id="mk-g"></div><div class="mk-leg"><s style="background:#12a150"></s>उत्तर दिया<s style="background:#7a3fb5"></s>रिव्यू<s style="background:#fde2e2;border:1px solid #e88"></s>देखा, उत्तर नहीं<s style="background:#f4f4f4;border:1px solid #ccc"></s>नहीं देखा</div></aside></div></section>
 <section id="mk-res" hidden><div class="mk-bar"><span class="t">परिणाम / Result</span>{lang}</div><div id="mk-res-in"></div></section>
-<h2>इस पेपर के सभी प्रश्न (उत्तर टेस्ट जमा करने के बाद दिखेंगे)</h2><div class="mk-list">{_list_html(m, E)}</div>
+{QCSS}<h2>इस पेपर के सभी प्रश्न — उत्तर व व्याख्या सहित</h2><p style="color:var(--mute);margin:0 0 6px">किसी भी प्रश्न पर क्लिक करके उसका सही उत्तर और हल देखें (टेस्ट देना हो तो पहले ऊपर से टेस्ट शुरू करें)।</p>{_list_html(m, E)}
 <div class="note">प्रश्न आयोग की परीक्षा में पूछे गए हैं; उत्तर आयोग की उत्तर कुंजी के अनुसार हैं। व्याख्या, अनुवाद और टेस्ट का स्वरूप हमारी टीम ने तैयार किया है। कोई गलती दिखे तो WhatsApp 9711449696 पर बताएँ।</div>
 <p><a href="{p}{ex["index"]}">← {E(m["exam"])} के सभी पिछले प्रश्न-पत्र (तिथि व पाली-वार)</a></p>
 </main>
-<script type="application/json" id="mkdata">{json.dumps({k: m[k] for k in ("minutes", "plus", "minus", "passages", "sections")}, ensure_ascii=False).replace("</", "<\\/")}</script>{ENGINE}'''
+<script type="application/json" id="mkdata">{json.dumps({k: m[k] for k in ("slug", "minutes", "plus", "minus", "passages", "sections")}, ensure_ascii=False).replace("</", "<\\/")}</script>{ENGINE}'''
         quiz = {"@context": "https://schema.org", "@type": "Quiz", "name": m["title_hi"], "description": desc, "inLanguage": ["hi", "en"],
                 "educationalLevel": "Competitive exam", "about": {"@type": "Thing", "name": f'{m["exam"]} Constable Examination'},
                 "provider": {"@type": "EducationalOrganization", "name": "Target with Ankit", "url": SITE + "/"},
@@ -151,6 +231,7 @@ def build(ctx):
         html_ = html_.replace("<body>", '<body data-p="../">', 1)
         open(f'{OUT}/mock/{m["slug"]}.html', "w").write(html_)
         urls.append((f'mock/{m["slug"]}.html', UPDATED, 0.8, "monthly"))
+        urls += _qpages(m, E, page, crumbs, SITE, OUT, UPDATED, ex)
         cards.setdefault(m["exam"], []).append(m)
     # exam index pages
     for exam, ex in EXAMS.items():

@@ -172,8 +172,8 @@
      },
      "a": 1,
      "x": {
-      "hi": "शीट में +, −, %, ! एक ही स्तंभ में हैं, इसलिए + और % आमने-सामने आएँगे (और − व ! भी)। 0 और @ भी आमने-सामने होंगे। विकल्प 2 में + और % साथ-साथ दिख रहे हैं, इसलिए यह घन नहीं बन सकता।",
-      "en": "+, −, %, ! lie in one column, so + is opposite % (and − opposite !); 0 is opposite @. Option 2 shows + and % on adjacent faces, so it cannot be formed."
+      "hi": "शीट में +, −, %, ! एक ही स्तंभ में हैं, इसलिए + और % आमने-सामने आएँगे (और − व ! भी)। 0 और @ भी आमने-सामने होंगे। विकल्प B में + और % साथ-साथ दिख रहे हैं, इसलिए यह घन नहीं बन सकता।",
+      "en": "+, −, %, ! lie in one column, so + is opposite % (and − opposite !); 0 is opposite @. Option B shows + and % on adjacent faces, so it cannot be formed."
      },
      "img": "uploads/mock/ssc-gd-2024-20-feb-shift-1/a6.png",
      "oimg": [
@@ -330,8 +330,8 @@
      },
      "a": 2,
      "x": {
-      "hi": "दी गई आकृति (नीचे नुकीला खुला आकार) विकल्प 3 में अंडाकार के अंदर बिना घुमाए उसी स्थिति में दिखाई देती है।",
-      "en": "The given shape appears, without rotation, inside the ellipse in option 3."
+      "hi": "दी गई आकृति (नीचे नुकीला खुला आकार) विकल्प C में अंडाकार के अंदर बिना घुमाए उसी स्थिति में दिखाई देती है।",
+      "en": "The given shape appears, without rotation, inside the ellipse in option C."
      },
      "img": "uploads/mock/ssc-gd-2024-20-feb-shift-1/a12.png",
      "oimg": [
@@ -412,8 +412,8 @@
      },
      "a": 3,
      "x": {
-      "hi": "हर चरण में एक नया छोटा चिह्न जुड़ता है — पहले ऊपर की पंक्ति में बाएँ से दाएँ, फिर दाएँ किनारे पर ऊपर से नीचे। चौथी आकृति के बाद अगला चिह्न दाएँ स्तंभ में सबसे नीचे जुड़ेगा, जो विकल्प 4 में है।",
-      "en": "One small symbol is added at each step — first along the top row, then down the right edge. The next one goes at the bottom of the right column, as in option 4."
+      "hi": "हर चरण में एक नया छोटा चिह्न जुड़ता है — पहले ऊपर की पंक्ति में बाएँ से दाएँ, फिर दाएँ किनारे पर ऊपर से नीचे। चौथी आकृति के बाद अगला चिह्न दाएँ स्तंभ में सबसे नीचे जुड़ेगा, जो विकल्प D में है।",
+      "en": "One small symbol is added at each step — first along the top row, then down the right edge. The next one goes at the bottom of the right column, as in option D."
      },
      "img": "uploads/mock/ssc-gd-2024-20-feb-shift-1/a15.png",
      "oimg": [
@@ -444,8 +444,8 @@
      },
      "a": 3,
      "x": {
-      "hi": "हर चरण में एक रेखा जुड़कर वर्ग बनता है (|, ⌐, ∩, □)। पाँचवें चरण में वर्ग के नीचे फिर पहली आकृति (खड़ी रेखा) से नया क्रम शुरू होगा — विकल्प 4।",
-      "en": "One line is added each step until a square forms. The next step starts a new sequence below it with a single vertical line — option 4."
+      "hi": "हर चरण में एक रेखा जुड़कर वर्ग बनता है (|, ⌐, ∩, □)। पाँचवें चरण में वर्ग के नीचे फिर पहली आकृति (खड़ी रेखा) से नया क्रम शुरू होगा — विकल्प D।",
+      "en": "One line is added each step until a square forms. The next step starts a new sequence below it with a single vertical line — option D."
      },
      "img": "uploads/mock/ssc-gd-2024-20-feb-shift-1/a16.png",
      "oimg": [
@@ -1824,8 +1824,8 @@
      },
      "a": 2,
      "x": {
-      "hi": "सही वर्तनी — melody, simultaneously, harmony; ये तीनों केवल विकल्प 3 में सही हैं।",
-      "en": "Only option 3 spells melody, simultaneously and harmony correctly."
+      "hi": "सही वर्तनी — melody, simultaneously, harmony; ये तीनों केवल विकल्प C में सही हैं।",
+      "en": "Only option C spells melody, simultaneously and harmony correctly."
      }
     },
     {
@@ -1842,8 +1842,8 @@
      },
      "a": 0,
      "x": {
-      "hi": "विकल्प 1 में 'dred' (सही: dread) और 'beleived' (सही: believed) गलत हैं।",
-      "en": "Option 1 has 'dred' (dread) and 'beleived' (believed)."
+      "hi": "विकल्प A में 'dred' (सही: dread) और 'beleived' (सही: believed) गलत हैं।",
+      "en": "Option A has 'dred' (dread) and 'beleived' (believed)."
      }
     },
     {
@@ -1981,8 +1981,8 @@
      },
      "a": 3,
      "x": {
-      "hi": "शुद्ध रूप — दीपक, मशीन, तुलना। केवल विकल्प 4 पूरी तरह शुद्ध है।",
-      "en": "Correct spellings are दीपक, मशीन, तुलना; only option 4 is error-free."
+      "hi": "शुद्ध रूप — दीपक, मशीन, तुलना। केवल विकल्प D पूरी तरह शुद्ध है।",
+      "en": "Correct spellings are दीपक, मशीन, तुलना; only option D is error-free."
      }
     },
     {
