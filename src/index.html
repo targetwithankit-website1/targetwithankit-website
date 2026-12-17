@@ -214,6 +214,20 @@ footer a{display:block;padding:4px 0}footer a:hover{color:var(--gold)}
 .et b{font-size:14.5px;color:var(--ink);line-height:1.25}
 @media(max-width:900px){.exam{grid-template-columns:1fr;padding:10px}.eside{flex-direction:row;overflow-x:auto;padding:6px}.eside button{flex:none;border-left:0;border-bottom:3px solid transparent;padding:6px 12px}.eside button[aria-pressed=true]{border-bottom-color:var(--red)}.eside button small{display:none}.egrid .eg{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.et{padding:12px 6px}.et i{width:52px;height:52px}.et b{font-size:13px}}
 @media(max-width:420px){.egrid .eg{grid-template-columns:repeat(3,minmax(0,1fr))}}
+
+/* batch slider: bigger poster cards, auto-play */
+.rail.big{grid-auto-columns:calc((100% - 32px)/3)}@media(max-width:1000px){.rail.big{grid-auto-columns:calc((100% - 16px)/2)}}@media(max-width:600px){.rail.big{grid-auto-columns:88%}}
+.rail.big .cimg{aspect-ratio:16/9}.rail.big .cname{font-size:17px}
+.rdots{display:flex;justify-content:center;gap:6px;margin-top:12px}.rdots button{width:7px;height:7px;border-radius:999px;border:0;background:#c9d3e3;padding:0;cursor:pointer;transition:width .25s}.rdots button[aria-current=true]{width:22px;background:var(--red)}
+/* test-series cover graphic */
+.tcov{position:relative;display:flex;flex-direction:column;align-items:flex-start;aspect-ratio:16/9;border-radius:12px;overflow:hidden;background:linear-gradient(115deg,var(--g1),var(--g2));color:#fff;padding:14px 16px;container-type:inline-size}
+.tcov::before{content:"";position:absolute;right:-30px;bottom:-60px;width:62%;aspect-ratio:1;border-radius:50%;background:rgba(255,255,255,.12)}
+.tcov::after{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.09) 1.3px,transparent 1.5px);background-size:16px 16px;-webkit-mask-image:linear-gradient(90deg,transparent 45%,#000);mask-image:linear-gradient(90deg,transparent 45%,#000)}
+.tcov .k{position:relative;z-index:2;flex:none;font:700 11.5px/1 "Mukta",sans-serif;letter-spacing:1.2px;background:rgba(255,255,255,.18);border-radius:6px;padding:5px 8px 4px}
+.tcov b{position:relative;z-index:2;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;width:60%;margin-top:10px;font:800 clamp(15px,7.2cqi,22px)/1.22 "Mukta",sans-serif;color:#fff}
+.tcov img{position:absolute;z-index:1;right:4px;bottom:0;height:88%;width:auto;filter:drop-shadow(0 8px 12px rgba(0,0,0,.25))}
+.tcov em{position:relative;z-index:2;margin-top:auto;font:700 12px/1 "Mukta",sans-serif;font-style:normal;background:#fff;color:var(--ink);border-radius:6px;padding:5px 8px 4px}
+.ts{padding:10px}.ts .row{padding:2px 4px 2px}
 /* base pieces kept from v1 */
 .strip{display:none}
 .brand{display:flex;align-items:center;gap:10px;flex:none}.brand img{border-radius:50%}.brand b{font-family:"Teko",sans-serif;font-weight:600;line-height:1;color:var(--red)}.brand small{display:block;font-size:12.5px;color:var(--mute);line-height:1.1}
@@ -259,12 +273,12 @@ nav{display:flex;gap:2px;margin-left:auto;flex-wrap:wrap}nav a{border-radius:8px
 <section class="sec alt" id="courses"><div class="wrap">
   <div class="sh"><div><h2>नए बैच — अभी जुड़ें</h2><p>सभी बैच हमारे स्टूडेंट ऐप पर चलते हैं — “अभी जुड़ें” से सीधे बैच के पेज पर पहुँचें।</p></div><a class="all" href="https://app.targetwithankit.com/courses">सभी कोर्स →</a></div>
   <div class="rowbar"><div class="tabs" id="tabs" role="group" aria-label="श्रेणी से छाँटें"></div><div class="arrs"><button type="button" data-r="courseGrid" data-d="-1" aria-label="पीछे">‹</button><button type="button" data-r="courseGrid" data-d="1" aria-label="आगे">›</button></div></div>
-  <div class="rail" id="courseGrid"></div>
+  <div class="rail big" id="courseGrid" data-auto="1"></div><div class="rdots" data-for="courseGrid"></div>
 </div></section>
 
 <section class="sec" id="tests"><div class="wrap">
   <div class="sh"><div><h2>टेस्ट सीरीज़</h2><p>असली परीक्षा जैसे मॉक टेस्ट, टॉपिक-वाइज़ टेस्ट और विस्तृत समाधान।</p></div><div class="arrs"><button type="button" data-r="testGrid" data-d="-1" aria-label="पीछे">‹</button><button type="button" data-r="testGrid" data-d="1" aria-label="आगे">›</button></div></div>
-  <div class="rail" id="testGrid"></div>
+  <div class="rail" id="testGrid" data-auto="1"></div><div class="rdots" data-for="testGrid"></div>
 </div></section>
 
 <section class="sec alt" id="free"><div class="wrap">
@@ -362,8 +376,20 @@ tabs.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)retur
 drawCourses();
 
 /* tests */
-document.getElementById('testGrid').innerHTML=tests.map(([id,slug,name,price,t])=>`<article class="ts"><div class="hd"><div class="av" style="background:${t==='g'?'#fdeef1':'#e9f0fc'}"><img src="${T[t][0]}" alt="${esc(T[t][1])}" loading="lazy"></div><b>${esc(name)}</b></div><div class="ft"><span>मॉक टेस्ट</span><span>हिंदी</span><span>विस्तृत हल</span></div><div class="row"><span class="price">${rs(price)}</span><a class="btn b-line" href="${A}/test-series/${id}-${esc(slug)}">टेस्ट देखें</a></div></article>`).join('');
+const PAL=[['#0b1a36','#1E4F9A'],['#7a1028','#D7193A'],['#0b3326','#1b7a52'],['#3b1670','#7a3fb5'],['#063d3b','#0b8a83'],['#5b2a00','#c46a00']];
+document.getElementById('testGrid').innerHTML=tests.map(([id,slug,name,price,t],i)=>{const [g1,g2]=PAL[i%PAL.length];const u=`${A}/test-series/${id}-${esc(slug)}`;return `<article class="ts"><a class="tcov" href="${u}" style="--g1:${g1};--g2:${g2}"><span class="k">TEST SERIES</span><b>${esc(name)}</b><img src="${T[t][0]}" alt="" loading="lazy"><em>${esc(T[t][1])}</em></a><div class="ft"><span>मॉक टेस्ट</span><span>हिंदी</span><span>विस्तृत हल</span></div><div class="row"><span class="price">${rs(price)}</span><a class="btn b-red join" href="${u}">टेस्ट देखें</a></div></article>`}).join('');
 
+/* rails: dots + auto-play (pauses on hover/touch) */
+document.querySelectorAll('.rail[data-auto]').forEach(r=>{const d=document.querySelector(`.rdots[data-for="${r.id}"]`);let paused=false;
+ const step=()=>{const c=r.firstElementChild;return c?c.getBoundingClientRect().width+16:r.clientWidth};
+ const pages=()=>Math.max(1,Math.round((r.scrollWidth-r.clientWidth)/step())+1);
+ const draw=()=>{if(!d)return;const n=pages(),i=Math.round(r.scrollLeft/step());d.innerHTML=[...Array(n)].map((_,k)=>`<button type="button" aria-label="${k+1}" aria-current="${k===i}"></button>`).join('')};
+ r.addEventListener('scroll',()=>{if(!d)return;const i=Math.round(r.scrollLeft/step());[...d.children].forEach((b,k)=>b.setAttribute('aria-current',k===i))},{passive:true});
+ d&&d.addEventListener('click',e=>{const b=e.target.closest('button');if(b){r.scrollTo({left:[...d.children].indexOf(b)*step(),behavior:'smooth'})}});
+ ['mouseenter','touchstart','focusin'].forEach(ev=>r.addEventListener(ev,()=>paused=true,{passive:true}));r.addEventListener('mouseleave',()=>paused=false);
+ new MutationObserver(draw).observe(r,{childList:true});addEventListener('resize',draw);draw();
+ if(!matchMedia('(prefers-reduced-motion: reduce)').matches)setInterval(()=>{if(paused||document.hidden)return;const max=r.scrollWidth-r.clientWidth-4;r.scrollTo({left:r.scrollLeft>=max?0:r.scrollLeft+step(),behavior:'smooth'})},3800);
+});
 /* rail arrows */
 document.querySelectorAll('.arrs button').forEach(b=>b.addEventListener('click',()=>{const r=document.getElementById(b.dataset.r);r.scrollBy({left:(+b.dataset.d)*r.clientWidth*0.9,behavior:'smooth'})}));
 
