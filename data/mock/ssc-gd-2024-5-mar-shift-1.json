@@ -1,0 +1,2327 @@
+{
+ "slug": "ssc-gd-2024-5-mar-shift-1",
+ "exam": "SSC GD",
+ "year": 2024,
+ "date": "2024-03-05",
+ "date_hi": "5 मार्च 2024",
+ "shift": 1,
+ "time": "9:00 AM – 10:00 AM",
+ "title_hi": "SSC GD 2024 — 5 मार्च, पाली 1 (9:00 AM – 10:00 AM)",
+ "title_en": "SSC GD 2024 — 5 March, Shift 1 (9:00 AM – 10:00 AM)",
+ "minutes": 60,
+ "plus": 2,
+ "minus": 0.25,
+ "order": 3051,
+ "passages": {
+  "pe": {
+   "en": "Coal and natural gas-fired power plants (1) ______ electricity. Oil-based products such as gasoline, diesel fuel, and aviation fuel provide most of the energy (2) ______ in transportation. The industry also uses fossil fuels to (3) ______ power and heat needed by industrial processes. Residential and (4) ______ buildings use electricity for air-conditioning and lighting and oil and natural gas (5) ______ heating."
+  },
+  "ph": {
+   "hi": "जैसे ही हम (1) ______ के आगरा शहर का नाम सुनते हैं, सबसे पहले हमारे (2) ______ में ताजमहल ही आता है। सफ़ेद (3) ______ से बना यह महल, (4) ______ प्रेम की निशानी है। ताजमहल का निर्माण मुग़ल (5) ______ शाहजहाँ ने करवाया था। यह दुनिया के सात अजूबों में से एक है।"
+  }
+ },
+ "sections": [
+  {
+   "key": "A",
+   "hi": "सामान्य बुद्धि एवं तर्कशक्ति",
+   "en": "General Intelligence & Reasoning",
+   "q": [
+    {
+     "q": {
+      "hi": "छः व्यक्ति P1, P2, P3, P4, P5 और P6 एक वृत्ताकार मेज़ के चारों ओर केंद्र की ओर मुख करके बैठे हैं (परंतु ज़रूरी नहीं है कि वे इसी क्रम में बैठे हों)। P2 और P6 के बीच में केवल दो व्यक्ति बैठे हैं। P2 और P4 के बीच में केवल एक व्यक्ति बैठा है। P5, P3 के ठीक दाईं ओर बैठा है। P1, P6 के दाईं ओर से दूसरे स्थान पर बैठा है। P4 के ठीक बाईं ओर कौन बैठा है?",
+      "en": "Six persons P1 to P6 sit around a circular table facing the centre (not necessarily in this order). Only two persons sit between P2 and P6. Only one person sits between P2 and P4. P5 is immediately right of P3. P1 is second to the right of P6. Who sits immediately left of P4?"
+     },
+     "o": {
+      "hi": [
+       "P5",
+       "P6",
+       "P2",
+       "P1"
+      ],
+      "en": [
+       "P5",
+       "P6",
+       "P2",
+       "P1"
+      ]
+     },
+     "a": 1,
+     "x": {
+      "hi": "दाईं ओर चलते हुए क्रम: P6, P4, P1, P2, P3, P5। P4 के ठीक बाईं ओर P6 है।",
+      "en": "Moving right the order is P6, P4, P1, P2, P3, P5. So P6 is immediately left of P4."
+     }
+    },
+    {
+     "q": {
+      "hi": "यदि एक दर्पण को रेखा AB पर रखा जाए, तो विकल्प आकृतियों में से कौन-सी आकृति प्रश्न आकृति का सही प्रतिबिंब होगी?",
+      "en": "If a mirror is placed on the given line, which option is the correct mirror image of the question figure?"
+     },
+     "o": {
+      "hi": [
+       "1",
+       "2",
+       "3",
+       "4"
+      ],
+      "en": [
+       "1",
+       "2",
+       "3",
+       "4"
+      ]
+     },
+     "a": 2,
+     "x": {
+      "hi": "बायाँ-दायाँ उलट जाएगा और ऊपर-नीचे वही रहेगा; वृत्तों के काले भाग भी पलट जाएँगे — विकल्प C।",
+      "en": "Left and right are reversed while top and bottom stay the same, and the dark parts of the circles flip — option C."
+     },
+     "img": "uploads/mock/ssc-gd-2024-5-mar-shift-1/a2.png",
+     "oimg": [
+      "uploads/mock/ssc-gd-2024-5-mar-shift-1/a2-1.png",
+      "uploads/mock/ssc-gd-2024-5-mar-shift-1/a2-2.png",
+      "uploads/mock/ssc-gd-2024-5-mar-shift-1/a2-3.png",
+      "uploads/mock/ssc-gd-2024-5-mar-shift-1/a2-4.png"
+     ]
+    },
+    {
+     "q": {
+      "hi": "निम्नलिखित अक्षर समूहों में से अक्षरों का कौन-सा समूह क्रमबद्ध रूप से बाईं से दाईं ओर रखे जाने पर नीचे दी गई श्रृंखला को पूरा करेगा?\nuuvvwwuuv_wwuu_vww_ _vvww",
+      "en": "Which group of letters, placed in order in the blanks, will complete the series?\nuuvvwwuuv_wwuu_vww_ _vvww"
+     },
+     "o": {
+      "hi": [
+       "wvwv",
+       "vvww",
+       "uvwv",
+       "vvuu"
+      ],
+      "en": [
+       "wvwv",
+       "vvww",
+       "uvwv",
+       "vvuu"
+      ]
+     },
+     "a": 3,
+     "x": {
+      "hi": "'uuvvww' बार-बार दोहराया गया है, इसलिए रिक्त स्थानों में v, v, u, u आएँगे।",
+      "en": "The block 'uuvvww' repeats, so the blanks are v, v, u, u."
+     }
+    },
+    {
+     "q": {
+      "hi": "दिए गए शब्दों को उसी क्रम में व्यवस्थित कीजिए, जिस क्रम में वे अंग्रेज़ी शब्दकोश में आते हैं।\n1. Clamp  2. Clan  3. Clank  4. Clang  5. Clap",
+      "en": "Arrange the words in the order of an English dictionary.\n1. Clamp  2. Clan  3. Clank  4. Clang  5. Clap"
+     },
+     "o": {
+      "hi": [
+       "1,2,4,3,5",
+       "1,2,4,5,3",
+       "1,2,3,4,5",
+       "1,2,3,5,4"
+      ],
+      "en": [
+       "1,2,4,3,5",
+       "1,2,4,5,3",
+       "1,2,3,4,5",
+       "1,2,3,5,4"
+      ]
+     },
+     "a": 0,
+     "x": {
+      "hi": "क्रम: Clamp → Clan → Clang → Clank → Clap = 1,2,4,3,5।",
+      "en": "Order: Clamp, Clan, Clang, Clank, Clap = 1,2,4,3,5."
+     }
+    },
+    {
+     "q": {
+      "hi": "निम्नलिखित प्रश्न में, विकल्पों में दी गई उस आकृति का चयन कीजिए जिसे प्रश्न चिह्न (?) के स्थान पर रखा जा सकता है।",
+      "en": "Select the figure that can replace the question mark (?)."
+     },
+     "o": {
+      "hi": [
+       "1",
+       "2",
+       "3",
+       "4"
+      ],
+      "en": [
+       "1",
+       "2",
+       "3",
+       "4"
+      ]
+     },
+     "a": 0,
+     "x": {
+      "hi": "बहुभुज की भुजाएँ 7, 6, 5, 4 और अब 3 होंगी, और बाहर के बिंदु भी घटते जाते हैं — विकल्प A।",
+      "en": "The polygon's sides go 7, 6, 5, 4 and now 3, and the dots outside fall too — option A."
+     },
+     "img": "uploads/mock/ssc-gd-2024-5-mar-shift-1/a5.png",
+     "oimg": [
+      "uploads/mock/ssc-gd-2024-5-mar-shift-1/a5-1.png",
+      "uploads/mock/ssc-gd-2024-5-mar-shift-1/a5-2.png",
+      "uploads/mock/ssc-gd-2024-5-mar-shift-1/a5-3.png",
+      "uploads/mock/ssc-gd-2024-5-mar-shift-1/a5-4.png"
+     ]
+    },
+    {
+     "q": {
+      "hi": "निम्नलिखित विकल्पों में से उस विकल्प का चयन कीजिए जो पाँचवें शब्द से ठीक उसी प्रकार संबंधित है जिस प्रकार चौथा शब्द तीसरे शब्द से संबंधित है, और दूसरा शब्द पहले शब्द से संबंधित है।\nमधुमक्खी : छत्ता :: कुत्ता : कुत्ता घर :: चमगादड़ : ?",
+      "en": "Choose the word related to the fifth in the same way as the second is to the first and the fourth to the third.\nBee : Hive :: Dog : Kennel :: Bat : ?"
+     },
+     "o": {
+      "hi": [
+       "पत्ता",
+       "मछलीघर",
+       "घोंसला",
+       "गुफ़ा"
+      ],
+      "en": [
+       "Leaf",
+       "Aquarium",
+       "Nest",
+       "Cave"
+      ]
+     },
+     "a": 3,
+     "x": {
+      "hi": "जीव : रहने की जगह। चमगादड़ गुफ़ा में रहता है।",
+      "en": "Creature : home. A bat lives in a cave."
+     }
+    },
+    {
+     "q": {
+      "hi": "दिए गए दो चिह्नों को आपस में बदलने के बाद समीकरण (I) और (II) का क्रमशः मान कितना होगा?\n× और ÷\nI. 7 + 8 ÷ 2 × 4 − 6\nII. 16 × 4 + 13 ÷ 2 − 3",
+      "en": "What will be the values of equations (I) and (II) respectively after the two given signs are interchanged?\n× and ÷\nI. 7 + 8 ÷ 2 × 4 − 6\nII. 16 × 4 + 13 ÷ 2 − 3"
+     },
+     "o": {
+      "hi": [
+       "5 और 27",
+       "8 और 9",
+       "6 और 15",
+       "5 और 6"
+      ],
+      "en": [
+       "5 and 27",
+       "8 and 9",
+       "6 and 15",
+       "5 and 6"
+      ]
+     },
+     "a": 0,
+     "x": {
+      "hi": "I: 7 + 8 × 2 ÷ 4 − 6 = 7 + 4 − 6 = 5। II: 16 ÷ 4 + 13 × 2 − 3 = 4 + 26 − 3 = 27।",
+      "en": "I: 7 + 4 − 6 = 5. II: 4 + 26 − 3 = 27."
+     }
+    },
+    {
+     "q": {
+      "hi": "निम्नलिखित प्रश्न में कुछ कथन और उन कथनों के आधार पर कुछ निष्कर्ष दिए गए हैं। आपको दिए गए कथनों को सत्य मानना है, चाहे वे सामान्यतः ज्ञात तथ्यों से भिन्न प्रतीत होते हों। सभी निष्कर्षों को ध्यानपूर्वक पढ़िए और निश्चय कीजिए कि दिए गए निष्कर्षों में से कौन-सा निष्कर्ष कथनों का तार्किक रूप से अनुसरण करता है।\nकथन:\nI. सभी R, T हैं।\nII. कुछ X, R हैं।\nनिष्कर्ष:\nI. कोई T, R नहीं है।\nII. कुछ R, X हैं।\nIII. कोई X, T नहीं है।",
+      "en": "Assume the statements are true and decide which conclusion logically follows.\nStatements:\nI. All R are T.\nII. Some X are R.\nConclusions:\nI. No T is R.\nII. Some R are X.\nIII. No X is T."
+     },
+     "o": {
+      "hi": [
+       "निष्कर्ष I और III दोनों अनुसरण करते हैं",
+       "केवल निष्कर्ष II अनुसरण करता है",
+       "सभी निष्कर्ष अनुसरण करते हैं",
+       "निष्कर्ष II और III दोनों अनुसरण करते हैं"
+      ],
+      "en": [
+       "Both I and III follow",
+       "Only conclusion II follows",
+       "All conclusions follow",
+       "Both II and III follow"
+      ]
+     },
+     "a": 1,
+     "x": {
+      "hi": "कुछ X, R हैं, इसलिए कुछ R, X हैं (II)। जो X, R हैं वे T भी हैं, इसलिए III ग़लत है; I भी ग़लत है।",
+      "en": "Some X are R, so some R are X (II). Those X are also T, so III is false, and so is I."
+     }
+    },
+    {
+     "q": {
+      "hi": "आठ लड़कियाँ A, B, C, D, E, F, G और H एक वृत्ताकार मेज़ के चारों ओर केंद्र की ओर मुख करके बैठी हैं (परंतु ज़रूरी नहीं कि वे इसी क्रम में बैठी हों)। A, D के बाईं ओर से दूसरे स्थान पर बैठी है। D, E के बाईं ओर से तीसरे स्थान पर बैठी है। C, G के दाईं ओर से तीसरे स्थान पर बैठी है। G, E की निकटतम पड़ोसी नहीं है। H, B के दाईं ओर से तीसरे स्थान पर बैठी है। B, G के दाईं ओर से दूसरे स्थान पर बैठी है। G के ठीक बाईं ओर कौन बैठी है?",
+      "en": "Eight girls A, B, C, D, E, F, G and H sit around a circular table facing the centre (not necessarily in this order). A is second to the left of D. D is third to the left of E. C is third to the right of G. G is not a neighbour of E. H is third to the right of B. B is second to the right of G. Who sits immediately left of G?"
+     },
+     "o": {
+      "hi": [
+       "E",
+       "A",
+       "C",
+       "F"
+      ],
+      "en": [
+       "E",
+       "A",
+       "C",
+       "F"
+      ]
+     },
+     "a": 1,
+     "x": {
+      "hi": "दाईं ओर चलते हुए क्रम: A, G, D, B, C, E, H, F। G के ठीक बाईं ओर A है।",
+      "en": "Moving right the order is A, G, D, B, C, E, H, F. So A is immediately left of G."
+     }
+    },
+    {
+     "q": {
+      "hi": "निम्नलिखित में से कौन-सी संख्या दी गई श्रृंखला में प्रश्न चिह्न (?) के स्थान पर आएगी?\n16, 8, 24, ?, 36, 18",
+      "en": "Which number will replace the question mark (?) in the series?\n16, 8, 24, ?, 36, 18"
+     },
+     "o": {
+      "hi": [
+       "10",
+       "6",
+       "12",
+       "14"
+      ],
+      "en": [
+       "10",
+       "6",
+       "12",
+       "14"
+      ]
+     },
+     "a": 2,
+     "x": {
+      "hi": "जोड़ों में आधा: 16 → 8, 24 → 12, 36 → 18।",
+      "en": "In pairs, half each time: 16 → 8, 24 → 12, 36 → 18."
+     }
+    },
+    {
+     "q": {
+      "hi": "दी गईं विकल्प आकृतियों में से कौन-सी आकृति प्रश्न आकृति के पैटर्न को पूरा करेगी? (घूर्णन की अनुमति नहीं है)",
+      "en": "Which answer figure will complete the pattern? (Rotation not allowed)"
+     },
+     "o": {
+      "hi": [
+       "1",
+       "2",
+       "3",
+       "4"
+      ],
+      "en": [
+       "1",
+       "2",
+       "3",
+       "4"
+      ]
+     },
+     "a": 2,
+     "x": {
+      "hi": "खाली भाग ऊपर वाले भाग का ऊपर-नीचे प्रतिबिंब होगा: काले भाग ऊपर बाएँ और नीचे दाएँ — विकल्प C।",
+      "en": "The missing part mirrors the others: dark quarters at the upper left and lower right — option C."
+     },
+     "img": "uploads/mock/ssc-gd-2024-5-mar-shift-1/a11.png",
+     "oimg": [
+      "uploads/mock/ssc-gd-2024-5-mar-shift-1/a11-1.png",
+      "uploads/mock/ssc-gd-2024-5-mar-shift-1/a11-2.png",
+      "uploads/mock/ssc-gd-2024-5-mar-shift-1/a11-3.png",
+      "uploads/mock/ssc-gd-2024-5-mar-shift-1/a11-4.png"
+     ]
+    },
+    {
+     "q": {
+      "hi": "निम्नलिखित में से कौन-सा अक्षर दी गई श्रृंखला में प्रश्न चिह्न (?) के स्थान पर आएगा?\nB, W, S, ?, N, M",
+      "en": "Which letter will replace the question mark (?) in the series?\nB, W, S, ?, N, M"
+     },
+     "o": {
+      "hi": [
+       "S",
+       "P",
+       "O",
+       "R"
+      ],
+      "en": [
+       "S",
+       "P",
+       "O",
+       "R"
+      ]
+     },
+     "a": 1,
+     "x": {
+      "hi": "−5, −4, −3, −2, −1: S − 3 = P।",
+      "en": "−5, −4, −3, −2, −1: S − 3 = P."
+     }
+    },
+    {
+     "q": {
+      "hi": "A, B का पिता है। B, C का भाई है। C, D की बहन है। D, E की पत्नी है। F, E की माँ है। G, F का पति है। E का A से क्या संबंध है?",
+      "en": "A is the father of B. B is the brother of C. C is the sister of D. D is the wife of E. F is the mother of E. G is the husband of F. How is E related to A?"
+     },
+     "o": {
+      "hi": [
+       "माँ",
+       "बेटी का पति",
+       "पिता",
+       "बहन"
+      ],
+      "en": [
+       "Mother",
+       "Daughter's husband",
+       "Father",
+       "Sister"
+      ]
+     },
+     "a": 1,
+     "x": {
+      "hi": "B, C और D, A की संतान हैं; D, E की पत्नी है, इसलिए E, A की बेटी का पति है।",
+      "en": "B, C and D are A's children and D is E's wife, so E is A's daughter's husband."
+     }
+    },
+    {
+     "q": {
+      "hi": "दी गईं विकल्प आकृतियों में से कौन-सी आकृति प्रश्न आकृति के पैटर्न को पूरा करेगी? (घूर्णन की अनुमति नहीं है)",
+      "en": "Which answer figure will complete the pattern? (Rotation not allowed)"
+     },
+     "o": {
+      "hi": [
+       "1",
+       "2",
+       "3",
+       "4"
+      ],
+      "en": [
+       "1",
+       "2",
+       "3",
+       "4"
+      ]
+     },
+     "a": 0,
+     "x": {
+      "hi": "खाली भाग दाईं ओर वाले भाग का बायाँ-दायाँ प्रतिबिंब होगा: काला वर्ग नीचे दाएँ कोने में — विकल्प A।",
+      "en": "The missing part is the left-right mirror image of the part on its right, with the dark square at the lower right — option A."
+     },
+     "img": "uploads/mock/ssc-gd-2024-5-mar-shift-1/a14.png",
+     "oimg": [
+      "uploads/mock/ssc-gd-2024-5-mar-shift-1/a14-1.png",
+      "uploads/mock/ssc-gd-2024-5-mar-shift-1/a14-2.png",
+      "uploads/mock/ssc-gd-2024-5-mar-shift-1/a14-3.png",
+      "uploads/mock/ssc-gd-2024-5-mar-shift-1/a14-4.png"
+     ]
+    },
+    {
+     "q": {
+      "hi": "दिए गए विकल्पों में से किन दो चिह्नों को आपस में बदलने पर निम्नलिखित समीकरण सही होगा?\n14 ÷ 2 − 15 + 3 × 6 = 4",
+      "en": "Which two signs should be interchanged to make the equation correct?\n14 ÷ 2 − 15 + 3 × 6 = 4"
+     },
+     "o": {
+      "hi": [
+       "× और +",
+       "÷ और ×",
+       "= और +",
+       "− और +"
+      ],
+      "en": [
+       "× and +",
+       "÷ and ×",
+       "= and +",
+       "− and +"
+      ]
+     },
+     "a": 3,
+     "x": {
+      "hi": "− व + बदलने पर: 14 ÷ 2 + 15 − 3 × 6 = 7 + 15 − 18 = 4। ✔",
+      "en": "Swapping − and +: 7 + 15 − 18 = 4."
+     }
+    },
+    {
+     "q": {
+      "hi": "निम्नलिखित प्रश्न में, दिए गए विकल्पों में से संबंधित अक्षरों का चयन कीजिए।\nAM : VH :: YK : ?",
+      "en": "Select the related letters from the given options.\nAM : VH :: YK : ?"
+     },
+     "o": {
+      "hi": [
+       "RS",
+       "PQ",
+       "TF",
+       "TU"
+      ],
+      "en": [
+       "RS",
+       "PQ",
+       "TF",
+       "TU"
+      ]
+     },
+     "a": 2,
+     "x": {
+      "hi": "हर अक्षर −5: YK → TF।",
+      "en": "Each letter moves −5: YK → TF."
+     }
+    },
+    {
+     "q": {
+      "hi": "एक निश्चित कूट भाषा में, 'WINTER' को '595259' लिखा जाता है, 'AUTUMN' को '132345' लिखा जाता है, तो उसी कूट भाषा में 'SPRING' को कैसे लिखा जाएगा?",
+      "en": "In a certain code, 'WINTER' is written as '595259' and 'AUTUMN' as '132345'. How will 'SPRING' be written?"
+     },
+     "o": {
+      "hi": [
+       "154995",
+       "179957",
+       "188757",
+       "179955"
+      ],
+      "en": [
+       "154995",
+       "179957",
+       "188757",
+       "179955"
+      ]
+     },
+     "a": 1,
+     "x": {
+      "hi": "हर अक्षर के स्थानीय मान का अंक-योग: S 19→1, P 16→7, R 18→9, I 9, N 14→5, G 7 → 179957।",
+      "en": "Digit sum of each letter's position: S 19→1, P 16→7, R 18→9, I 9, N 14→5, G 7, giving 179957."
+     }
+    },
+    {
+     "q": {
+      "hi": "निम्नलिखित प्रश्न में, विकल्पों में दी गई उस आकृति का चयन कीजिए जिसे प्रश्न चिह्न (?) के स्थान पर रखा जा सकता है।",
+      "en": "Select the figure that can replace the question mark (?)."
+     },
+     "o": {
+      "hi": [
+       "1",
+       "2",
+       "3",
+       "4"
+      ],
+      "en": [
+       "1",
+       "2",
+       "3",
+       "4"
+      ]
+     },
+     "a": 0,
+     "x": {
+      "hi": "बारी-बारी से पहले नीचे वर्ग वाली रेखा जुड़ती है, फिर उसके ऊपर वर्ग; अब चौथी रेखा नीचे वर्ग के साथ आएगी — विकल्प A।",
+      "en": "By turns a line with a lower square is added, then its upper square; next comes a fourth line with its lower square — option A."
+     },
+     "img": "uploads/mock/ssc-gd-2024-5-mar-shift-1/a18.png",
+     "oimg": [
+      "uploads/mock/ssc-gd-2024-5-mar-shift-1/a18-1.png",
+      "uploads/mock/ssc-gd-2024-5-mar-shift-1/a18-2.png",
+      "uploads/mock/ssc-gd-2024-5-mar-shift-1/a18-3.png",
+      "uploads/mock/ssc-gd-2024-5-mar-shift-1/a18-4.png"
+     ]
+    },
+    {
+     "q": {
+      "hi": "निम्नलिखित विकल्पों में से दी गई श्रृंखला से लुप्त संख्या का चयन कीजिए।\n8, 24, 40, 56, ?, 88",
+      "en": "Select the missing number in the series.\n8, 24, 40, 56, ?, 88"
+     },
+     "o": {
+      "hi": [
+       "70",
+       "72",
+       "77",
+       "74"
+      ],
+      "en": [
+       "70",
+       "72",
+       "77",
+       "74"
+      ]
+     },
+     "a": 1,
+     "x": {
+      "hi": "हर बार +16: 56 + 16 = 72।",
+      "en": "Add 16 each time: 56 + 16 = 72."
+     }
+    },
+    {
+     "q": {
+      "hi": "एक निश्चित कूट भाषा में, 'PANTRY' को '715297' लिखा जाता है और 'STEADY' को '125147' लिखा जाता है। उसी कूट भाषा में 'DATES' को कैसे लिखा जाएगा?",
+      "en": "In a certain code, 'PANTRY' is written as '715297' and 'STEADY' as '125147'. How will 'DATES' be written?"
+     },
+     "o": {
+      "hi": [
+       "41241",
+       "41215",
+       "42151",
+       "41251"
+      ],
+      "en": [
+       "41241",
+       "41215",
+       "42151",
+       "41251"
+      ]
+     },
+     "a": 3,
+     "x": {
+      "hi": "D = 4, A = 1, T = 2, E = 5, S = 1 → 41251।",
+      "en": "D = 4, A = 1, T = 2, E = 5, S = 1, giving 41251."
+     }
+    }
+   ]
+  },
+  {
+   "key": "B",
+   "hi": "सामान्य ज्ञान एवं सामान्य जागरूकता",
+   "en": "General Knowledge & General Awareness",
+   "q": [
+    {
+     "q": {
+      "hi": "निम्नलिखित में से खेल एवं खेल से जुड़ी शख़्सियत का कौन-सा युग्म सही है?\nI. शेफाली वर्मा – क्रिकेट\nII. सुशील कुमार – कुश्ती",
+      "en": "Which pair of sportsperson and sport is correct?\nI. Shafali Verma – Cricket\nII. Sushil Kumar – Wrestling"
+     },
+     "o": {
+      "hi": [
+       "I और II दोनों",
+       "न तो I और न ही II",
+       "केवल II",
+       "केवल I"
+      ],
+      "en": [
+       "Both I and II",
+       "Neither I nor II",
+       "Only II",
+       "Only I"
+      ]
+     },
+     "a": 0,
+     "x": {
+      "hi": "दोनों सही हैं। सुशील कुमार ने 2008 में कांस्य और 2012 में रजत ओलंपिक पदक जीता।",
+      "en": "Both are correct. Sushil Kumar won Olympic bronze in 2008 and silver in 2012."
+     }
+    },
+    {
+     "q": {
+      "hi": "निम्नलिखित में से किस भारतीय शहर का संबंध संगम साहित्य से है?",
+      "en": "Which Indian city is associated with Sangam literature?"
+     },
+     "o": {
+      "hi": [
+       "सारनाथ",
+       "उज्जैन",
+       "मदुरई",
+       "बोधगया"
+      ],
+      "en": [
+       "Sarnath",
+       "Ujjain",
+       "Madurai",
+       "Bodh Gaya"
+      ]
+     },
+     "a": 2,
+     "x": {
+      "hi": "पांड्य राजाओं के संरक्षण में मदुरई में संगम सभाएँ हुईं; तोलकाप्पियम इसका प्रसिद्ध व्याकरण ग्रंथ है।",
+      "en": "Sangams (assemblies) met at Madurai under the Pandyas; the Tolkappiyam is its famous grammar."
+     }
+    },
+    {
+     "q": {
+      "hi": "2011 की जनगणना के अनुसार, निम्नलिखित में से किस धर्म की जनसंख्या सबसे कम है?",
+      "en": "As per Census 2011, which religion has the smallest population?"
+     },
+     "o": {
+      "hi": [
+       "बौद्ध धर्म",
+       "ईसाई धर्म",
+       "जैन धर्म",
+       "सिख धर्म"
+      ],
+      "en": [
+       "Buddhism",
+       "Christianity",
+       "Jainism",
+       "Sikhism"
+      ]
+     },
+     "a": 2,
+     "x": {
+      "hi": "जैन 0.4% (44.5 लाख), बौद्ध 0.7%, सिख 1.7%, ईसाई 2.3%। सबसे अधिक जैन महाराष्ट्र में हैं।",
+      "en": "Jains 0.4% (44.5 lakh), Buddhists 0.7%, Sikhs 1.7%, Christians 2.3%. Maharashtra has the most Jains."
+     }
+    },
+    {
+     "q": {
+      "hi": "निम्नलिखित में से छठी पंचवर्षीय योजना की समयावधि कौन-सी है?",
+      "en": "What was the period of the Sixth Five-Year Plan?"
+     },
+     "o": {
+      "hi": [
+       "1992-1997",
+       "1985-1990",
+       "1980-1985",
+       "1974-1979"
+      ],
+      "en": [
+       "1992-1997",
+       "1985-1990",
+       "1980-1985",
+       "1974-1979"
+      ]
+     },
+     "a": 2,
+     "x": {
+      "hi": "छठी योजना में लक्ष्य 5.2% और वृद्धि 5.7% रही; 1978–80 में जनता सरकार की 'अनवरत योजना' चली थी। नाबार्ड 1982 में बना।",
+      "en": "The Sixth Plan targeted 5.2% and achieved 5.7%; the Janata government's 'Rolling Plan' ran in 1978–80. NABARD was set up in 1982."
+     }
+    },
+    {
+     "q": {
+      "hi": "\"अम्बुबाची मेला\" का संबंध निम्नलिखित में से किस राज्य से है?",
+      "en": "Which state is the \"Ambubachi Mela\" associated with?"
+     },
+     "o": {
+      "hi": [
+       "तमिलनाडु",
+       "असम",
+       "केरल",
+       "नागालैंड"
+      ],
+      "en": [
+       "Tamil Nadu",
+       "Assam",
+       "Kerala",
+       "Nagaland"
+      ]
+     },
+     "a": 1,
+     "x": {
+      "hi": "यह जून में गुवाहाटी के कामाख्या मंदिर (नीलांचल पहाड़ी) में लगता है।",
+      "en": "It is held in June at the Kamakhya temple on Nilachal hill, Guwahati."
+     }
+    },
+    {
+     "q": {
+      "hi": "किस तिथि को, मेजर ध्यानचंद का जन्मदिन भारत में राष्ट्रीय खेल दिवस के रूप में मनाया जाता है?",
+      "en": "On which date is Major Dhyan Chand's birthday celebrated as National Sports Day in India?"
+     },
+     "o": {
+      "hi": [
+       "2 अक्टूबर",
+       "29 अगस्त",
+       "1 मार्च",
+       "30 नवंबर"
+      ],
+      "en": [
+       "2 October",
+       "29 August",
+       "1 March",
+       "30 November"
+      ]
+     },
+     "a": 1,
+     "x": {
+      "hi": "1905 में प्रयागराज में जन्मे ध्यानचंद ने 1928, 1932 और 1936 में ओलंपिक स्वर्ण जीते।",
+      "en": "Born at Prayagraj in 1905, he won Olympic gold in 1928, 1932 and 1936."
+     }
+    },
+    {
+     "q": {
+      "hi": "शकूर खान और पं. राम नारायण का संबंध किस संगीत वाद्ययंत्र से है?",
+      "en": "Which instrument are Shakoor Khan and Pt. Ram Narayan associated with?"
+     },
+     "o": {
+      "hi": [
+       "बीन",
+       "सारंगी",
+       "सितार",
+       "सरोद"
+      ],
+      "en": [
+       "Been",
+       "Sarangi",
+       "Sitar",
+       "Sarod"
+      ]
+     },
+     "a": 1,
+     "x": {
+      "hi": "पं. राम नारायण ने सारंगी को एकल वाद्य बनाया; 2005 में पद्म विभूषण, निधन 2024।",
+      "en": "Pt. Ram Narayan made the sarangi a solo instrument; Padma Vibhushan 2005, died 2024."
+     }
+    },
+    {
+     "q": {
+      "hi": "राष्ट्रीय बचत (मासिक आय खाता) योजना, 2019 को ______ के माध्यम से संशोधित किया गया है।",
+      "en": "The National Savings (Monthly Income Account) Scheme, 2019 was amended through the ______."
+     },
+     "o": {
+      "hi": [
+       "राष्ट्रीय बचत (मासिक आय खाता) (संशोधन) योजना, 2023",
+       "राष्ट्रीय बचत (मासिक आय खाता) (संशोधन) योजना, 2019",
+       "राष्ट्रीय बचत (मासिक आय खाता) (संशोधन) योजना, 2020",
+       "राष्ट्रीय बचत (मासिक आय खाता) (संशोधन) योजना, 2021"
+      ],
+      "en": [
+       "National Savings (Monthly Income Account) (Amendment) Scheme, 2023",
+       "National Savings (Monthly Income Account) (Amendment) Scheme, 2019",
+       "National Savings (Monthly Income Account) (Amendment) Scheme, 2020",
+       "National Savings (Monthly Income Account) (Amendment) Scheme, 2021"
+      ]
+     },
+     "a": 0,
+     "x": {
+      "hi": "इससे जमा की सीमा एकल खाते में 4.5 से 9 लाख और संयुक्त खाते में 9 से 15 लाख रुपए हुई।",
+      "en": "It raised the limit from ₹4.5 lakh to ₹9 lakh for single accounts and from ₹9 lakh to ₹15 lakh for joint ones."
+     }
+    },
+    {
+     "q": {
+      "hi": "निम्नलिखित में से किसे आदिवासी नृत्य बैगा में उनके योगदान के लिए संगीत नाटक अकादमी पुरस्कार मिला?",
+      "en": "Who received the Sangeet Natak Akademi Award for contribution to the tribal Baiga dance?"
+     },
+     "o": {
+      "hi": [
+       "सोम दत्त बट्टू (Som Datt Battu)",
+       "टंकेश्वर हजारिका बोरबयान (Tankeswar Hazarika Borbayan)",
+       "हेम चंद्र गोस्वामी (Hem Chandra Goswami)",
+       "अर्जुन सिंह धुर्वे (Arjun Singh Dhurwey)"
+      ],
+      "en": [
+       "Som Datt Battu",
+       "Tankeswar Hazarika Borbayan",
+       "Hem Chandra Goswami",
+       "Arjun Singh Dhurwey"
+      ]
+     },
+     "a": 3,
+     "x": {
+      "hi": "मध्य प्रदेश के डिंडोरी के धुर्वे को 2022 में पद्म श्री भी मिला। बैगा विशेष रूप से कमज़ोर जनजाति (PVTG) है।",
+      "en": "Dhurwey of Dindori (Madhya Pradesh) also got the Padma Shri in 2022. The Baiga are a Particularly Vulnerable Tribal Group."
+     }
+    },
+    {
+     "q": {
+      "hi": "भारत में हरित क्रांति (green revolution) के जनक कौन थे?",
+      "en": "Who was the father of the Green Revolution in India?"
+     },
+     "o": {
+      "hi": [
+       "सी. सुब्रमण्यन",
+       "पांडुरंगा हेगड़े",
+       "एम.एस. स्वामीनाथन",
+       "सुंदरलाल बहुगुणा"
+      ],
+      "en": [
+       "C. Subramaniam",
+       "Pandurang Hegde",
+       "M.S. Swaminathan",
+       "Sunderlal Bahuguna"
+      ]
+     },
+     "a": 2,
+     "x": {
+      "hi": "सुंदरलाल बहुगुणा = चिपको आंदोलन, पांडुरंग हेगड़े = अप्पिको आंदोलन (कर्नाटक)।",
+      "en": "Sunderlal Bahuguna led the Chipko movement and Pandurang Hegde the Appiko movement (Karnataka)."
+     }
+    },
+    {
+     "q": {
+      "hi": "निम्नलिखित में से, 2023 के पद्म विभूषण पुरस्कार के विजेता का नाम बताइए, जिन्होंने विदेश मंत्री और कर्नाटक के मुख्यमंत्री के रूप में भी कार्य किया है।",
+      "en": "Name the 2023 Padma Vibhushan awardee who also served as External Affairs Minister and Chief Minister of Karnataka."
+     },
+     "o": {
+      "hi": [
+       "सोमनाहल्ली मल्लैया कृष्णा (Somanahalli Mallaiah Krishna)",
+       "कुमार मंगलम बिड़ला (Kumar Mangalam Birla)",
+       "दिलीप महलानाबीस (Dilip Mahalanabis)",
+       "मुलायम सिंह यादव (Mulayam Singh Yadav)"
+      ],
+      "en": [
+       "Somanahalli Mallaiah Krishna",
+       "Kumar Mangalam Birla",
+       "Dilip Mahalanabis",
+       "Mulayam Singh Yadav"
+      ]
+     },
+     "a": 0,
+     "x": {
+      "hi": "एस.एम. कृष्णा का निधन 10 दिसंबर 2024 को हुआ। दिलीप महलानाबीस को ORS के लिए मरणोपरांत पद्म विभूषण मिला।",
+      "en": "S.M. Krishna died on 10 December 2024. Dilip Mahalanabis got it posthumously for ORS."
+     }
+    },
+    {
+     "q": {
+      "hi": "भारत और श्रीलंका के बीच कौन-सा द्वीप स्थित है?",
+      "en": "Which island lies between India and Sri Lanka?"
+     },
+     "o": {
+      "hi": [
+       "दिवर (Divar)",
+       "लातूर (Latur)",
+       "कच्छतीवु (Kachchatheevu)",
+       "जांगन (Jangan)"
+      ],
+      "en": [
+       "Divar",
+       "Latur",
+       "Kachchatheevu",
+       "Jangan"
+      ]
+     },
+     "a": 2,
+     "x": {
+      "hi": "यह पाक जलडमरूमध्य में है; भारत ने 1974 के समझौते से इसे श्रीलंका का माना।",
+      "en": "It lies in the Palk Strait; India accepted it as Sri Lanka's by the 1974 agreement."
+     }
+    },
+    {
+     "q": {
+      "hi": "______ नाटकों में अभिनेता/पात्रों का प्रदर्शन पूरी तरह से अवाक होता है, कहानी को चेहरे के भाव और हाथ के इशारों की शब्दावली का उपयोग करके अभिनीत किया जाता है।",
+      "en": "In ______ plays the actors perform entirely without speech, telling the story through facial expressions and a vocabulary of hand gestures."
+     },
+     "o": {
+      "hi": [
+       "ओडिसी नृत्य",
+       "मणिपुरी नृत्य",
+       "कथकली",
+       "भरतनाट्यम"
+      ],
+      "en": [
+       "Odissi dance",
+       "Manipuri dance",
+       "Kathakali",
+       "Bharatanatyam"
+      ]
+     },
+     "a": 2,
+     "x": {
+      "hi": "कथकली में 24 मुख्य मुद्राएँ 'हस्तलक्षण दीपिका' ग्रंथ से ली गई हैं; गीत पीछे गायक गाते हैं।",
+      "en": "Its 24 main mudras come from the 'Hastalakshana Deepika'; singers behind the actors sing the text."
+     }
+    },
+    {
+     "q": {
+      "hi": "भारतीय संविधान का अनुच्छेद 39A निम्नलिखित में से किससे संबंधित है?",
+      "en": "What is Article 39A of the Indian Constitution related to?"
+     },
+     "o": {
+      "hi": [
+       "स्वतंत्रता का अधिकार",
+       "निःशुल्क कानूनी सहायता",
+       "पंचायती राज",
+       "जीवन का अधिकार"
+      ],
+      "en": [
+       "Right to Freedom",
+       "Free legal aid",
+       "Panchayati Raj",
+       "Right to Life"
+      ]
+     },
+     "a": 1,
+     "x": {
+      "hi": "42वें संशोधन (1976) से जुड़ा; NALSA 1987 के अधिनियम से बना। पंचायत = अनुच्छेद 40, जीवन = 21।",
+      "en": "It was added by the 42nd Amendment (1976); NALSA came from the 1987 Act. Panchayats are Article 40 and life Article 21."
+     }
+    },
+    {
+     "q": {
+      "hi": "यदि गेंदबाज द्वारा फेंकी गई गेंद, वाइड न होते हुए, स्ट्राइकर के बल्ले या व्यक्ति को छुए बिना पार कर जाती है, तो उस डाली गई गेंद (delivery) से बल्लेबाजों द्वारा पूरा किया गया कोई भी रन, या बाउंड्री लगना (boundary allowance), ______ के रूप में जमा किया (credited) जाएगा।",
+      "en": "If a delivery, not being a wide, passes the striker without touching the bat or person, any runs completed by the batters or a boundary allowance are credited as ______."
+     },
+     "o": {
+      "hi": [
+       "लेग रन्स (Leg runs)",
+       "लेग बिफोर विकेट (Leg before wicket)",
+       "नो बॉल (No ball)",
+       "बाई (Byes)"
+      ],
+      "en": [
+       "leg runs",
+       "leg before wicket",
+       "no ball",
+       "byes"
+      ]
+     },
+     "a": 3,
+     "x": {
+      "hi": "शरीर को लगकर बने रन 'लेग बाई' होते हैं। ये अतिरिक्त रन हैं, बल्लेबाज़ के खाते में नहीं जुड़ते।",
+      "en": "Runs off the body are 'leg byes'. Both are extras and are not added to the batter's score."
+     }
+    },
+    {
+     "q": {
+      "hi": "स्वामी दयानंद सरस्वती निम्नलिखित में से किस सुधार संघ के संस्थापक थे?",
+      "en": "Which reform body did Swami Dayananda Saraswati found?"
+     },
+     "o": {
+      "hi": [
+       "वेद समाज",
+       "प्रार्थना समाज",
+       "ब्रह्म समाज",
+       "आर्य समाज"
+      ],
+      "en": [
+       "Veda Samaj",
+       "Prarthana Samaj",
+       "Brahmo Samaj",
+       "Arya Samaj"
+      ]
+     },
+     "a": 3,
+     "x": {
+      "hi": "1875 में बंबई में; नारा 'वेदों की ओर लौटो' और ग्रंथ 'सत्यार्थ प्रकाश'। ब्रह्म समाज = राजा राममोहन राय (1828)।",
+      "en": "In Bombay in 1875; his call was 'Back to the Vedas' and his book 'Satyarth Prakash'. Raja Rammohan Roy founded the Brahmo Samaj (1828)."
+     }
+    },
+    {
+     "q": {
+      "hi": "भारत के वित्त आयोग में एक अध्यक्ष और ______ होते हैं।",
+      "en": "The Finance Commission of India has a chairman and ______."
+     },
+     "o": {
+      "hi": [
+       "6 सदस्य",
+       "4 सदस्य",
+       "10 सदस्य",
+       "3 सदस्य"
+      ],
+      "en": [
+       "6 members",
+       "4 members",
+       "10 members",
+       "3 members"
+      ]
+     },
+     "a": 1,
+     "x": {
+      "hi": "अनुच्छेद 280, हर 5 वर्ष पर; 16वें आयोग (2026–31) के अध्यक्ष अरविंद पनगढ़िया हैं। पहला: के.सी. नियोगी (1951)।",
+      "en": "Article 280, every 5 years; Arvind Panagariya heads the 16th (2026–31). The first was K.C. Neogy (1951)."
+     }
+    },
+    {
+     "q": {
+      "hi": "जनवरी 2023 में, नए DGCA प्रमुख के रूप में किसे नियुक्त किया गया है?",
+      "en": "Who was appointed the new DGCA chief in January 2023?"
+     },
+     "o": {
+      "hi": [
+       "विक्रम देव दत्त",
+       "बीर सिंह राय",
+       "डी. सी. शर्मा",
+       "रवि कृष्ण"
+      ],
+      "en": [
+       "Vikram Dev Dutt",
+       "Bir Singh Rai",
+       "D.C. Sharma",
+       "Ravi Krishna"
+      ]
+     },
+     "a": 0,
+     "x": {
+      "hi": "DGCA नागरिक उड्डयन का नियामक है; मुख्यालय नई दिल्ली। दत्त इससे पहले एयर इंडिया के CMD थे।",
+      "en": "The DGCA regulates civil aviation from New Delhi. Dutt was earlier CMD of Air India."
+     }
+    },
+    {
+     "q": {
+      "hi": "निम्नलिखित में से कौन-सा आवर्त सारणी के p-ब्लॉक का एक तत्व नहीं है?",
+      "en": "Which of these is NOT a p-block element of the periodic table?"
+     },
+     "o": {
+      "hi": [
+       "फॉस्फोरस",
+       "मैग्नीशियम",
+       "सिलिकॉन",
+       "आयोडीन"
+      ],
+      "en": [
+       "Phosphorus",
+       "Magnesium",
+       "Silicon",
+       "Iodine"
+      ]
+     },
+     "a": 1,
+     "x": {
+      "hi": "मैग्नीशियम समूह 2 (s-ब्लॉक) में है; फॉस्फोरस समूह 15, सिलिकॉन 14, आयोडीन 17।",
+      "en": "Magnesium is in group 2 (s-block); phosphorus is in group 15, silicon 14 and iodine 17."
+     }
+    },
+    {
+     "q": {
+      "hi": "______ बजट से, भारत में बजट घाटा दिखाने की प्रथा बंद कर दी गई है।",
+      "en": "From the ______ budget, the practice of showing the budget deficit was discontinued in India."
+     },
+     "o": {
+      "hi": [
+       "1995-96",
+       "1997-98",
+       "1992-93",
+       "1996-97"
+      ],
+      "en": [
+       "1995-96",
+       "1997-98",
+       "1992-93",
+       "1996-97"
+      ]
+     },
+     "a": 1,
+     "x": {
+      "hi": "सुखमय चक्रवर्ती समिति की सलाह पर; साथ ही तदर्थ ट्रेज़री बिल भी बंद हुए। अब राजकोषीय घाटा मुख्य माप है।",
+      "en": "It followed the Sukhamoy Chakravarty Committee; ad hoc treasury bills also ended. The fiscal deficit is now the key measure."
+     }
+    }
+   ]
+  },
+  {
+   "key": "C",
+   "hi": "प्रारंभिक गणित",
+   "en": "Elementary Mathematics",
+   "q": [
+    {
+     "q": {
+      "hi": "एक पंक्ति में खड़े कुछ विद्यार्थियों का भार 85 kg, 86 kg, 53 kg, 65 kg, 78 kg, 93 kg, 75 kg और 73 kg है। उन विद्यार्थियों का औसत भार कितना है?",
+      "en": "The weights of some students in a row are 85, 86, 53, 65, 78, 93, 75 and 73 kg. Find their average weight."
+     },
+     "o": {
+      "hi": [
+       "82 kg",
+       "76 kg",
+       "78 kg",
+       "68 kg"
+      ],
+      "en": [
+       "82 kg",
+       "76 kg",
+       "78 kg",
+       "68 kg"
+      ]
+     },
+     "a": 1,
+     "x": {
+      "hi": "608/8 = 76 kg।",
+      "en": "608/8 = 76 kg."
+     }
+    },
+    {
+     "q": {
+      "hi": "आशा, लक्ष्मी से चार वर्ष की अवधि के लिए 52000 रुपए उधार लेती है। यदि आशा को चार वर्ष के अंत में 20800 रुपए का ब्याज देना है, तो वार्षिक साधारण ब्याज की दर क्या होगी?",
+      "en": "Asha borrows ₹52000 from Lakshmi for four years. If she has to pay ₹20800 as interest, find the rate of simple interest."
+     },
+     "o": {
+      "hi": [
+       "16%",
+       "10%",
+       "14%",
+       "12%"
+      ],
+      "en": [
+       "16%",
+       "10%",
+       "14%",
+       "12%"
+      ]
+     },
+     "a": 1,
+     "x": {
+      "hi": "20800/(52000 × 4) = 10%।",
+      "en": "20800/(52000 × 4) = 10%."
+     }
+    },
+    {
+     "q": {
+      "hi": "पंकज, राहुल से 40 प्रतिशत कम कुशल है। यदि राहुल एक कंप्यूटर को 16 दिनों में बना सकता है, तो पंकज उसी कंप्यूटर को कितने दिनों में बना सकता है?",
+      "en": "Pankaj is 40% less efficient than Rahul. If Rahul builds a computer in 16 days, how long will Pankaj take?"
+     },
+     "o": {
+      "hi": [
+       "80/9 दिन",
+       "80/3 दिन",
+       "40/7 दिन",
+       "80/7 दिन"
+      ],
+      "en": [
+       "80/9 days",
+       "80/3 days",
+       "40/7 days",
+       "80/7 days"
+      ]
+     },
+     "a": 1,
+     "x": {
+      "hi": "16/0.6 = 80/3 दिन।",
+      "en": "16/0.6 = 80/3 days."
+     }
+    },
+    {
+     "q": {
+      "hi": "36 मीटर लंबे एक तार को बराबर टुकड़ों में काटा जाता है, जिनमें से प्रत्येक का माप 4 मीटर है। टुकड़ों की संख्या ज्ञात कीजिए।",
+      "en": "A wire 36 m long is cut into equal pieces of 4 m. Find the number of pieces."
+     },
+     "o": {
+      "hi": [
+       "5",
+       "7",
+       "8",
+       "9"
+      ],
+      "en": [
+       "5",
+       "7",
+       "8",
+       "9"
+      ]
+     },
+     "a": 3,
+     "x": {
+      "hi": "36/4 = 9।",
+      "en": "36/4 = 9."
+     }
+    },
+    {
+     "q": {
+      "hi": "यदि वार्षिक रूप से संयोजित चक्रवृद्धि ब्याज की 44 प्रतिशत दर, अर्धवार्षिक रूप से संयोजित चक्रवृद्धि ब्याज की x प्रतिशत दर के समतुल्य है, तो x का मान कितना है?",
+      "en": "If a 44% rate compounded yearly equals an x% rate compounded half-yearly, find x."
+     },
+     "o": {
+      "hi": [
+       "20 प्रतिशत",
+       "18 प्रतिशत",
+       "24 प्रतिशत",
+       "22 प्रतिशत"
+      ],
+      "en": [
+       "20 %",
+       "18 %",
+       "24 %",
+       "22 %"
+      ]
+     },
+     "a": 0,
+     "x": {
+      "hi": "1.44 = 1.2² → हर छमाही 20%। (यहाँ x प्रति छमाही दर है; वार्षिक कहें तो 40%।)",
+      "en": "1.44 = 1.2², i.e. 20% every half-year. (Here x is the half-yearly rate; the annual figure would be 40%.)"
+     }
+    },
+    {
+     "q": {
+      "hi": "एक व्यापारी ने एक सोफा सेट 39% के लाभ पर बेचा। यदि उसने इसे ₹1565 कम में बेचा होता, तो उसे 29% का लाभ होता। 27% लाभ प्राप्त करने के लिए उसे इसे किस मूल्य पर बेचना चाहिए?",
+      "en": "A trader sold a sofa set at a 39% profit. Had he sold it for ₹1565 less, the profit would be 29%. At what price should he sell it to gain 27%?"
+     },
+     "o": {
+      "hi": [
+       "₹19,875.5",
+       "₹20,140.5",
+       "₹16,526.4",
+       "₹11,576.4"
+      ],
+      "en": [
+       "₹19,875.5",
+       "₹20,140.5",
+       "₹16,526.4",
+       "₹11,576.4"
+      ]
+     },
+     "a": 0,
+     "x": {
+      "hi": "10% = 1565 → CP 15650; 15650 × 1.27 = 19875.5।",
+      "en": "10% = 1565, so CP is 15650 and 15650 × 1.27 = 19875.5."
+     }
+    },
+    {
+     "q": {
+      "hi": "95 − 111 × 21 ÷ 3 + 44 × 6 का मान कितना है?",
+      "en": "Find the value of 95 − 111 × 21 ÷ 3 + 44 × 6."
+     },
+     "o": {
+      "hi": [
+       "−412",
+       "−424",
+       "−416",
+       "−418"
+      ],
+      "en": [
+       "−412",
+       "−424",
+       "−416",
+       "−418"
+      ]
+     },
+     "a": 3,
+     "x": {
+      "hi": "95 − 777 + 264 = −418।",
+      "en": "95 − 777 + 264 = −418."
+     }
+    },
+    {
+     "q": {
+      "hi": "तीन संख्याओं का अनुपात 6 : 7 : 8 है। यदि तीनों संख्याओं का योग 420 है, तो तीनों संख्याओं में सबसे छोटी संख्या कौन-सी है?",
+      "en": "Three numbers are in the ratio 6 : 7 : 8 and add up to 420. Find the smallest."
+     },
+     "o": {
+      "hi": [
+       "120",
+       "180",
+       "190",
+       "140"
+      ],
+      "en": [
+       "120",
+       "180",
+       "190",
+       "140"
+      ]
+     },
+     "a": 0,
+     "x": {
+      "hi": "420 × 6/21 = 120।",
+      "en": "420 × 6/21 = 120."
+     }
+    },
+    {
+     "q": {
+      "hi": "एक कंपनी में 42 कर्मचारी हैं। 27 कर्मचारियों का औसत वेतन 4100 रुपए प्रति माह और 13 कर्मचारियों का औसत वेतन 6100 रुपए प्रति माह है। यदि सभी कर्मचारियों का औसत वेतन 7200 रुपए प्रति माह है, तो शेष 2 कर्मचारियों का प्रति माह औसत वेतन कितना है?",
+      "en": "A company has 42 employees. The average monthly salary of 27 is ₹4100 and of 13 is ₹6100. If the overall average is ₹7200, find the average of the other 2."
+     },
+     "o": {
+      "hi": [
+       "57800 रुपए",
+       "56200 रुपए",
+       "54000 रुपए",
+       "44800 रुपए"
+      ],
+      "en": [
+       "₹57800",
+       "₹56200",
+       "₹54000",
+       "₹44800"
+      ]
+     },
+     "a": 1,
+     "x": {
+      "hi": "(302400 − 110700 − 79300)/2 = 56200।",
+      "en": "(302400 − 110700 − 79300)/2 = 56200."
+     }
+    },
+    {
+     "q": {
+      "hi": "किसी वस्तु का क्रय मूल्य 2500 रुपए है। यदि हानि प्रतिशत 24 प्रतिशत है, तो वस्तु का विक्रय मूल्य कितना है?",
+      "en": "An article costs ₹2500. Find its selling price at a 24% loss."
+     },
+     "o": {
+      "hi": [
+       "1800 रुपए",
+       "2200 रुपए",
+       "2000 रुपए",
+       "1900 रुपए"
+      ],
+      "en": [
+       "₹1800",
+       "₹2200",
+       "₹2000",
+       "₹1900"
+      ]
+     },
+     "a": 3,
+     "x": {
+      "hi": "2500 × 0.76 = 1900।",
+      "en": "2500 × 0.76 = 1900."
+     }
+    },
+    {
+     "q": {
+      "hi": "एक कंप्यूटर का अंकित मूल्य 28000 रुपए और छूट प्रतिशत 5 प्रतिशत है। यदि कंप्यूटर का विक्रय मूल्य 26068 रुपए है, तो अतिरिक्त छूट प्रतिशत कितना है?",
+      "en": "A computer marked ₹28000 has a 5% discount. If it is finally sold for ₹26068, find the additional discount percent."
+     },
+     "o": {
+      "hi": [
+       "5 प्रतिशत",
+       "3 प्रतिशत",
+       "2 प्रतिशत",
+       "1 प्रतिशत"
+      ],
+      "en": [
+       "5 %",
+       "3 %",
+       "2 %",
+       "1 %"
+      ]
+     },
+     "a": 2,
+     "x": {
+      "hi": "28000 × 0.95 = 26600; 532/26600 = 2%।",
+      "en": "28000 × 0.95 = 26600, and 532/26600 = 2%."
+     }
+    },
+    {
+     "q": {
+      "hi": "चार संख्याएँ 7 : 5 : 3 : 2 के अनुपात में हैं। इन संख्याओं का योग 68 है। पहली और चौथी संख्या का योग कितना होगा?",
+      "en": "Four numbers are in the ratio 7 : 5 : 3 : 2 and add up to 68. Find the sum of the first and the fourth."
+     },
+     "o": {
+      "hi": [
+       "36",
+       "32",
+       "48",
+       "24"
+      ],
+      "en": [
+       "36",
+       "32",
+       "48",
+       "24"
+      ]
+     },
+     "a": 0,
+     "x": {
+      "hi": "17 भाग = 68; 9 भाग = 36।",
+      "en": "17 parts = 68, so 9 parts = 36."
+     }
+    },
+    {
+     "q": {
+      "hi": "निम्नलिखित में से कौन-सा 33 से विभाज्य नहीं है?",
+      "en": "Which of these is NOT divisible by 33?"
+     },
+     "o": {
+      "hi": [
+       "2145",
+       "2156",
+       "2013",
+       "1914"
+      ],
+      "en": [
+       "2145",
+       "2156",
+       "2013",
+       "1914"
+      ]
+     },
+     "a": 1,
+     "x": {
+      "hi": "2156 का अंक-योग 14 है, इसलिए यह 3 से विभाज्य नहीं।",
+      "en": "The digit sum of 2156 is 14, so it is not divisible by 3."
+     }
+    },
+    {
+     "q": {
+      "hi": "E अकेले एक काम को 15 दिनों में पूरा कर सकता है। F और G मिलकर उसी काम को 10 दिनों में पूरा कर सकते हैं। E, F और G मिलकर उसी काम को कितने दिनों में पूरा करेंगे?",
+      "en": "E alone does a work in 15 days. F and G together do it in 10 days. How long will E, F and G take together?"
+     },
+     "o": {
+      "hi": [
+       "10 दिन",
+       "8 दिन",
+       "6 दिन",
+       "12 दिन"
+      ],
+      "en": [
+       "10 days",
+       "8 days",
+       "6 days",
+       "12 days"
+      ]
+     },
+     "a": 2,
+     "x": {
+      "hi": "1/15 + 1/10 = 1/6 → 6 दिन।",
+      "en": "1/15 + 1/10 = 1/6, so 6 days."
+     }
+    },
+    {
+     "q": {
+      "hi": "A, B और C तीन छात्र हैं। A को B से 25 प्रतिशत अधिक अंक और C से 10 प्रतिशत कम अंक मिले हैं। यदि B को 324 अंक मिले हैं, तो C को कितने अंक मिले हैं?",
+      "en": "A got 25% more marks than B and 10% less than C. If B got 324, find C's marks."
+     },
+     "o": {
+      "hi": [
+       "360",
+       "480",
+       "420",
+       "450"
+      ],
+      "en": [
+       "360",
+       "480",
+       "420",
+       "450"
+      ]
+     },
+     "a": 3,
+     "x": {
+      "hi": "A = 405; C = 405/0.9 = 450।",
+      "en": "A = 405, so C = 405/0.9 = 450."
+     }
+    },
+    {
+     "q": {
+      "hi": "रमेश 16 km/hr की चाल से चलता है और अपने स्कूल 4 मिनट की देरी से पहुँचता है। यदि वह 20 km/hr की चाल से चलता है, तो वह निर्धारित समय से 12 मिनट पहले पहुँचता है। उसके स्कूल से उसके घर की दूरी कितनी है?",
+      "en": "Ramesh reaches school 4 minutes late at 16 km/h and 12 minutes early at 20 km/h. Find the distance from his home to school."
+     },
+     "o": {
+      "hi": [
+       "12 km",
+       "20 km",
+       "8 km",
+       "64/3 km"
+      ],
+      "en": [
+       "12 km",
+       "20 km",
+       "8 km",
+       "64/3 km"
+      ]
+     },
+     "a": 3,
+     "x": {
+      "hi": "D(1/16 − 1/20) = 16/60 → D = 64/3 km।",
+      "en": "D(1/16 − 1/20) = 16/60, so D = 64/3 km."
+     }
+    },
+    {
+     "q": {
+      "hi": "एक डाइनिंग टेबल का अंकित मूल्य 1500 रुपए है, जिसे एक थोक विक्रेता द्वारा 18% और 15% की क्रमिक छूट पर एक खुदरा विक्रेता को बेचा जाता है। खुदरा विक्रेता के लिए डाइनिंग टेबल का क्रय मूल्य क्या है?",
+      "en": "A dining table marked ₹1500 is sold by a wholesaler to a retailer at successive discounts of 18% and 15%. Find the retailer's cost price."
+     },
+     "o": {
+      "hi": [
+       "1384.1 रुपए",
+       "1156.6 रुपए",
+       "1256.7 रुपए",
+       "1045.5 रुपए"
+      ],
+      "en": [
+       "₹1384.1",
+       "₹1156.6",
+       "₹1256.7",
+       "₹1045.5"
+      ]
+     },
+     "a": 3,
+     "x": {
+      "hi": "1500 × 0.82 × 0.85 = 1045.5।",
+      "en": "1500 × 0.82 × 0.85 = 1045.5."
+     }
+    },
+    {
+     "q": {
+      "hi": "2.5 × 0.7 + 3.5 × 0.6 + 4.5 × 0.8 का मान कितना है?",
+      "en": "Find the value of 2.5 × 0.7 + 3.5 × 0.6 + 4.5 × 0.8."
+     },
+     "o": {
+      "hi": [
+       "9.25",
+       "6.55",
+       "7.45",
+       "5.35"
+      ],
+      "en": [
+       "9.25",
+       "6.55",
+       "7.45",
+       "5.35"
+      ]
+     },
+     "a": 2,
+     "x": {
+      "hi": "1.75 + 2.1 + 3.6 = 7.45।",
+      "en": "1.75 + 2.1 + 3.6 = 7.45."
+     }
+    },
+    {
+     "q": {
+      "hi": "250 में 40% की वृद्धि करने पर प्राप्त संख्या का मान कितना है?",
+      "en": "What number is obtained when 250 is increased by 40%?"
+     },
+     "o": {
+      "hi": [
+       "250",
+       "275",
+       "300",
+       "350"
+      ],
+      "en": [
+       "250",
+       "275",
+       "300",
+       "350"
+      ]
+     },
+     "a": 3,
+     "x": {
+      "hi": "250 × 1.4 = 350।",
+      "en": "250 × 1.4 = 350."
+     }
+    },
+    {
+     "q": {
+      "hi": "9 cm त्रिज्या वाले एक ठोस धातु के गोले को पिघलाया जाता है और उसे 9 cm आधार व्यास वाले एक शंकु में ढाला जाता है। शंकु की ऊँचाई कितनी है?",
+      "en": "A solid metal sphere of radius 9 cm is melted and cast into a cone of base diameter 9 cm. Find the height of the cone."
+     },
+     "o": {
+      "hi": [
+       "196 cm",
+       "144 cm",
+       "100 cm",
+       "121 cm"
+      ],
+      "en": [
+       "196 cm",
+       "144 cm",
+       "100 cm",
+       "121 cm"
+      ]
+     },
+     "a": 1,
+     "x": {
+      "hi": "4 × 9³ = 4.5² × h → h = 144 cm।",
+      "en": "4 × 9³ = 4.5² × h gives h = 144 cm."
+     }
+    }
+   ]
+  },
+  {
+   "key": "D-EN",
+   "hi": "अंग्रेज़ी",
+   "en": "English",
+   "lang": "en",
+   "q": [
+    {
+     "q": {
+      "en": "Select the most appropriate option for the given blank.\nI ______ such an incredible opportunity because of you."
+     },
+     "o": {
+      "en": [
+       "missed",
+       "kicked",
+       "blanked",
+       "loosed"
+      ]
+     },
+     "a": 0,
+     "x": {
+      "hi": "'missed an opportunity' = मौक़ा गँवाना।",
+      "en": "The collocation is 'missed an opportunity'."
+     }
+    },
+    {
+     "q": {
+      "en": "Choose the word that is opposite in meaning to the given word.\nDisputable"
+     },
+     "o": {
+      "en": [
+       "Indisputable",
+       "Negotiable",
+       "Salubrious",
+       "Dubious"
+      ]
+     },
+     "a": 0,
+     "x": {
+      "hi": "Disputable = जिस पर विवाद हो सके; विलोम indisputable।",
+      "en": "'Disputable' means open to question; the opposite is 'indisputable'."
+     }
+    },
+    {
+     "q": {
+      "en": "Select the most appropriate word to fill in the blank.\nThere will ______ be handsome profits to be made."
+     },
+     "o": {
+      "en": [
+       "until",
+       "still",
+       "unto",
+       "yet"
+      ]
+     },
+     "a": 1,
+     "x": {
+      "hi": "'will still be' = अब भी होगा।",
+      "en": "'Still' shows something continues."
+     }
+    },
+    {
+     "q": {
+      "en": "Select the sentence with no spelling errors."
+     },
+     "o": {
+      "en": [
+       "We believe that many of the lawsuits they have initiated would destroy the integrity of our elections.",
+       "We believe that many of the lawsuits they have initiated would destroy the intigrity of our elections.",
+       "We believe that many of the lawsuts they have initiated would destroy the integrity of our elections.",
+       "We beleve that many of the lawsuits they have initiated would destroy the integrity of our elections."
+      ]
+     },
+     "a": 0,
+     "x": {
+      "hi": "केवल विकल्प A में believe, lawsuits और integrity सभी सही हैं।",
+      "en": "Only option A spells believe, lawsuits and integrity correctly."
+     }
+    },
+    {
+     "q": {
+      "en": "Choose the idiom/phrase that can substitute the highlighted group of words meaningfully.\nMy sister wants everybody to [always do what she tells them to do]."
+     },
+     "o": {
+      "en": [
+       "Make it big",
+       "Dance to the tunes",
+       "Hands are tied",
+       "Till the cows come home"
+      ]
+     },
+     "a": 1,
+     "x": {
+      "hi": "'Dance to the tunes' = किसी के इशारों पर चलना।",
+      "en": "It means to do whatever someone wants."
+     }
+    },
+    {
+     "q": {
+      "en": "Fill in the blank with the most appropriate option.\nSo, I ______ out my 10 thousand dollars and I said, ‘If I didn’t get it, I'd start a bank by myself.’"
+     },
+     "o": {
+      "en": [
+       "sticked",
+       "stucked",
+       "stuck",
+       "stick"
+      ]
+     },
+     "a": 2,
+     "x": {
+      "hi": "'stick' का भूतकाल 'stuck' है: 'stuck out'।",
+      "en": "The past tense of 'stick' is 'stuck'."
+     }
+    },
+    {
+     "q": {
+      "en": "Choose the word that means the same as the given word.\nVillain"
+     },
+     "o": {
+      "en": [
+       "Famous",
+       "Clear",
+       "Master",
+       "Antagonist"
+      ]
+     },
+     "a": 3,
+     "x": {
+      "hi": "Villain = खलनायक = antagonist।",
+      "en": "'Villain' means 'antagonist'."
+     }
+    },
+    {
+     "q": {
+      "en": "Identify the segment that contains a grammatical error. If there is no error, select 'No error’.\nHe had glittering eyes / - small, keen, and black - / and thinnest wide mottled lips."
+     },
+     "o": {
+      "en": [
+       "- small, keen, and black -",
+       "He had glittering eyes",
+       "and thinnest wide mottled lips.",
+       "No error"
+      ]
+     },
+     "a": 2,
+     "x": {
+      "hi": "यहाँ superlative नहीं, 'thin wide mottled lips' चाहिए।",
+      "en": "No superlative is needed: 'thin wide mottled lips'."
+     }
+    },
+    {
+     "q": {
+      "en": "Select the most appropriate antonym of the given word.\nEnigmatic"
+     },
+     "o": {
+      "en": [
+       "Puzzling",
+       "Obvious",
+       "Stumping",
+       "Pretentious"
+      ]
+     },
+     "a": 1,
+     "x": {
+      "hi": "Enigmatic = रहस्यमय; विलोम obvious (साफ़)।",
+      "en": "'Enigmatic' means mysterious; the opposite is 'obvious'."
+     }
+    },
+    {
+     "q": {
+      "en": "Find the part of the given sentence that has an error in it. If there is no error, choose ‘No error’.\nMy partner and I has become increasingly alienated from each other."
+     },
+     "o": {
+      "en": [
+       "No error",
+       "has become increasingly",
+       "alienated from each other.",
+       "My partner and I"
+      ]
+     },
+     "a": 1,
+     "x": {
+      "hi": "'My partner and I' बहुवचन है: 'have become'।",
+      "en": "The plural 'My partner and I' takes 'have'."
+     }
+    },
+    {
+     "q": {
+      "en": "Select the most appropriate word to fill in the blank.\n______ a child, he was tender and warm-hearted."
+     },
+     "o": {
+      "en": [
+       "Us",
+       "So",
+       "As",
+       "Be"
+      ]
+     },
+     "a": 2,
+     "x": {
+      "hi": "'As a child' = बचपन में।",
+      "en": "'As a child' means when he was a child."
+     }
+    },
+    {
+     "q": {
+      "en": "Improve the underlined part of the sentence. Choose ‘No improvement’ as an answer if the sentence is grammatically correct.\nThey [often drinks] wine with their meals."
+     },
+     "o": {
+      "en": [
+       "often drink",
+       "often drunk",
+       "often drunken",
+       "No improvement"
+      ]
+     },
+     "a": 0,
+     "x": {
+      "hi": "बहुवचन 'They' के साथ 'drink'।",
+      "en": "The plural 'They' takes 'drink'."
+     }
+    },
+    {
+     "q": {
+      "en": "Select the most appropriate meaning of the given idiom.\nOff the Beaten Track"
+     },
+     "o": {
+      "en": [
+       "Contagious",
+       "Adventurous",
+       "Little-known",
+       "On a Strict budget"
+      ]
+     },
+     "a": 2,
+     "x": {
+      "hi": "अर्थ: कम जानी-पहचानी जगह या रास्ता।",
+      "en": "It means not known to many people."
+     }
+    },
+    {
+     "q": {
+      "en": "The sentence has been divided into three parts, identify the segment which contains a spelling error in the sentence given below. Choose no error if there is no error in the sentence.\nThe mysterious aura of the old bookstore/ held an irresistibel alure, drawing book lovers from/ far and wide to explore its hidden literary treasures."
+     },
+     "o": {
+      "en": [
+       "no error",
+       "far and wide to explore its hidden literary treasures.",
+       "The mysterious aura of the old bookstore",
+       "held an irresistibel alure, drawing book lovers from"
+      ]
+     },
+     "a": 3,
+     "x": {
+      "hi": "सही वर्तनी: irresistible और allure।",
+      "en": "The correct spellings are 'irresistible' and 'allure'."
+     }
+    },
+    {
+     "q": {
+      "en": "Select the word segment that substitutes (replaces) the bracketed word segment correctly and completes the sentence meaningfully. Select the option 'no correction required' if the sentence is correct as given.\nShe was even more dreadfully fond of Estella (than she had been when) I last saw them together."
+     },
+     "o": {
+      "en": [
+       "than she has been when",
+       "than she has been where",
+       "then she have been when",
+       "No correction required"
+      ]
+     },
+     "a": 3,
+     "x": {
+      "hi": "भूतकाल से पहले की बात के लिए 'had been' सही है।",
+      "en": "The past perfect 'had been' is already correct."
+     }
+    },
+    {
+     "q": {
+      "en": "Select the most appropriate option for blank (1)."
+     },
+     "o": {
+      "en": [
+       "prompt",
+       "impede",
+       "generate",
+       "curtail"
+      ]
+     },
+     "a": 2,
+     "x": {
+      "hi": "'generate electricity' = बिजली बनाना।",
+      "en": "The collocation is 'generate electricity'."
+     },
+     "p": "pe"
+    },
+    {
+     "q": {
+      "en": "Select the most appropriate option for blank (2)"
+     },
+     "o": {
+      "en": [
+       "is using",
+       "until",
+       "used",
+       "useless"
+      ]
+     },
+     "a": 2,
+     "x": {
+      "hi": "'energy used in' = में लगने वाली ऊर्जा।",
+      "en": "The past participle 'used' is needed."
+     },
+     "p": "pe"
+    },
+    {
+     "q": {
+      "en": "Select the most appropriate option for blank (3)"
+     },
+     "o": {
+      "en": [
+       "peruse",
+       "produce",
+       "probate",
+       "permit"
+      ]
+     },
+     "a": 1,
+     "x": {
+      "hi": "'produce power' = ऊर्जा पैदा करना।",
+      "en": "The collocation is 'produce power'."
+     },
+     "p": "pe"
+    },
+    {
+     "q": {
+      "en": "Select the most appropriate option for blank (4)"
+     },
+     "o": {
+      "en": [
+       "Commercial",
+       "Natural",
+       "Demarcate",
+       "Privately"
+      ]
+     },
+     "a": 0,
+     "x": {
+      "hi": "'residential and commercial' = आवासीय और व्यावसायिक।",
+      "en": "'Commercial' pairs with 'residential'."
+     },
+     "p": "pe"
+    },
+    {
+     "q": {
+      "en": "Select the most appropriate option for blank (5)"
+     },
+     "o": {
+      "en": [
+       "in",
+       "of",
+       "to",
+       "for"
+      ]
+     },
+     "a": 3,
+     "x": {
+      "hi": "'for heating' = गर्म करने के लिए।",
+      "en": "'For' shows purpose."
+     },
+     "p": "pe"
+    }
+   ]
+  },
+  {
+   "key": "D-HI",
+   "hi": "हिंदी",
+   "en": "Hindi",
+   "lang": "hi",
+   "q": [
+    {
+     "q": {
+      "hi": "दिए गए वाक्य में उचित देशज-विदेशज शब्द का चयन करके रिक्त स्थान की पूर्ति कीजिए।\nतुम्हारा ______ कल आ जाएगा।"
+     },
+     "o": {
+      "hi": [
+       "अपील",
+       "इंच",
+       "ऑर्डर",
+       "मिल"
+      ]
+     },
+     "a": 2,
+     "x": {
+      "hi": "'ऑर्डर' (अंग्रेज़ी) = मँगाया हुआ सामान।",
+      "en": "The foreign word 'order' fits."
+     }
+    },
+    {
+     "q": {
+      "hi": "दिए गए वाक्य का वह भाग ज्ञात करें, जिसमें कोई त्रुटि है।\nचाहे तुम अब कुछ भी कहो पर मेरे को यह काम नहीं करना।"
+     },
+     "o": {
+      "hi": [
+       "मेरे को यह",
+       "कहो अब",
+       "चाहे तुम कुछ",
+       "काम नहीं करना"
+      ]
+     },
+     "a": 0,
+     "x": {
+      "hi": "'मेरे को' की जगह 'मुझे' होना चाहिए।",
+      "en": "It should be 'mujhe', not 'mere ko'."
+     }
+    },
+    {
+     "q": {
+      "hi": "निम्नलिखित प्रश्न में, चार विकल्पों में से, उस विकल्प का चयन करें जो रिक्त स्थान के लिए सही भाववाचक संज्ञा वाला विकल्प हो। वह बड़ा ही शांत लड़का है, ______ से उसका दूर-दूर से कोई नाता नहीं।"
+     },
+     "o": {
+      "hi": [
+       "थकना",
+       "लड़ना",
+       "खेलना",
+       "लड़ाई"
+      ]
+     },
+     "a": 3,
+     "x": {
+      "hi": "'लड़ना' से बनी भाववाचक संज्ञा 'लड़ाई' है।",
+      "en": "'Ladaai' (fight) is the noun made from 'ladna'."
+     }
+    },
+    {
+     "q": {
+      "hi": "निम्नलिखित प्रश्न में, चार विकल्पों में से, उस विकल्प का चयन करें जो कोष्ठक में दिए गए शब्द के विलोम शब्द का सही विकल्प है।\nमेरे पड़ोसी बड़े ही (दुर्जन) ______ व्यक्ति हैं।"
+     },
+     "o": {
+      "hi": [
+       "खल",
+       "सज्जन",
+       "कुराज",
+       "असफल"
+      ]
+     },
+     "a": 1,
+     "x": {
+      "hi": "दुर्जन का विलोम सज्जन है।",
+      "en": "The opposite of 'durjan' (wicked person) is 'sajjan'."
+     }
+    },
+    {
+     "q": {
+      "hi": "दिए गए शब्द का विलोम शब्द ज्ञात कीजिए।\nविद्वान"
+     },
+     "o": {
+      "hi": [
+       "महात्मा",
+       "मर्मज्ञ",
+       "मूर्ख",
+       "परम"
+      ]
+     },
+     "a": 2,
+     "x": {
+      "hi": "विद्वान का विलोम मूर्ख है।",
+      "en": "The opposite of 'vidvaan' (learned) is 'moorkh' (fool)."
+     }
+    },
+    {
+     "q": {
+      "hi": "दिए गए वाक्य में रेखांकित शब्दों के लिए सही शब्दों वाले विकल्प का चयन करें।\nखेती का आधुनिकीकरण [करना जरूरी] है।"
+     },
+     "o": {
+      "hi": [
+       "खेती का आधुनिकीकरण करनी जरूरी है।",
+       "खेती का आधुनिकीकरण जरूरी है।",
+       "परिवर्तन की आवश्यकता नहीं है।",
+       "खेती का आधुनिकीकरण करने जरूरी है।"
+      ]
+     },
+     "a": 1,
+     "x": {
+      "hi": "'आधुनिकीकरण' में ही 'करना' का भाव है, इसलिए 'करना' फ़ालतू है।",
+      "en": "'Aadhunikikaran' already means making modern, so 'karna' is redundant."
+     }
+    },
+    {
+     "q": {
+      "hi": "दिए गए वाक्यांश के लिए सार्थक शब्द ज्ञात कीजिए।\nवह सूचना जो सरकार की तरफ से जारी हो"
+     },
+     "o": {
+      "hi": [
+       "अधिसूचना",
+       "अधिनियम",
+       "अध्यादेश",
+       "अधिकृत"
+      ]
+     },
+     "a": 0,
+     "x": {
+      "hi": "सरकारी सूचना = अधिसूचना; अस्थायी क़ानून = अध्यादेश।",
+      "en": "A government notification = 'adhisoochna'; an ordinance = 'adhyaadesh'."
+     }
+    },
+    {
+     "q": {
+      "hi": "निम्नलिखित प्रश्न में, चार विकल्पों में से, उस विकल्प का चयन करें जो कोष्ठक में दिए गए शब्द के तत्सम रूप का सही विकल्प है।\nपूजा पाठ से संबंधित कार्य को (नेम) ______ से करना चाहिए।"
+     },
+     "o": {
+      "hi": [
+       "प्रतिदिन",
+       "मन",
+       "हमेशा",
+       "नियम"
+      ]
+     },
+     "a": 3,
+     "x": {
+      "hi": "नेम का तत्सम नियम है।",
+      "en": "The tatsam of 'nem' (rule) is 'niyam'."
+     }
+    },
+    {
+     "q": {
+      "hi": "दिए गए वाक्य में उचित पर्यायवाची शब्द का चयन करके रिक्त स्थान की पूर्ति करें।\n______ (सौम्य) व्यवहार ही मनुष्य को आगे लेकर जाता है।"
+     },
+     "o": {
+      "hi": [
+       "व्यक्त",
+       "अर्चना",
+       "नम्र",
+       "झुरभि"
+      ]
+     },
+     "a": 2,
+     "x": {
+      "hi": "सौम्य = नम्र, शिष्ट।",
+      "en": "'Saumya' (gentle) = 'namra'."
+     }
+    },
+    {
+     "q": {
+      "hi": "निम्नलिखित प्रश्न में, दिए गए चार विकल्पों में से, उस विकल्प का चयन करें जो दिए गए मुहावरे के अर्थ को सर्वश्रेष्ठ रूप से व्यक्त करता है।\nमुट्ठी गरम होना"
+     },
+     "o": {
+      "hi": [
+       "सुख का अनुभव",
+       "पिटाई करना",
+       "ठंड से बचना",
+       "धन की प्राप्ति"
+      ]
+     },
+     "a": 3,
+     "x": {
+      "hi": "अर्थ: पैसा या रिश्वत मिलना।",
+      "en": "It means to receive money."
+     }
+    },
+    {
+     "q": {
+      "hi": "निम्नलिखित वाक्य में, उस वाक्यांश को पहचानिए जिसमें मात्राओं से संबंधित अशुद्धियाँ हैं। यदि कोई गलती नहीं है तो 'कोई त्रुटि नहीं है' का चुनाव कीजिए।\nमोबाइल फ़ोन हमारे जीवन का अभिन्न अंग/ हो गया हो, इसके अभाव को हमारे/ अनेको महत्वपूर्ण काम रुक जाते हैं।"
+     },
+     "o": {
+      "hi": [
+       "मोबाइल फ़ोन हमारे जीवन का अभिन्न अंग",
+       "हो गया हो, इसके अभाव को हमारे",
+       "अनेकों महत्वपूर्ण काम रुक जाते हैं",
+       "कोई त्रुटि नहीं है"
+      ]
+     },
+     "a": 1,
+     "x": {
+      "hi": "'हो गया है, इसके अभाव में हमारे' होना चाहिए।",
+      "en": "It should be 'ho gaya hai, iske abhaav mein hamaare'."
+     }
+    },
+    {
+     "q": {
+      "hi": "निम्नलिखित वाक्य में, उस वाक्यांश को पहचानिए जिसमें मात्राओं से संबंधित अशुद्धियाँ हैं। यदि कोई गलती नहीं है तो 'कोई त्रुटि नहीं है' का चुनाव कीजिए।\nप्रदूषण और ग्लोबल वार्मिंग से युक्त वातावरण में/ सकारात्मक बदलावों को लाने के लिए विद्यार्थियों के रूप में/ किसी पर देश से युवा सबसे बड़ी उम्मीद है।"
+     },
+     "o": {
+      "hi": [
+       "सकारात्मक बदलावों को लाने के लिए विद्यार्थियों के रुप में",
+       "प्रदूषण और ग्लोबल वार्मिंग से युक्त वातावरण में",
+       "किसी पर देश से युवा सबसे बड़ी उम्मीद है",
+       "कोई त्रुटि नहीं है"
+      ]
+     },
+     "a": 2,
+     "x": {
+      "hi": "'किसी भी देश के युवा' होना चाहिए।",
+      "en": "It should be 'kisi bhi desh ke yuva'."
+     }
+    },
+    {
+     "q": {
+      "hi": "दिए गए वाक्य में रेखांकित शब्दों के लिए सही शब्दों वाले विकल्प का चयन करें।\n[उचार्ण] शुद्ध रखना भाषा की पहली आवश्यकता है।"
+     },
+     "o": {
+      "hi": [
+       "उच्चार्ण शुद्ध रखना भाषा की पहली आवश्यकता है।",
+       "उच्चारण शुद्ध रखना भाषा की पहली आवश्यकता है।",
+       "परिवर्तन की आवश्यकता नहीं है।",
+       "उच्चर्ण शुद्ध रखना भाषा की पहली आवश्यकता है।"
+      ]
+     },
+     "a": 1,
+     "x": {
+      "hi": "सही वर्तनी 'उच्चारण' है।",
+      "en": "The correct spelling is 'उच्चारण'."
+     }
+    },
+    {
+     "q": {
+      "hi": "निम्नलिखित प्रश्न में, चार विकल्पों में से, उस विकल्प का चयन करें जो दी गई लोकोक्ति का सही अर्थ वाला विकल्प है।\nछप्पर पर फूंस नहीं, ड्योढ़ी पर नाच"
+     },
+     "o": {
+      "hi": [
+       "धनी व्यक्ति के सब मित्र होते हैं",
+       "अयोग्य के पास योग्य वस्तु का होना",
+       "खुली आँखों से सपने देखकर खुशी व्यक्त करना",
+       "दिखावटी ठाट-बाट परन्तु वास्तविकता में कुछ भी नहीं"
+      ]
+     },
+     "a": 3,
+     "x": {
+      "hi": "अर्थ: घर में कुछ न होते हुए भी दिखावा करना।",
+      "en": "It means a false show of wealth."
+     }
+    },
+    {
+     "q": {
+      "hi": "दिए गए वाक्य में उचित पर्यायवाची शब्द का चयन करके रिक्त स्थान की पूर्ति करें।\n______ (शुभ) काम करने में देरी कैसी।"
+     },
+     "o": {
+      "hi": [
+       "उजला",
+       "मंगल",
+       "ज्ञान",
+       "महाराजा"
+      ]
+     },
+     "a": 1,
+     "x": {
+      "hi": "शुभ = मंगल।",
+      "en": "'Shubh' (auspicious) = 'mangal'."
+     }
+    },
+    {
+     "q": {
+      "hi": "रिक्त 1 के लिए सबसे उपयुक्त विकल्प का चयन कीजिए।"
+     },
+     "o": {
+      "hi": [
+       "दुनिया",
+       "विश्राम",
+       "अनोखा",
+       "भारत"
+      ]
+     },
+     "a": 3,
+     "x": {
+      "hi": "आगरा 'भारत' का शहर है।",
+      "en": "Agra is a city of 'India'."
+     },
+     "p": "ph"
+    },
+    {
+     "q": {
+      "hi": "रिक्त 2 के लिए सबसे उपयुक्त विकल्प का चयन कीजिए।"
+     },
+     "o": {
+      "hi": [
+       "अंकुश",
+       "गर्दन",
+       "ज़हन",
+       "परीक्षा"
+      ]
+     },
+     "a": 2,
+     "x": {
+      "hi": "'ज़हन में आना' = दिमाग़ में आना।",
+      "en": "'Zehan' means mind."
+     },
+     "p": "ph"
+    },
+    {
+     "q": {
+      "hi": "रिक्त 3 के लिए सबसे उपयुक्त विकल्प का चयन कीजिए।"
+     },
+     "o": {
+      "hi": [
+       "कुमकुम",
+       "संगमरमर",
+       "प्रकाश",
+       "आकाश"
+      ]
+     },
+     "a": 1,
+     "x": {
+      "hi": "ताजमहल सफ़ेद 'संगमरमर' का है।",
+      "en": "The Taj is of white 'marble' (sangmarmar)."
+     },
+     "p": "ph"
+    },
+    {
+     "q": {
+      "hi": "रिक्त 4 के लिए सबसे उपयुक्त विकल्प का चयन कीजिए।"
+     },
+     "o": {
+      "hi": [
+       "कवल",
+       "असीम",
+       "अनेक",
+       "कम"
+      ]
+     },
+     "a": 1,
+     "x": {
+      "hi": "'असीम प्रेम' = बहुत गहरा प्रेम।",
+      "en": "'Aseem' means boundless."
+     },
+     "p": "ph"
+    },
+    {
+     "q": {
+      "hi": "रिक्त 5 के लिए सबसे उपयुक्त विकल्प का चयन कीजिए।"
+     },
+     "o": {
+      "hi": [
+       "शासक",
+       "सज़ा",
+       "शासन",
+       "शासित"
+      ]
+     },
+     "a": 0,
+     "x": {
+      "hi": "शाहजहाँ मुग़ल 'शासक' था।",
+      "en": "Shah Jahan was a Mughal 'ruler' (shaasak)."
+     },
+     "p": "ph"
+    }
+   ]
+  }
+ ]
+}
