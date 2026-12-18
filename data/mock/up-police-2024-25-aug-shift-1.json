@@ -579,7 +579,12 @@
       "en": "Which Russian author is famous for writing the psychological novel \"Crime and Punishment\" \"?"
      },
      "o": {
-      "hi": [],
+      "hi": [
+       "लियो टॉल्स्टॉय",
+       "फ्योडोर दोस्तोवस्की",
+       "व्लादिमीर नाबोकोव",
+       "एंटोन चेखव"
+      ],
       "en": [
        "Leo Tolstoy",
        "Fyodor Dostoevsky",
@@ -899,7 +904,12 @@
       "en": "Rabi crops are sown in winter from October to December and harvested in summer from April to ______."
      },
      "o": {
-      "hi": [],
+      "hi": [
+       "जून",
+       "जुलाई",
+       "अगस्त",
+       "मई"
+      ],
       "en": [
        "June",
        "July",
@@ -2480,9 +2490,14 @@
       "en": "The time taken by a train 35 m long, running at 90 km/hr, in crossing an electric pole is"
      },
      "o": {
-      "hi": [],
+      "hi": [
+       "1.9 सेकण्ड",
+       "5 सेकण्ड",
+       "1.8 सेकण्ड",
+       "1.4 सेकण्ड"
+      ],
       "en": [
-       "1.9seconds",
+       "1.9 seconds",
        "5 seconds",
        "1.8 seconds",
        "1.4 seconds"
@@ -2707,7 +2722,12 @@
       "en": "If Mant is taller than Tony but shorter than Deepak and Tony is just as tall as Mohan but taller than Gokul, then Mohan is"
      },
      "o": {
-      "hi": [],
+      "hi": [
+       "टोनी से छोटा",
+       "मणि से छोटा",
+       "बिल्कुल मणि जितना लंबा",
+       "दीपक से लम्बा"
+      ],
       "en": [
        "Shorter than Tony",
        "Shorter than Mani",
@@ -2883,7 +2903,12 @@
       "en": "What are the current ages of Antony and Betty if their ages are in the ratio 8 : 9 now and will be in the ratio 9: 10 four years from now?"
      },
      "o": {
-      "hi": [],
+      "hi": [
+       "40 वर्ष और 44 वर्ष",
+       "44 वर्ष और 48 वर्ष",
+       "36 वर्ष और 40 वर्ष",
+       "32 वर्ष और 36 वर्ष"
+      ],
       "en": [
        "40 years and 44 years",
        "44 years and 48 years",
