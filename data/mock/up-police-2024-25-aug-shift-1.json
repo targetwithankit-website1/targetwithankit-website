@@ -624,8 +624,18 @@
       "en": "India's Gross Domestic Product (GDP) grew by ______ in the quarter ending September 2016."
      },
      "o": {
-      "hi": [],
-      "en": []
+      "hi": [
+       "8.0%",
+       "9.0%",
+       "7.3%",
+       "8.5%"
+      ],
+      "en": [
+       "8.0%",
+       "9.0%",
+       "7.3%",
+       "8.5%"
+      ]
      },
      "a": 2,
      "x": {
