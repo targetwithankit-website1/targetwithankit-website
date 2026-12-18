@@ -224,7 +224,7 @@ def build(ctx):
 <div class="mk-row"><b>प्रश्नों की भाषा:</b>{lang}</div>{part_ui}
 <button type="button" class="mk-go" id="mk-go">टेस्ट शुरू करें →</button>
 <p style="font-size:14px;color:var(--mute);margin:10px 0 0">टेस्ट के बीच कभी भी भाषा बदल सकते हैं। टेस्ट पूरी तरह फ्री है — कोई लॉगिन नहीं।</p></section>
-<section id="mk-test" hidden><div class="mk-bar"><span><span id="mk-lt">बचा समय</span>: <span class="t" id="mk-time">{m["minutes"]}:00</span></span><span style="display:flex;gap:8px;flex-wrap:wrap;align-items:center"><small>भाग D:</small>{part_seg.replace("(Hindi)","").replace("(English)","").replace("अंग्रेज़ी ","English")}{lang}</span></div>
+<section id="mk-test" hidden><div class="mk-bar"><span><span id="mk-lt">बचा समय</span>: <span class="t" id="mk-time">{m["minutes"]}:00</span></span><span style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">{("<small>भाग D:</small>" + part_seg.replace("(Hindi)","").replace("(English)","").replace("अंग्रेज़ी ","English")) if part_seg else ""}{lang}</span></div>
 <div class="mk-tabs" id="mk-tabs"></div><div class="mk-grid"><div class="mk-q" id="mk-q"></div>
 <aside class="mk-pal"><h3 id="mk-palh">प्रश्न सूची</h3><div class="g" id="mk-g"></div><div class="mk-leg"><s style="background:#12a150"></s>उत्तर दिया<s style="background:#7a3fb5"></s>रिव्यू<s style="background:#fde2e2;border:1px solid #e88"></s>देखा, उत्तर नहीं<s style="background:#f4f4f4;border:1px solid #ccc"></s>नहीं देखा</div></aside></div></section>
 <section id="mk-res" hidden><div class="mk-bar"><span class="t">परिणाम / Result</span>{lang}</div><div id="mk-res-in"></div></section>

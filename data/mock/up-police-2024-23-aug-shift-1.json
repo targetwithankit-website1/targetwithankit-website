@@ -1996,7 +1996,7 @@
     {
      "q": {
       "hi": "यदि तीन क्रमागत सम संख्याओं का योगफल 78 है, तो दूसरी सबसे बड़ी संख्या क्या है?",
-      "en": "If the sum of three consecutive even numbers is 78 what is the second largest number?"
+      "en": "If the sum of three consecutive even numbers is 78, what is the second largest number?"
      },
      "o": {
       "hi": [
@@ -2224,7 +2224,7 @@
     },
     {
      "q": {
-      "hi": "एक दुकानदार एक वस्तु के अंकित मूल्य पर 10% की छूट देता है लेकिन छूट वाले मूल्य पर 8% का बिक्री कर लगाता है। यदि ग्राहक बिक्री कर सहित मूल्य के रूप में 34,020 का भुगतान करता है, तो अंकित मूल्य कितना है?",
+      "hi": "एक दुकानदार एक वस्तु के अंकित मूल्य पर 10% की छूट देता है लेकिन छूट वाले मूल्य पर 8% का बिक्री कर लगाता है। यदि ग्राहक बिक्री कर सहित मूल्य के रूप में ₹34,020 का भुगतान करता है, तो अंकित मूल्य कितना है?",
       "en": "A shopkeeper allows a discount of 10% on the marked price of an item but charges a sales tax of 8% on the discounted price. If the customer pays ₹34,020 as the price including the sales tax, then what is the marked price?"
      },
      "o": {
