@@ -2212,7 +2212,7 @@
     {
      "q": {
       "hi": "2 पुरुष और 1 महिला एक साथ एक काम को 14 दिनों में पूरा कर सकते हैं। 4 महिलाएँ और 2 पुरुष मिलकर इसे 8 दिनों में कर सकते हैं। यदि एक पुरुष को प्रति दिन ₹600 मिलते हैं, तो एक महिला को प्रति दिन कितना मिलना चाहिए?",
-      "en": "2 men and | woman together can complete a piece of work in 14 days. 4 women and 2 men together can do it in 8 days. If aman gets ₹600 per day, how much should a woman get per day?"
+      "en": "2 men and 1 woman together can complete a piece of work in 14 days. 4 women and 2 men together can do it in 8 days. If a man gets ₹600 per day, how much should a woman get per day?"
      },
      "o": {
       "hi": [
@@ -2387,7 +2387,7 @@
     {
      "q": {
       "hi": "9 संख्याओं का औसत 30 है। पहली 5 संख्याओं का औसत 25 है और अंतिम 3 संख्याओं का औसत 35 है। तो छठी संख्या क्या है?",
-      "en": "The average of 9 numbers is 30. The average of the first 5 numbers is 25 and that of the last 3 numbers is 35. What is the 6 number?"
+      "en": "The average of 9 numbers is 30. The average of the first 5 numbers is 25 and that of the last 3 numbers is 35. What is the 6th number?"
      },
      "o": {
       "hi": [
