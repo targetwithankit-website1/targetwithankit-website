@@ -138,6 +138,7 @@ def _core(t):
     return ls[1]
 
 def _qnum(m, s, i):
+    if s["q"][i].get("n"): return s["q"][i]["n"]
     n = 0
     for x in m["sections"]:
         if x is s: return n + i + 1
