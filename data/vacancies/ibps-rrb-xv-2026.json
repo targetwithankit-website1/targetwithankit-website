@@ -1,0 +1,76 @@
+{
+  "slug": "ibps-rrb-xv-2026",
+  "cat": "bank",
+  "status": "exam",
+  "short": "IBPS RRB PO/ऑफिसर (CRP RRB-XV) 2026",
+  "title": "IBPS RRB (CRP RRBs-XV) 2026 — ऑफिसर स्केल I प्री स्कोर व मुख्य परीक्षा कॉल लेटर जारी",
+  "key": "स्केल I मुख्य परीक्षा 20 दिसंबर — प्री स्कोर 18 दिसंबर को जारी",
+  "org": "बैंकिंग कार्मिक चयन संस्थान (IBPS), मुंबई",
+  "advt": "CRP RRBs-XV (क्षेत्रीय ग्रामीण बैंक)",
+  "posts": "ऑफिसर स्केल I (PO), स्केल II व III तथा ऑफिस असिस्टेंट — क्षेत्रीय ग्रामीण बैंकों में",
+  "summary": "IBPS ने क्षेत्रीय ग्रामीण बैंकों की भर्ती CRP RRBs-XV में ऑफिसर स्केल I (PO) की ऑनलाइन मुख्य परीक्षा का कॉल लेटर और सूचना पुस्तिका 15 दिसंबर 2026 को जारी की; इसी दिन स्केल II व III की एकल ऑनलाइन परीक्षा के कॉल लेटर भी जारी हुए। स्केल I की मुख्य परीक्षा 20 दिसंबर 2026 को है। 18 दिसंबर को स्केल I की प्रारंभिक परीक्षा के अंक (स्कोर) भी जारी कर दिए गए हैं, और स्केल I, II, III के अभ्यर्थियों से आधार सहमति/नंबर दर्ज कराने को कहा गया है।",
+  "dates": [
+    {
+      "label": "अधिसूचना जारी",
+      "value": "1 सितंबर 2026"
+    },
+    {
+      "label": "स्केल I मुख्य व स्केल II-III परीक्षा कॉल लेटर",
+      "value": "15 दिसंबर 2026 (जारी)"
+    },
+    {
+      "label": "स्केल I प्रारंभिक परीक्षा के अंक",
+      "value": "18 दिसंबर 2026 (जारी)"
+    },
+    {
+      "label": "स्केल I मुख्य परीक्षा",
+      "value": "20 दिसंबर 2026"
+    }
+  ],
+  "details": [
+    {
+      "label": "चयन प्रक्रिया (स्केल I)",
+      "value": "ऑनलाइन प्रारंभिक परीक्षा → ऑनलाइन मुख्य परीक्षा → साक्षात्कार"
+    },
+    {
+      "label": "चयन प्रक्रिया (स्केल II व III)",
+      "value": "एकल ऑनलाइन परीक्षा → साक्षात्कार"
+    }
+  ],
+  "official": "https://www.ibps.in/index.php/rural-bank-xv/",
+  "official_name": "ibps.in",
+  "source_name": "IBPS सूचना",
+  "source_url": "https://www.ibps.in/index.php/rural-bank-xv/",
+  "order": 15,
+  "ours": [],
+  "links": [
+    {
+      "label": "स्केल I मुख्य परीक्षा कॉल लेटर",
+      "url": "http://ibpsreg.ibps.in/rrbxvaug26/osmecla_dec26/login.php?appid=1ca83c43d8f90ce480d9a23c8e8a10ba"
+    },
+    {
+      "label": "स्केल II व III परीक्षा कॉल लेटर",
+      "url": "http://ibpsreg.ibps.in/rrbxvaug26/oeclma_dece26/login.php?appid=591af8fd17f38c6eb0e8696412f4cbe0"
+    },
+    {
+      "label": "स्केल I प्रारंभिक परीक्षा अंक (लॉगिन)",
+      "url": "http://ibpsreg.ibps.in/rrbxvaug26/scyda_dec26/login.php?appid=33ca7b5e851aabe33f1814964cc1d5de"
+    },
+    {
+      "label": "आधार सहमति / नंबर दर्ज करें",
+      "url": "https://ibpsreg.ibps.in/rrbxvaug26/dcad_dec26/"
+    },
+    {
+      "label": "स्केल I मुख्य परीक्षा सूचना पुस्तिका (हिंदी)",
+      "url": "https://www.ibps.in/index.php/information-handout-for-online-main-exam-for-crp-rrbs-xv-officer-scale-i-hindi-15dec26/"
+    },
+    {
+      "label": "आधिकारिक अधिसूचना (PDF)",
+      "url": "https://www.ibps.in/wp-content/uploads/CRP-RRBs-XV-notification_Revised.pdf"
+    },
+    {
+      "label": "संशोधित रिक्तियाँ 25.09.2026 (PDF)",
+      "url": "https://www.ibps.in/wp-content/uploads/Annexure-I_updated_25.09.2026.pdf"
+    }
+  ]
+}
