@@ -15,5 +15,10 @@
   ],
   "priority": 58,
   "image_query": "data center server racks",
-  "image_subject": "डेटा सेंटर में सर्वर रैक (प्रतीकात्मक)"
+  "image_subject": "डेटा सेंटर में सर्वर रैक (प्रतीकात्मक)",
+  "image_file": "BalticServers_data_center.jpg",
+  "image_auto": true,
+  "image": "/uploads/ca/powergrid-manesar-largest-govt-commercial-data-centre.jpg",
+  "image_credit": "प्रतीकात्मक चित्र: BalticServers data center · फोटो: BalticServers.com, CC BY-SA 3.0, Wikimedia Commons",
+  "image_link": "https://commons.wikimedia.org/wiki/File:BalticServers_data_center.jpg"
 }
