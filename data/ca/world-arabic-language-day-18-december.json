@@ -15,5 +15,10 @@
   ],
   "priority": 55,
   "image_query": "Arabic calligraphy",
-  "image_subject": "अरबी सुलेख (कैलिग्राफ़ी)"
+  "image_subject": "अरबी सुलेख (कैलिग्राफ़ी)",
+  "image_file": "AlexArabicCalligraphyMuseum.jpg",
+  "image_auto": true,
+  "image": "/uploads/ca/world-arabic-language-day-18-december.jpg",
+  "image_credit": "प्रतीकात्मक चित्र: AlexArabicCalligraphyMuseum · फोटो: Roland Unger, CC BY-SA 4.0, Wikimedia Commons",
+  "image_link": "https://commons.wikimedia.org/wiki/File:AlexArabicCalligraphyMuseum.jpg"
 }

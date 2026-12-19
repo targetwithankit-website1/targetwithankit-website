@@ -15,5 +15,10 @@
   ],
   "priority": 50,
   "image_query": "Euro banknotes",
-  "image_subject": "यूरो बैंक नोट"
+  "image_subject": "यूरो बैंक नोट",
+  "image_file": "Euro_banknotes,_Europa_series.png",
+  "image_auto": true,
+  "image": "/uploads/ca/ecb-new-euro-banknotes-rivers-birds.jpg",
+  "image_credit": "प्रतीकात्मक चित्र: Euro banknotes, Europa series · फोटो: Bericht, CC0, Wikimedia Commons",
+  "image_link": "https://commons.wikimedia.org/wiki/File:Euro_banknotes,_Europa_series.png"
 }
