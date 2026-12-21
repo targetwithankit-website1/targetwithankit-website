@@ -1,0 +1,56 @@
+{
+  "slug": "ssc-si-cpo-2026",
+  "cat": "ssc",
+  "status": "key",
+  "short": "SSC SI (CPO) 2026",
+  "title": "SSC सब-इंस्पेक्टर (दिल्ली पुलिस व CAPF) 2026 — पेपर-1 की अस्थायी आंसर की",
+  "key": "आपत्ति अवधि 18 दिसंबर को समाप्त — पेपर-1 परिणाम प्रतीक्षित",
+  "org": "कर्मचारी चयन आयोग (SSC)",
+  "advt": "SI in Delhi Police and CAPFs Examination 2026",
+  "posts": "दिल्ली पुलिस और केंद्रीय सशस्त्र पुलिस बलों में सब-इंस्पेक्टर",
+  "summary": "SSC ने दिल्ली पुलिस और CAPF सब-इंस्पेक्टर परीक्षा 2026 के पेपर-1 की अस्थायी आंसर की और रिस्पॉन्स शीट 15 दिसंबर 2026 को जारी की थी। आपत्ति दर्ज करने का समय 18 दिसंबर की शाम 6 बजे समाप्त हो गया। पेपर-1 की परीक्षा 23 से 28 नवंबर और 2 दिसंबर 2026 को हुई थी। अब अंतिम आंसर की और पेपर-1 के परिणाम का इंतज़ार है, जिसकी तिथि आयोग ने घोषित नहीं की है।",
+  "dates": [
+    {
+      "label": "पेपर-1 परीक्षा",
+      "value": "23–28 नवंबर और 2 दिसंबर 2026 (संपन्न)"
+    },
+    {
+      "label": "अस्थायी आंसर की",
+      "value": "15 दिसंबर 2026 (जारी)"
+    },
+    {
+      "label": "आपत्ति अवधि",
+      "value": "15 – 18 दिसंबर 2026, शाम 6 बजे तक (समाप्त)"
+    },
+    {
+      "label": "पेपर-1 परिणाम",
+      "value": "घोषित होना बाकी"
+    }
+  ],
+  "details": [
+    {
+      "label": "आपत्ति शुल्क",
+      "value": "₹50 प्रति प्रश्न"
+    },
+    {
+      "label": "आंसर की कहाँ देखें",
+      "value": "ssc.gov.in पर अभ्यर्थी लॉगिन"
+    }
+  ],
+  "official": "https://ssc.gov.in",
+  "official_name": "ssc.gov.in",
+  "source_name": "SSC सूचना / समाचार",
+  "source_url": "https://ssc.gov.in",
+  "order": 12,
+  "ours": [],
+  "links": [
+    {
+      "label": "आंसर की सूचना (PDF)",
+      "url": "https://ssc.gov.in/api/attachment/uploads/masterData/NoticeBoards/SICPO_2026_P1_Tentative_asnwer_key_15122026.pdf"
+    },
+    {
+      "label": "आधिकारिक अधिसूचना (PDF)",
+      "url": "https://ssc.gov.in/api/attachment/uploads/masterData/NoticeBoards/Notice_of_adv_capf_2026.pdf"
+    }
+  ]
+}
