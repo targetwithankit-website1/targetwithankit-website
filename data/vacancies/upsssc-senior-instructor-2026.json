@@ -55,5 +55,14 @@
   "source_url": "https://www.amarujala.com/jobs/upsssc-senior-instructor-result-2026-out-5084-candidates-shortlisted-for-mains-check-cutoff-2026-12-18",
   "order": 9,
   "ours": [],
-  "links": []
+  "links": [
+    {
+      "label": "शॉर्टलिस्ट परिणाम",
+      "url": "https://upsssc.gov.in/ResultsDire.aspx"
+    },
+    {
+      "label": "एडमिट कार्ड (जारी होने पर)",
+      "url": "https://upsssc.gov.in/upssscadmitcard/admitCard.aspx?ID=MAIN"
+    }
+  ]
 }
