@@ -15,5 +15,10 @@
   ],
   "priority": 50,
   "image_query": "Palais des Nations Geneva",
-  "image_subject": "पैलेस ऑफ़ नेशंस, जिनेवा (संयुक्त राष्ट्र कार्यालय)"
+  "image_subject": "पैलेस ऑफ़ नेशंस, जिनेवा (संयुक्त राष्ट्र कार्यालय)",
+  "image_file": "Palais_des_nations.jpg",
+  "image_auto": true,
+  "image": "/uploads/ca/amit-kumar-india-permanent-representative-un-geneva.jpg",
+  "image_credit": "प्रतीकात्मक चित्र: Palais des nations · फोटो: Yann Forget, CC BY-SA 3.0, Wikimedia Commons",
+  "image_link": "https://commons.wikimedia.org/wiki/File:Palais_des_nations.jpg"
 }
