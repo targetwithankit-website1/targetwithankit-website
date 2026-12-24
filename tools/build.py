@@ -107,7 +107,7 @@ def footer(prefix=""):
     from ca_build import bubble
     return bubble(prefix) + f'''<footer><div class="wrap">
 <div><div class="fb"><img src="{prefix}assets/logo.jpg" alt="" width="56" height="56"><b>TARGET WITH ANKIT</b></div><p>शिक्षक भर्ती, UP प्रतियोगी परीक्षाओं और सैनिक स्कूल प्रवेश की हिंदी में संपूर्ण तैयारी।</p><p>WhatsApp / कॉल: <b>9711449696</b></p></div>
-<div><h4>जानकारी</h4><a href="{prefix}sarkari-naukri.html">सरकारी नौकरी / भर्ती</a><a href="{prefix}online-form.html">ऑनलाइन फॉर्म</a><a href="{prefix}admit-card.html">एडमिट कार्ड</a><a href="{prefix}answer-key.html">आंसर की</a><a href="{prefix}result.html">रिज़ल्ट</a><a href="{prefix}yojana.html">सरकारी योजना</a><a href="{prefix}current-affairs.html">करंट अफेयर्स</a><a href="{prefix}pyq.html">PYQ / पिछले प्रश्न-पत्र</a><a href="{prefix}ssc-gd-previous-year-paper.html">SSC GD PYQ मॉक टेस्ट</a><a href="{prefix}guide/index.html">परीक्षा गाइड</a><a href="{APP}/previous-year">फ्री टेस्ट सीरीज़</a></div>
+<div><h4>जानकारी</h4><a href="{prefix}sarkari-naukri.html">सरकारी नौकरी / भर्ती</a><a href="{prefix}online-form.html">ऑनलाइन फॉर्म</a><a href="{prefix}admit-card.html">एडमिट कार्ड</a><a href="{prefix}answer-key.html">आंसर की</a><a href="{prefix}result.html">रिज़ल्ट</a><a href="{prefix}yojana.html">सरकारी योजना</a><a href="{prefix}current-affairs.html">करंट अफेयर्स</a><a href="{prefix}pyq.html">PYQ / पिछले प्रश्न-पत्र</a><a href="{prefix}ssc-gd-previous-year-paper.html">SSC GD PYQ मॉक टेस्ट</a><a href="{prefix}upsssc-previous-year-paper.html">UPSSSC PET PYQ मॉक टेस्ट</a><a href="{prefix}guide/index.html">परीक्षा गाइड</a><a href="{APP}/previous-year">फ्री टेस्ट सीरीज़</a></div>
 <div><h4>YouTube</h4><a href="https://www.youtube.com/@Teachingexamstwa">Teaching Exams TWA</a><a href="https://www.youtube.com/@TargetwithAnkitTWA">Target with Ankit TWA</a><a href="https://www.youtube.com/@MissionSchoolTWA">Mission School TWA</a></div>
 <div><h4>नीतियाँ</h4><a href="{APP}/terms">नियम व शर्तें</a><a href="{APP}/privacy-policy">प्राइवेसी पॉलिसी</a><a href="{APP}/refund-policy">रिफंड व कैंसिलेशन</a></div>
 </div><div class="copy">© 2026 Target with Ankit · सर्वाधिकार सुरक्षित</div></footer>
@@ -438,7 +438,7 @@ body = f'''<div class="hero-in"><div class="wrap">{ch}<h1>PYQ — पिछल�
 <h2>प्रश्न-पत्र PDF — सीधे आधिकारिक वेबसाइट से</h2>
 <p class="lead" style="font-size:16px">CTET, UPTET, UP TGT और UP PGT के असली प्रश्न-पत्र — बिना किसी दूसरी वेबसाइट के लोगो या वॉटरमार्क के, सीधे आयोग/बोर्ड की PDF।</p>{PYQ_CARDS}
 <h2>SSC GD पिछले प्रश्न-पत्र — तिथि व पाली-वार ऑनलाइन मॉक टेस्ट</h2>
-<p class="lead" style="font-size:16px">असली परीक्षा में पूछे गए प्रश्न, असली टाइमर और +2/−0.25 अंकन के साथ — हिंदी व English दोनों में, हर प्रश्न की व्याख्या सहित।</p>{MOCK_CARDS}
+<p class="lead" style="font-size:16px">असली परीक्षा में पूछे गए प्रश्न, असली टाइमर और अंकन के साथ — हिंदी व English दोनों में, हर प्रश्न की व्याख्या सहित।</p>{MOCK_CARDS}
 <h2>UPTET पिछले वर्ष के प्रश्न-पत्र (2011–2022) — ऑनलाइन टेस्ट</h2>
 <p class="lead" style="font-size:16px">हर पेपर समय-सीमा के साथ असली परीक्षा की तरह ऑनलाइन हल करें — परिणाम और समाधान तुरंत।</p>{up}
 <h2>फ्री टेस्ट सीरीज़ व पिछले पेपर पर आधारित मॉक</h2><div class="links">{ft}</div>

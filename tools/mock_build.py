@@ -18,7 +18,21 @@ EXAMS = {
                "faq": [("क्या ये असली UP Police कांस्टेबल प्रश्न-पत्र हैं?", "हाँ, ये प्रश्न UP Police कांस्टेबल भर्ती परीक्षा 2026 और 2024 की संबंधित तिथि और पाली में पूछे गए थे। 2024 के उत्तर बोर्ड की उत्तर कुंजी के अनुसार हैं और 2026 के उत्तर हमारी टीम ने हर प्रश्न हल करके व तथ्य जाँचकर दिए हैं; जहाँ प्रश्न या विकल्प में छपाई की त्रुटि थी, उसे ठीक करके व्याख्या में बताया गया है।"),
                        ("क्या टेस्ट हिंदी और English दोनों में है?", "हाँ, टेस्ट शुरू करने से पहले या बीच में कभी भी भाषा बदल सकते हैं। सामान्य हिंदी भाग के प्रश्न केवल हिंदी में हैं, जैसे असली परीक्षा में थे।"),
                        ("UP Police कांस्टेबल पेपर में कितने प्रश्न और कितना समय होता है?", "150 प्रश्न, 300 अंक और 2 घंटे (120 मिनट); सही उत्तर पर +2 और गलत पर −0.5 अंक। चार भाग — सामान्य ज्ञान (38), सामान्य हिंदी (37), संख्यात्मक एवं मानसिक योग्यता (38) और मानसिक अभिरुचि/बुद्धिलब्धि/तर्कशक्ति (37)। 2026 के पेपर में सामान्य हिंदी भाग सबसे पहले (प्रश्न 1–37) था।")]},
+    "UPSSSC": {"index": "upsssc-previous-year-paper.html", "card": "UPSSSC (PET व अन्य)",
+               "title": "UPSSSC PET Previous Year Paper — पाली-वार ऑनलाइन मॉक टेस्ट (हिंदी + English)",
+               "h1": "UPSSSC Previous Year Paper — PET व अन्य परीक्षाओं के मॉक टेस्ट",
+               "desc": "UPSSSC PET के असली पिछले प्रश्न-पत्र, तिथि और पाली के अनुसार ऑनलाइन मॉक टेस्ट — 100 प्रश्न, 120 मिनट, +1/−0.25 अंकन, हिंदी व English में, हर प्रश्न का हल व व्याख्या के साथ। बिल्कुल फ्री।",
+               "lead": "UPSSSC की परीक्षाओं में पूछे गए असली प्रश्न एक ही जगह — PET 2021 से शुरू करके पेपर एक-एक करके जोड़े जा रहे हैं। असली परीक्षा जैसे टाइमर और अंकन के साथ हल करें; जमा करते ही स्कोर, सही उत्तर और आसान व्याख्या।",
+               "chips": "PET: 100 प्रश्न · 120 मिनट|+1 / −0.25",
+               "about": "UPSSSC Examination",
+               "faq": [("क्या ये असली UPSSSC PET प्रश्न-पत्र हैं?", "हाँ, प्रश्न संबंधित तिथि और पाली की परीक्षा-पुस्तिका से लिए गए हैं। उत्तर हमने हल करके प्रकाशित उत्तर कुंजी से मिलाए हैं; जहाँ अंतर मिला, वहाँ व्याख्या में बताया गया है।"),
+                       ("UPSSSC PET में कितने प्रश्न और कितना समय होता है?", "100 प्रश्न, 100 अंक और 2 घंटे; सही उत्तर पर +1 और गलत पर −0.25 अंक।"),
+                       ("क्या टेस्ट हिंदी और English दोनों में है?", "हाँ, भाषा कभी भी बदल सकते हैं। सामान्य हिंदी और हिंदी गद्यांश के प्रश्न केवल हिंदी में तथा सामान्य अंग्रेज़ी के प्रश्न केवल English में हैं, जैसे असली परीक्षा में थे।")]},
 }
+
+def lab(m):
+    # name of the paper inside an exam group, e.g. "UPSSSC PET" inside "UPSSSC"
+    return m.get("label", m["exam"])
 
 def load(root):
     out = []
@@ -61,7 +75,7 @@ MCSS = """<style>
 
 ENGINE = r"""<script>
 (()=>{
-const D=JSON.parse(document.getElementById('mkdata').textContent),P=document.body.dataset.p||'',K={'A':'a','B':'b','C':'c','D':'d','D-EN':'english','D-HI':'hindi'};
+const D=JSON.parse(document.getElementById('mkdata').textContent),P=document.body.dataset.p||'',K={'A':'a','B':'b','C':'c','D':'d','E':'e','F':'f','G':'g','H':'h','I':'i','J':'j','D-EN':'english','D-HI':'hindi'};
 let L='hi',part='D-HI',Q=[],ans={},rev={},vis={},cur=0,left=D.minutes*60,tm=null,done=false;
 const $=s=>document.querySelector(s),T={hi:{q:'प्रश्न',of:'में से',next:'सेव करें और आगे',prev:'पीछे',mark:'रिव्यू के लिए चिह्नित करें',clr:'उत्तर हटाएँ',sub:'टेस्ट जमा करें',left:'बचा समय',ok:'सही',no:'गलत',sk:'छोड़े',sc:'आपका स्कोर',acc:'सटीकता',exp:'व्याख्या',your:'आपका उत्तर',none:'उत्तर नहीं दिया',conf:'क्या आप टेस्ट जमा करना चाहते हैं?',pal:'प्रश्न सूची',again:'फिर से हल करें',sec:'खंड',all:'सभी',wrongOnly:'केवल गलत/छोड़े',pass:'गद्यांश'},
 en:{q:'Question',of:'of',next:'Save & Next',prev:'Previous',mark:'Mark for review',clr:'Clear',sub:'Submit test',left:'Time left',ok:'Correct',no:'Wrong',sk:'Skipped',sc:'Your score',acc:'Accuracy',exp:'Explanation',your:'Your answer',none:'Not answered',conf:'Submit the test?',pal:'Question palette',again:'Attempt again',sec:'Section',all:'All',wrongOnly:'Wrong/skipped only',pass:'Passage'}};
@@ -107,7 +121,7 @@ window.addEventListener('beforeunload',e=>{if(tm&&!done){e.preventDefault();e.re
 })();
 </script>"""
 
-KMAP = {"A": "a", "B": "b", "C": "c", "D": "d", "D-EN": "english", "D-HI": "hindi"}
+KMAP = {"A": "a", "B": "b", "C": "c", "D": "d", "D-EN": "english", "D-HI": "hindi", "E": "e", "F": "f", "G": "g", "H": "h", "I": "i", "J": "j"}
 QCSS = """<style>.qb{background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px 18px;margin:14px 0}.qb h2{margin:4px 0 10px;font-size:20px}
 .qt{font-size:18px;line-height:1.65;white-space:pre-line;margin:0 0 8px}.qb img{max-width:100%;height:auto;display:block;margin:8px 0}
 .qo{list-style:none;padding:0;margin:8px 0;display:grid;gap:6px}.qo li{border:2px solid var(--line);border-radius:12px;padding:8px 12px;font-weight:600;display:flex;gap:10px;align-items:center}.qo li i{font-style:normal;font-weight:800;color:var(--navy)}.qo li img{margin:0;max-height:130px}
@@ -176,17 +190,17 @@ def _qpages(m, E, page, crumbs, SITE, OUT, UPDATED, ex):
         prv = flat[j-1] if j else None; nxt = flat[j+1] if j + 1 < len(flat) else None
         lk = lambda t: f'{KMAP[t[0]["key"]]}-{t[1]+1}.html'
         nav = '<div class="qnav">' + (f'<a href="{lk(prv)}">← पिछला प्रश्न</a>' if prv else '<span></span>') + f'<a href="../{m["slug"]}.html">पूरा पेपर</a>' + (f'<a href="{lk(nxt)}">अगला प्रश्न →</a>' if nxt else '<span></span>') + '</div>'
-        tag = f'{m["exam"]} {m["year"]} ({m["date_hi"]}, पाली {m["shift"]})'
+        tag = f'{lab(m)} {m["year"]} ({m["date_hi"]}, पाली {m["shift"]})'
         title = f'{_first(_core(main), 80)} — {tag} प्रश्न {num}'
         o_main = q["o"].get("hi") or q["o"].get("en")
         desc = (f'{tag} में पूछा गया प्रश्न: {_first(_core(main), 110)} सही उत्तर: ' + ("विकल्प " + "ABCD"[a] if q.get("oimg") else _clean(o_main[a])) + f'। {_first(q["x"]["hi"], 80)}')[:300]
-        ch, cj = crumbs([("होम", "index.html"), ("PYQ", "pyq.html"), (f'{m["exam"]} PYQ', ex["index"]), (f'{m["date_hi"]} पाली {m["shift"]}', f'mock/{m["slug"]}.html'), (f'प्रश्न {num}', None)], p)
+        ch, cj = crumbs([("होम", "index.html"), ("PYQ", "pyq.html"), (f'{lab(m)} PYQ', ex["index"]), (f'{m["date_hi"]} पाली {m["shift"]}', f'mock/{m["slug"]}.html'), (f'प्रश्न {num}', None)], p)
         qtext = _clean(q["q"].get("en") or main) if "en" in q["q"] else _clean(main)
         oo = q["o"].get("en") or o_main
         qs = {"@type": "Question", "eduQuestionType": "Multiple choice", "learningResourceType": "Practice problem", "text": qtext,
               "suggestedAnswer": [{"@type": "Answer", "position": n, "text": _clean(x)} for n, x in enumerate(oo) if n != a],
               "acceptedAnswer": {"@type": "Answer", "position": a, "text": _clean(oo[a]), "answerExplanation": {"@type": "Comment", "text": q["x"].get("en") or q["x"]["hi"]}}}
-        quiz = {"@context": "https://schema.org", "@type": "Quiz", "name": f'{m["exam"]} {m["year"]} — {m["date_hi"]} पाली {m["shift"]}, प्रश्न {num}',
+        quiz = {"@context": "https://schema.org", "@type": "Quiz", "name": f'{lab(m)} {m["year"]} — {m["date_hi"]} पाली {m["shift"]}, प्रश्न {num}',
                 "about": {"@type": "Thing", "name": s["en"]}, "educationalLevel": "Competitive exam", "inLanguage": ["hi", "en"], "hasPart": [qs]}
         body = f'''<div class="hero-in"><div class="wrap">{ch}<h1 style="font-size:clamp(22px,3.4vw,32px)">{E(_first(main, 160))}</h1>
 <div class="meta"><span>{E(tag)}</span><span>· {E(s["hi"])} · प्रश्न {num}</span></div></div></div>
@@ -194,7 +208,7 @@ def _qpages(m, E, page, crumbs, SITE, OUT, UPDATED, ex):
 <p style="text-align:center;margin:18px 0"><a class="qcta" href="../{m["slug"]}.html">यह पूरा पेपर टाइमर के साथ मॉक टेस्ट के रूप में हल करें →</a></p>
 <div class="note">{m.get('src_note') or 'प्रश्न आयोग की परीक्षा में पूछा गया है; उत्तर आयोग की उत्तर कुंजी के अनुसार है।'} व्याख्या व अनुवाद Target with Ankit की टीम ने तैयार किया है।</div></main>'''
         html_ = page(f'mock/{m["slug"]}/{fn}', title, desc, body, [cj, quiz], "pyq.html", p,
-                     search=f'{m["exam"]} {m["year"]} {m["date"]} shift {m["shift"]} question {num} with answer and explanation')
+                     search=f'{lab(m)} {m["year"]} {m["date"]} shift {m["shift"]} question {num} with answer and explanation')
         open(f'{base}/{fn}', "w").write(html_)
         urls.append((f'mock/{m["slug"]}/{fn}', UPDATED, 0.6, "monthly"))
     return urls
@@ -207,9 +221,9 @@ def build(ctx):
         ex = EXAMS[m["exam"]]; p = "../"
         nq = sum(len(s["q"]) for s in m["sections"] if not s["key"].startswith("D-")) + max((len(s["q"]) for s in m["sections"] if s["key"].startswith("D-")), default=0)
         total = nq * m["plus"]
-        title = f'{m["exam"]} {m["year"]} Previous Year Paper — {m["date_hi"]} पाली {m["shift"]} | ऑनलाइन मॉक टेस्ट हिंदी व English'
-        desc = f'{m["exam"]} {m["year"]} परीक्षा ({m["date_hi"]}, पाली {m["shift"]}, {m["time"]}) का असली प्रश्न-पत्र ऑनलाइन मॉक टेस्ट के रूप में — {nq} प्रश्न, {total} अंक, {m["minutes"]} मिनट, हिंदी व English में, हर प्रश्न का उत्तर व व्याख्या के साथ।'
-        ch, cj = crumbs([("होम", "index.html"), ("PYQ", "pyq.html"), (f'{m["exam"]} Previous Year Paper', ex["index"]), (f'{m["date_hi"]} पाली {m["shift"]}', None)], p)
+        title = f'{lab(m)} {m["year"]} Previous Year Paper — {m["date_hi"]} पाली {m["shift"]} | ऑनलाइन मॉक टेस्ट हिंदी व English'
+        desc = f'{lab(m)} {m["year"]} परीक्षा ({m["date_hi"]}, पाली {m["shift"]}, {m["time"]}) का असली प्रश्न-पत्र ऑनलाइन मॉक टेस्ट के रूप में — {nq} प्रश्न, {total} अंक, {m["minutes"]} मिनट, हिंदी व English में, हर प्रश्न का उत्तर व व्याख्या के साथ।'
+        ch, cj = crumbs([("होम", "index.html"), ("PYQ", "pyq.html"), (f'{lab(m)} Previous Year Paper', ex["index"]), (f'{m["date_hi"]} पाली {m["shift"]}', None)], p)
         has_d = [s for s in m["sections"] if s["key"].startswith("D-")]
         part_ui = part_seg = ""
         if has_d:
@@ -218,7 +232,7 @@ def build(ctx):
         lang = '<span class="mk-seg mk-lang"><button type="button" data-v="hi" aria-pressed="true">हिंदी</button><button type="button" data-v="en" aria-pressed="false">English</button></span>'
         secs = " · ".join(f'{E(s["hi"])} {len(s["q"])}' for s in m["sections"] if not s["key"].startswith("D-")) + (" · अंग्रेज़ी या हिंदी 20" if has_d else "")
         body = f'''<div class="hero-in"><div class="wrap">{ch}<h1>{E(m["title_hi"])}</h1>
-<p class="lead">{E(m["exam"])} {m["year"]} की {E(m["date_hi"])} की पाली {m["shift"]} ({E(m["time"])}) में पूछे गए असली प्रश्न — असली परीक्षा जैसे टाइमर व अंकन के साथ ऑनलाइन हल करें। जमा करते ही स्कोर, सही उत्तर और हर प्रश्न की व्याख्या हिंदी व English में।</p>
+<p class="lead">{E(lab(m))} {m["year"]} की {E(m["date_hi"])} की पाली {m["shift"]} ({E(m["time"])}) में पूछे गए असली प्रश्न — असली परीक्षा जैसे टाइमर व अंकन के साथ ऑनलाइन हल करें। जमा करते ही स्कोर, सही उत्तर और हर प्रश्न की व्याख्या हिंदी व English में।</p>
 <div class="mk-info"><span>{nq} प्रश्न</span><span>{total} अंक</span><span>{m["minutes"]} मिनट</span><span>सही +{m["plus"]}</span><span>गलत −{m["minus"]}</span><span>हिंदी + English</span></div></div></div>
 <main class="wrap">{MCSS}
 <section id="mk-intro" class="mk-start"><h2 style="margin-top:4px">टेस्ट शुरू करें</h2><p style="margin:4px 0 10px;color:var(--mute)">{secs}</p>
@@ -232,15 +246,15 @@ def build(ctx):
 {QCSS}<details class="mk-all"><summary><span>📋 सभी प्रश्न देखें <small>(उत्तर व व्याख्या सहित)</small></span></summary>
 <p style="color:var(--mute);margin:8px 0 6px">किसी भी प्रश्न पर क्लिक करके उसका सही उत्तर और हल देखें। टेस्ट देना हो तो पहले ऊपर से टेस्ट शुरू करें।</p>{_list_html(m, E)}</details>
 <div class="note">{m.get('src_note') or 'प्रश्न आयोग की परीक्षा में पूछे गए हैं; उत्तर आयोग की उत्तर कुंजी के अनुसार हैं।'} व्याख्या, अनुवाद और टेस्ट का स्वरूप हमारी टीम ने तैयार किया है। कोई गलती दिखे तो WhatsApp 9711449696 पर बताएँ।</div>
-<p><a href="{p}{ex["index"]}">← {E(m["exam"])} के सभी पिछले प्रश्न-पत्र (तिथि व पाली-वार)</a></p>
+<p><a href="{p}{ex["index"]}">← {E(lab(m))} के सभी पिछले प्रश्न-पत्र (तिथि व पाली-वार)</a></p>
 </main>
 <script type="application/json" id="mkdata">{json.dumps({k: m[k] for k in ("slug", "minutes", "plus", "minus", "passages", "sections")}, ensure_ascii=False).replace("</", "<\\/")}</script>{ENGINE}'''
         quiz = {"@context": "https://schema.org", "@type": "Quiz", "name": m["title_hi"], "description": desc, "inLanguage": ["hi", "en"],
-                "educationalLevel": "Competitive exam", "about": {"@type": "Thing", "name": ex.get("about", f'{m["exam"]} Constable Examination')},
+                "educationalLevel": "Competitive exam", "about": {"@type": "Thing", "name": ex.get("about", f'{lab(m)} Constable Examination')},
                 "provider": {"@type": "EducationalOrganization", "name": "Target with Ankit", "url": SITE + "/"},
                 "isAccessibleForFree": True, "url": f'{SITE}/mock/{m["slug"]}.html'}
         html_ = page(f'mock/{m["slug"]}.html', title, desc, body, [cj, quiz], "pyq.html", p,
-                     search=f'{m["exam"]} {m["year"]} {m["date"]} shift {m["shift"]} previous year paper online mock test Hindi English with explanations')
+                     search=f'{lab(m)} {m["year"]} {m["date"]} shift {m["shift"]} previous year paper online mock test Hindi English with explanations')
         html_ = html_.replace("<body>", '<body data-p="../">', 1)
         open(f'{OUT}/mock/{m["slug"]}.html', "w").write(html_)
         urls.append((f'mock/{m["slug"]}.html', UPDATED, 0.8, "monthly"))
@@ -251,8 +265,8 @@ def build(ctx):
         ms = cards.get(exam, [])
         if not ms: continue
         by = {}
-        for m in ms: by.setdefault(m["year"], []).append(m)
-        sec = "".join(f'<h2>{E(exam)} {y} — तिथि व पाली-वार पेपर ({len(v)})</h2><div class="mk-cards">' + "".join(
+        for m in ms: by.setdefault((m["year"], lab(m)), []).append(m)
+        sec = "".join(f'<h2>{E(y[1])} {y[0]} — तिथि व पाली-वार पेपर ({len(v)})</h2><div class="mk-cards">' + "".join(
             f'<a href="mock/{m["slug"]}.html"><b>{E(m["date_hi"])} — पाली {m["shift"]}</b><span>{E(m["time"])} · हिंदी + English · व्याख्या सहित</span></a>' for m in v) + '</div>'
             for y, v in sorted(by.items(), reverse=True))
         ch, cj = crumbs([("होम", "index.html"), ("PYQ", "pyq.html"), (f'{exam} Previous Year Paper', None)])
