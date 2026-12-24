@@ -87,11 +87,11 @@ function setPart(v){if(v===part)return;const q=Q[cur];part=v;document.querySelec
 document.querySelectorAll('.mk-part').forEach(el=>seg(el,setPart));
 function build(){Q=[];D.sections.forEach(s=>{if(s.key.startsWith('D-')&&s.key!==part)return;s.q.forEach((q,i)=>Q.push(Object.assign({sec:s,ix:i,id:s.key+'-'+i},q)))})}
 const A=i=>ans[Q[i].id]??-1;const OK=(q,a)=>a===q.a||(q.a2||[]).includes(a);
-function opts(q){const o=q.o[L]||q.o.hi||q.o.en;return o.map((t,i)=>q.oimg?`<img src="${P+q.oimg[i]}" alt="${'ABCD'[i]}" loading="lazy">`:fmt(t))}
+function opts(q){const o=q.o[L]||q.o.hi||q.o.en;return o.map((t,i)=>q.oimg?`<img src="${P+q.oimg[i]}" alt="${'ABCDE'[i]}" loading="lazy">`:fmt(t))}
 function qhtml(q){let h='';if(q.p){const ps=D.passages[q.p];h+=`<div class="mk-pass"><b>${T[L].pass}:</b> ${esc(ps[L]||ps.hi||ps.en)}</div>`}h+=`<p class="mk-qt">${fmt(tx(q.q))}</p>`;if(q.img)h+=`<img src="${P+q.img}" alt="" loading="lazy">`;return h}
 function show(){const q=Q[cur];vis[q.id]=true;const t=T[L];
 $('#mk-tabs').innerHTML=D.sections.filter(s=>!s.key.startsWith('D-')||s.key===part).map(s=>{const f=Q.findIndex(x=>x.sec===s);return `<button type="button" data-i="${f}" aria-pressed="${q.sec===s}">${esc(s[L]||s.hi)}</button>`}).join('');
-const ai=A(cur);$('#mk-q').innerHTML=`<div class="mk-qn">${t.q} ${cur+1} ${t.of} ${Q.length} · ${esc(q.sec[L]||q.sec.hi)}</div>${qhtml(q)}<ol class="mk-opts">${opts(q).map((o,i)=>`<li><button type="button" data-o="${i}" aria-pressed="${ai===i}"><i>${'ABCD'[i]}</i><span>${o}</span></button></li>`).join('')}</ol>
+const ai=A(cur);$('#mk-q').innerHTML=`<div class="mk-qn">${t.q} ${cur+1} ${t.of} ${Q.length} · ${esc(q.sec[L]||q.sec.hi)}</div>${qhtml(q)}<ol class="mk-opts">${opts(q).map((o,i)=>`<li><button type="button" data-o="${i}" aria-pressed="${ai===i}"><i>${'ABCDE'[i]}</i><span>${o}</span></button></li>`).join('')}</ol>
 <div class="mk-nav"><button type="button" class="mk-btn" data-a="prev">${t.prev}</button><button type="button" class="mk-btn rev" data-a="mark">${t.mark}</button><button type="button" class="mk-btn" data-a="clr">${t.clr}</button><button type="button" class="mk-btn pri" data-a="next">${t.next}</button><button type="button" class="mk-btn sub" data-a="sub">${t.sub}</button></div>`;
 $('#mk-palh').textContent=t.pal;$('#mk-lt').textContent=t.left;
 $('#mk-g').innerHTML=Q.map((x,i)=>`<button type="button" data-i="${i}" class="${rev[x.id]?'rv':A(i)>=0?'an':vis[x.id]?'vs':''}${i===cur?' cur':''}">${i+1}</button>`).join('')}
@@ -114,7 +114,7 @@ h+=`<div class="tw"><table class="mkt"><thead><tr><th>${t.sec}</th><th>${t.ok}</
 h+=`<div class="mk-row" style="margin-top:14px"><span class="mk-seg" id="mk-filt"><button type="button" data-v="all" aria-pressed="${filt==='all'}">${t.all}</button><button type="button" data-v="bad" aria-pressed="${filt==='bad'}">${t.wrongOnly}</button></span><button type="button" class="mk-go" id="mk-again" style="margin:0">${t.again}</button></div>`;
 h+=Q.map((q,i)=>{const a=A(i),st=a<0?'sk':OK(q,a)?'ok':'no';if(filt==='bad'&&st==='ok')return '';const o=opts(q);
 return `<div class="mk-sol ${st}"><div class="mk-qn">${t.q} ${i+1} · ${esc(q.sec[L]||q.sec.hi)} · ${st==='ok'?'✔ '+t.ok:st==='no'?'✘ '+t.no:t.sk}</div>${qhtml(q)}<ol type="A">${o.map((x,j)=>`<li class="${OK(q,j)?'c':j===a?'w':''}">${x}${OK(q,j)?' ✔':''}</li>`).join('')}</ol>
-<div><b>${t.your}:</b> ${a<0?t.none:'ABCD'[a]}</div><div class="mk-exp"><b>${t.exp}:</b> ${esc(tx(q.x))}</div><a href="${D.slug}/${K[q.sec.key]}-${q.ix+1}.html" style="font-size:14px">${L==='hi'?'इस प्रश्न का अलग पेज →':'Open this question →'}</a></div>`}).join('');
+<div><b>${t.your}:</b> ${a<0?t.none:'ABCDE'[a]}</div><div class="mk-exp"><b>${t.exp}:</b> ${esc(tx(q.x))}</div><a href="${D.slug}/${K[q.sec.key]}-${q.ix+1}.html" style="font-size:14px">${L==='hi'?'इस प्रश्न का अलग पेज →':'Open this question →'}</a></div>`}).join('');
 $('#mk-res-in').innerHTML=h;
 seg($('#mk-filt'),v=>{filt=v;showRes()});$('#mk-again').addEventListener('click',()=>$('#mk-go').click())}
 window.addEventListener('beforeunload',e=>{if(tm&&!done){e.preventDefault();e.returnValue=''}});
@@ -182,8 +182,8 @@ def _qpages(m, E, page, crumbs, SITE, OUT, UPDATED, ex):
             if q.get("p"):
                 pp = m["passages"][q["p"]]; ps = f'<div class="qpass"><b>{"गद्यांश" if L=="hi" else "Passage"}:</b> {E(pp.get(L) or pp.get("hi") or pp.get("en"))}</div>'
             img = f'<img src="{p}{q["img"]}" alt="{E(_first(main, 80))} — चित्र" loading="lazy">' if q.get("img") else ""
-            lis = "".join(f'<li class="{"c" if n in acc else ""}"><i>{"ABCD"[n]}</i>' + (f'<img src="{p}{q["oimg"][n]}" alt="विकल्प {"ABCD"[n]}" loading="lazy">' if q.get("oimg") else f'<span>{_fmt(x, E)}</span>') + ("  ✔" if n in acc else "") + '</li>' for n, x in enumerate(o))
-            ans = f'{"सही उत्तर" if L=="hi" else "Correct answer"}: ({"ABCD"[a]})' + ("" if q.get("oimg") else f' {E(_clean(o[a]))}')
+            lis = "".join(f'<li class="{"c" if n in acc else ""}"><i>{"ABCDE"[n]}</i>' + (f'<img src="{p}{q["oimg"][n]}" alt="विकल्प {"ABCDE"[n]}" loading="lazy">' if q.get("oimg") else f'<span>{_fmt(x, E)}</span>') + ("  ✔" if n in acc else "") + '</li>' for n, x in enumerate(o))
+            ans = f'{"सही उत्तर" if L=="hi" else "Correct answer"}: ({"ABCDE"[a]})' + ("" if q.get("oimg") else f' {E(_clean(o[a]))}')
             return f'<section class="qb" lang="{L}"><h2>{head}</h2>{ps}<p class="qt">{_fmt(q["q"][L], E)}</p>{img}<ol class="qo">{lis}</ol><p class="qa">{ans}</p></section>'
         hi_b = block("hi", "प्रश्न (हिंदी)"); en_b = block("en", "Question (English)")
         exp = f'<section class="qb"><h2>व्याख्या / Explanation</h2><p class="qx" lang="hi">{E(q["x"]["hi"])}</p><p class="qx" lang="en" style="margin-top:8px">{E(q["x"]["en"])}</p></section>'
@@ -193,7 +193,7 @@ def _qpages(m, E, page, crumbs, SITE, OUT, UPDATED, ex):
         tag = f'{lab(m)} {m["year"]} ({m["date_hi"]}, पाली {m["shift"]})'
         title = f'{_first(_core(main), 80)} — {tag} प्रश्न {num}'
         o_main = q["o"].get("hi") or q["o"].get("en")
-        desc = (f'{tag} में पूछा गया प्रश्न: {_first(_core(main), 110)} सही उत्तर: ' + ("विकल्प " + "ABCD"[a] if q.get("oimg") else _clean(o_main[a])) + f'। {_first(q["x"]["hi"], 80)}')[:300]
+        desc = (f'{tag} में पूछा गया प्रश्न: {_first(_core(main), 110)} सही उत्तर: ' + ("विकल्प " + "ABCDE"[a] if q.get("oimg") else _clean(o_main[a])) + f'। {_first(q["x"]["hi"], 80)}')[:300]
         ch, cj = crumbs([("होम", "index.html"), ("PYQ", "pyq.html"), (f'{lab(m)} PYQ', ex["index"]), (f'{m["date_hi"]} पाली {m["shift"]}', f'mock/{m["slug"]}.html'), (f'प्रश्न {num}', None)], p)
         qtext = _clean(q["q"].get("en") or main) if "en" in q["q"] else _clean(main)
         oo = q["o"].get("en") or o_main
