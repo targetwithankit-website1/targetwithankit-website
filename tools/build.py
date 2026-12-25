@@ -58,7 +58,7 @@ nav a.login{background:linear-gradient(135deg,#e8324f,var(--red2));color:#fff;ma
 .hero-in{background:linear-gradient(115deg,var(--peach),#fff 55%,var(--sky));padding-bottom:30px}
 .meta{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;margin-top:14px;font-size:15px;color:var(--mute)}
 .badge{display:inline-block;font-size:14px;font-weight:800;padding:3px 12px;border-radius:999px}
-main{padding-bottom:50px}
+main,main.wrap{padding-bottom:50px}
 table{width:100%;border-collapse:collapse;background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden;font-size:16px}
 th,td{text-align:left;padding:11px 14px;border-bottom:1px solid var(--line);vertical-align:top}
 th{background:var(--sky);color:var(--navy);width:42%}tr:last-child td,tr:last-child th{border-bottom:0}
@@ -107,8 +107,8 @@ def footer(prefix=""):
     from ca_build import bubble
     return bubble(prefix) + f'''<footer><div class="wrap">
 <div><div class="fb"><img src="{prefix}assets/logo.jpg" alt="" width="56" height="56"><b>TARGET WITH ANKIT</b></div><p>शिक्षक भर्ती, UP प्रतियोगी परीक्षाओं और सैनिक स्कूल प्रवेश की हिंदी में संपूर्ण तैयारी।</p><p>WhatsApp / कॉल: <b>9711449696</b></p></div>
-<div><h4>जानकारी</h4><a href="{prefix}sarkari-naukri.html">सरकारी नौकरी / भर्ती</a><a href="{prefix}online-form.html">ऑनलाइन फॉर्म</a><a href="{prefix}admit-card.html">एडमिट कार्ड</a><a href="{prefix}answer-key.html">आंसर की</a><a href="{prefix}result.html">रिज़ल्ट</a><a href="{prefix}yojana.html">सरकारी योजना</a><a href="{prefix}current-affairs.html">करंट अफेयर्स</a><a href="{prefix}pyq.html">PYQ / पिछले प्रश्न-पत्र</a><a href="{prefix}ssc-gd-previous-year-paper.html">SSC GD PYQ मॉक टेस्ट</a><a href="{prefix}upsssc-previous-year-paper.html">UPSSSC PET PYQ मॉक टेस्ट</a><a href="{prefix}guide/index.html">परीक्षा गाइड</a><a href="{APP}/previous-year">फ्री टेस्ट सीरीज़</a></div>
-<div><h4>YouTube</h4><a href="https://www.youtube.com/@Teachingexamstwa">Teaching Exams TWA</a><a href="https://www.youtube.com/@TargetwithAnkitTWA">Target with Ankit TWA</a><a href="https://www.youtube.com/@MissionSchoolTWA">Mission School TWA</a></div>
+<div><h4>जानकारी</h4><a href="{prefix}about.html">हमारे बारे में</a><a href="{prefix}sarkari-naukri.html">सरकारी नौकरी / भर्ती</a><a href="{prefix}online-form.html">ऑनलाइन फॉर्म</a><a href="{prefix}admit-card.html">एडमिट कार्ड</a><a href="{prefix}answer-key.html">आंसर की</a><a href="{prefix}result.html">रिज़ल्ट</a><a href="{prefix}yojana.html">सरकारी योजना</a><a href="{prefix}current-affairs.html">करंट अफेयर्स</a><a href="{prefix}pyq.html">PYQ / पिछले प्रश्न-पत्र</a><a href="{prefix}ssc-gd-previous-year-paper.html">SSC GD PYQ मॉक टेस्ट</a><a href="{prefix}upsssc-previous-year-paper.html">UPSSSC PET PYQ मॉक टेस्ट</a><a href="{prefix}guide/index.html">परीक्षा गाइड</a><a href="{APP}/previous-year">फ्री टेस्ट सीरीज़</a></div>
+<div><h4>शिक्षक व YouTube</h4><a href="{prefix}teacher/ankit-sir.html">Ankit Sir</a><a href="{prefix}teacher/gargi-maam.html">Gargi Ma'am</a><a href="https://www.youtube.com/@Teachingexamstwa">Teaching Exams TWA</a><a href="https://www.youtube.com/@TargetwithAnkitTWA">Target with Ankit TWA</a><a href="https://www.youtube.com/@MissionSchoolTWA">Mission School TWA</a></div>
 <div><h4>नीतियाँ</h4><a href="{APP}/terms">नियम व शर्तें</a><a href="{APP}/privacy-policy">प्राइवेसी पॉलिसी</a><a href="{APP}/refund-policy">रिफंड व कैंसिलेशन</a></div>
 </div><div class="copy">© 2026 Target with Ankit · सर्वाधिकार सुरक्षित</div></footer>
 <a class="wa" href="https://wa.me/919711449696" aria-label="WhatsApp पर बात करें">{WA_SVG}</a>
@@ -156,6 +156,34 @@ def vcard(v, prefix=""):
     return f'<a class="vc" data-s="{v["status"]}" data-c="{v.get("cat","")}" href="{prefix}naukri/{v["slug"]}.html"><span class="vt">{badge(v["status"])}{f"<em>{E(c)}</em>" if c else ""}</span><b>{E(v["title"])}</b><span class="k">{E(v["key"])}</span><span class="o">{E(v["org"])}</span></a>'
 
 os.makedirs(OUT+"/naukri", exist_ok=True)
+
+SEC_CSS = """<style>.tw{overflow-x:auto}.mq{background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 16px;margin:12px 0}.mq p{margin:0 0 6px;font-weight:700;color:var(--navy)}.mq ol{list-style:upper-alpha;margin:0 0 8px;padding-left:26px}.mq details{margin:0;padding:8px 12px;background:var(--sky);border:0}
+.by{display:flex;gap:12px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 16px;margin:18px 0;font-size:15px}.by img{width:52px;height:52px;border-radius:50%;object-fit:cover;object-position:top;flex:none;background:var(--sky)}.by a{color:var(--blue);font-weight:700}.by b{color:var(--navy)}
+.xh{display:flex;gap:12px;flex-wrap:wrap;margin:18px 0 0}</style>"""
+def sec_inner(sct):
+    h = "".join(f"<p>{E(t)}</p>" for t in sct.get("paragraphs", []))
+    if sct.get("bullets"): h += "<ul>" + "".join(f"<li>{E(t)}</li>" for t in sct["bullets"]) + "</ul>"
+    if sct.get("table"): h += "<table><tbody>" + "".join(f"<tr><th>{E(r['label'])}</th><td>{E(r['value'])}</td></tr>" for r in sct["table"]) + "</tbody></table>"
+    for n, q in enumerate(sct.get("mcq", []), 1):
+        h += f'<div class="mq"><p>{n}. {E(q["q"])}</p><ol>' + "".join(f"<li>{E(o)}</li>" for o in q["o"]) + f'</ol><details><summary>उत्तर देखें</summary><b>सही उत्तर: ({"ABCD"[q["a"]]}) {E(q["o"][q["a"]])}</b> — {E(q["x"])}</details></div>'
+    if sct.get("links"): h += '<div class="links">' + "".join(f'<a href="{E(l["url"])}">{E(l["title"])} <span>→</span></a>' for l in sct["links"]) + "</div>"
+    return h
+def byline(cat, prefix, date=""):
+    """Who made the page. No teacher is named as writer or reviewer; the subject teacher is only introduced."""
+    t = {"teaching": ("gargi-maam", "Gargi Ma'am", "शिक्षक भर्ती परीक्षाओं की शिक्षिका"), "up": ("ankit-sir", "Ankit Sir", "UP प्रतियोगी परीक्षाओं के शिक्षक"), "police": ("ankit-sir", "Ankit Sir", "UP प्रतियोगी परीक्षाओं के शिक्षक"), "ssc": ("ankit-sir", "Ankit Sir", "प्रतियोगी परीक्षाओं के शिक्षक"), "admission": ("ankit-sir", "Ankit Sir", "सैनिक स्कूल प्रवेश परीक्षा के शिक्षक")}.get(cat)
+    img = f'{prefix}assets/{t[0]}.webp' if t else f'{prefix}assets/logo.jpg'
+    who = f' इस विषय की कक्षाएँ: <a href="{prefix}teacher/{t[0]}.html">{t[1]}</a> ({t[2]})।' if t else ""
+    return f'<div class="by"><img src="{img}" alt="" width="52" height="52" loading="lazy"><span><b>लेखन व जाँच:</b> <a href="{prefix}about.html">Target with Ankit टीम</a>{(" · अपडेट: " + date) if date else ""}।{who}</span></div>'
+ORG_AUTHOR = {"@type":"Organization","name":"Target with Ankit","url":SITE+"/about.html"}
+EXAMS_HUB = json.load(open(os.path.join(ROOT, "data", "exams.json"), encoding="utf-8"))
+_HUBREL = {s_: x for x in EXAMS_HUB for s_ in x["vacancies"]}
+_HUBG = {s_: x for x in EXAMS_HUB for s_ in x["guides"]}
+SITE_CFG = json.load(open(os.path.join(ROOT, "data", "site.json"), encoding="utf-8"))
+def alert_btn():
+    b = [(SITE_CFG.get("whatsapp_channel"), "WhatsApp पर अलर्ट पाएँ"), (SITE_CFG.get("telegram"), "Telegram पर अलर्ट पाएँ")]
+    h = "".join(f'<a class="btn b-navy" href="{E(u)}" target="_blank" rel="noopener">🔔 {t}</a>' for u, t in b if u)
+    return f'<p class="xh">{h}</p>' if h else ""
+def hub_btn(x, prefix): return f'<p class="xh"><a class="btn b-red" href="{prefix}exam/{x["slug"]}.html">{E(x["name"])} की पूरी तैयारी एक जगह — सिलेबस, PYQ, टेस्ट →</a></p>' if x else ""
 
 # ---------- important-links table (official website, notification PDF, apply, admit card, key, result) ----------
 ILINK_CSS = """<style>
@@ -258,29 +286,33 @@ for v in VACANCIES:
     last = v["dates"][-1][1]
     faqs = [(f'{v["short"]} की आधिकारिक वेबसाइट कौन-सी है?', f'आधिकारिक वेबसाइट {v["official_name"]} है। आवेदन, एडमिट कार्ड और परिणाम वहीं से लें।'),
             (f'{v["short"]} की अभी क्या स्थिति है?', f'{STATUS[v["status"]][0]} — {v["key"]}। ({UPDATED_HI} तक की जानकारी)')]
-    faqs += [(f'{a} कब है?', b) for a,b in v["dates"][-2:]]
+    faqs = [(q["q"], q["a"]) for q in v.get("faqs", [])] + faqs + [(f'{a} कब है?', b) for a,b in v["dates"][-2:]]
+    vsec = "".join(f'<h2>{E(x["heading"])}</h2>{sec_inner(x)}' for x in v.get("sections", []))
     faq_html = "".join(f"<details><summary>{E(q)}</summary><p>{E(a)}</p></details>" for q,a in faqs)
     faq_ld = {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":q,"acceptedAnswer":{"@type":"Answer","text":a}} for q,a in faqs]}
-    art = {"@context":"https://schema.org","@type":"Article","headline":v["title"],"inLanguage":"hi","datePublished":(_vdates(v)[0] or UPDATED),"dateModified":UPDATED,"author":{"@type":"Organization","name":"Target with Ankit"},"publisher":{"@type":"Organization","name":"Target with Ankit","logo":{"@type":"ImageObject","url":SITE+"/assets/logo.jpg"}},"mainEntityOfPage":f"{SITE}/naukri/{v['slug']}.html"}
+    art = {"@context":"https://schema.org","@type":"Article","headline":v["title"],"inLanguage":"hi","datePublished":(_vdates(v)[0] or UPDATED),"dateModified":UPDATED,"author":ORG_AUTHOR,"publisher":{"@type":"Organization","name":"Target with Ankit","logo":{"@type":"ImageObject","url":SITE+"/assets/logo.jpg"}},"mainEntityOfPage":f"{SITE}/naukri/{v['slug']}.html"}
     body = f'''<div class="hero-in"><div class="wrap">{ch}
 <h1>{E(v["title"])}</h1>
 <p class="lead">{E(v["summary"])}</p>
-<div class="meta">{badge(v["status"])}<span>{E(v["key"])}</span><span>· अपडेट: {UPDATED_HI}</span></div>{ilinks_quick(v)}</div></div>
+<div class="meta">{badge(v["status"])}<span>{E(v["key"])}</span><span>· अपडेट: {UPDATED_HI}</span></div>{ilinks_quick(v)}{alert_btn()}</div></div>
 <main class="wrap">
 <h2>महत्वपूर्ण तिथियाँ</h2><table><tbody>{dates}</tbody></table>
 <h2 id="links">महत्वपूर्ण लिंक</h2>{ilinks_table(v)}
 <h2>भर्ती का विवरण</h2><table><tbody>{det}</tbody></table>
+{SEC_CSS}{vsec}{hub_btn(_HUBREL.get(v["slug"]), p)}
 <h2>आवेदन / अपडेट कैसे देखें</h2>
 <ol class="steps"><li>आधिकारिक वेबसाइट <b>{E(v["official_name"])}</b> खोलें।</li><li>जहाँ आवश्यक हो, वन टाइम रजिस्ट्रेशन (OTR) / पंजीकरण पूरा करें।</li><li>संबंधित भर्ती का विस्तृत विज्ञापन (PDF) पूरा पढ़ें — योग्यता, आयु व शुल्क वहीं दिए होते हैं।</li><li>लॉगिन करके फ़ॉर्म भरें, फोटो-हस्ताक्षर अपलोड करें और शुल्क जमा करें।</li><li>जमा किए गए फ़ॉर्म का प्रिंट / PDF सुरक्षित रखें।</li></ol>
 {('<h2>सिलेबस व परीक्षा पैटर्न</h2><div class="links">' + "".join(f'<a href="{p}guide/{gs}.html">{E(gt)} <span>→</span></a>' for gs, gt in _GREL.get(v["slug"], [])) + '</div>') if _GREL.get(v["slug"]) else ''}
 {('<h2>हमारी तैयारी (बैच / टेस्ट)</h2><div class="links">'+ours+'</div>') if ours else ''}
 <div class="note"><b>ध्यान दें:</b> यह जानकारी आधिकारिक अधिसूचना व विश्वसनीय समाचार स्रोतों के आधार पर हमारी टीम ने अपने शब्दों में तैयार की है ({UPDATED_HI} तक)। तिथियाँ बदल सकती हैं — आवेदन से पहले आधिकारिक वेबसाइट पर ज़रूर मिलान करें।</div>
 <h2>अक्सर पूछे जाने वाले प्रश्न</h2>{faq_html}
+{byline(v.get("cat"), p, UPDATED_HI)}
 <h2>अन्य भर्तियाँ</h2><div class="cards">{others}</div>
 <p style="margin-top:28px"><a class="btn b-navy" href="../sarkari-naukri.html">सभी भर्तियाँ देखें →</a></p>
 </main>'''
     title = f'{v["short"]}: {v["key"]} — तिथियाँ, पद, आधिकारिक लिंक | Target with Ankit'
-    desc = f'{v["title"]} — {v["key"]}। महत्वपूर्ण तिथियाँ, पद, योग्यता और आधिकारिक लिंक हिंदी में। अपडेट {UPDATED_HI}।'
+    title = v.get("seo_title") or title
+    desc = v.get("seo_desc") or f'{v["title"]} — {v["key"]}। महत्वपूर्ण तिथियाँ, पद, योग्यता और आधिकारिक लिंक हिंदी में। अपडेट {UPDATED_HI}।'
     open(f'{OUT}/naukri/{v["slug"]}.html','w').write(page(f'naukri/{v["slug"]}.html', title, desc, body, [cj, art, faq_ld] + ([jobposting(v)] if jobposting(v) else []), "sarkari-naukri.html", p,
         search=f'Hindi job-notification page from Target with Ankit about {v["slug"]}: status, important dates table, recruitment details, how to apply, official and course links, FAQs. Light coaching-site design like a government job notice.'))
 
@@ -317,7 +349,7 @@ def board_html(prefix="", items=None, per=8):
     return '<div class="srb">' + out + '</div>'
 
 def cat_tiles(prefix=""):
-    return '<div class="cats">' + "".join('<a href="%snaukri/c-%s.html"><i>%d</i><b>%s</b><span>%s</span></a>' % (prefix, k, sum(1 for v in VACANCIES if v.get("cat") == k), E(n), E(d)) for k, n, d in VCATS) + '</div>'
+    return '<div class="cats">' + "".join('<a href="%snaukri/c-%s.html"><i>%d</i><b>%s</b><span>%s</span></a>' % (prefix, k, sum(1 for v in VACANCIES if k in cats_of(v)), E(n), E(d)) for k, n, d in VCATS) + '</div>'
 
 TABS = '<div class="tabs" id="ftabs" role="group" aria-label="स्थिति से छाँटें"><button type="button" data-f="all" aria-pressed="true">सभी</button>' + "".join('<button type="button" data-f="%s" aria-pressed="false">%s</button>' % (k, STATUS[k][0]) for k in ["open", "exam", "key", "result", "closed"]) + '</div>'
 TABS_JS = "<script>{const t=document.getElementById('ftabs');t.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;t.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));document.querySelectorAll('#vlist .vc').forEach(c=>c.hidden=!(b.dataset.f==='all'||c.dataset.s===b.dataset.f))})}</script>"
@@ -350,7 +382,7 @@ open(OUT + "/sarkari-naukri.html", "w").write(page("sarkari-naukri.html",
 
 # category pages
 for k, n, d in VCATS:
-    its = [v for v in VACANCIES if v.get("cat") == k]
+    its = [v for v in VACANCIES if k in cats_of(v)]
     p = "../"
     ch, cj = crumbs([("होम", "index.html"), ("सरकारी नौकरी", "sarkari-naukri.html"), (n, None)], p)
     body = (BOARD_CSS + '<div class="hero-in"><div class="wrap">' + ch
@@ -439,6 +471,7 @@ body = f'''<div class="hero-in"><div class="wrap">{ch}<h1>PYQ — पिछल�
 <p class="lead" style="font-size:16px">CTET, UPTET, UP TGT और UP PGT के असली प्रश्न-पत्र — बिना किसी दूसरी वेबसाइट के लोगो या वॉटरमार्क के, सीधे आयोग/बोर्ड की PDF।</p>{PYQ_CARDS}
 <h2>SSC GD पिछले प्रश्न-पत्र — तिथि व पाली-वार ऑनलाइन मॉक टेस्ट</h2>
 <p class="lead" style="font-size:16px">असली परीक्षा में पूछे गए प्रश्न, असली टाइमर और अंकन के साथ — हिंदी व English दोनों में, हर प्रश्न की व्याख्या सहित।</p>{MOCK_CARDS}
+<h2>परीक्षा-वार पूरी तैयारी</h2><div class="links">{"".join(f'<a href="exam/{x["slug"]}.html">{E(x["name"])} <span>→</span></a>' for x in EXAMS_HUB)}</div>
 <h2>UPTET पिछले वर्ष के प्रश्न-पत्र (2011–2022) — ऑनलाइन टेस्ट</h2>
 <p class="lead" style="font-size:16px">हर पेपर समय-सीमा के साथ असली परीक्षा की तरह ऑनलाइन हल करें — परिणाम और समाधान तुरंत।</p>{up}
 <h2>फ्री टेस्ट सीरीज़ व पिछले पेपर पर आधारित मॉक</h2><div class="links">{ft}</div>
@@ -474,27 +507,25 @@ for g in GUIDES:
     ch, cj = crumbs([("होम", "index.html"), ("परीक्षा गाइड", "guide/index.html"), (g.get("short", g["title"]), None)], p)
     secs = ""
     for i, sct in enumerate(g.get("sections", [])):
-        inner = "".join(f"<p>{E(t)}</p>" for t in sct.get("paragraphs", []))
-        if sct.get("bullets"): inner += "<ul>" + "".join(f"<li>{E(t)}</li>" for t in sct["bullets"]) + "</ul>"
-        if sct.get("table"): inner += "<table><tbody>" + "".join(f"<tr><th>{E(r['label'])}</th><td>{E(r['value'])}</td></tr>" for r in sct["table"]) + "</tbody></table>"
+        inner = sec_inner(sct)
         secs += f'<section class="gsec" id="s{i+1}"><h2>{E(sct["heading"])}</h2>{inner}</section>'
-    toc = '<nav class="toc" aria-label="इस गाइड में">' + "".join(f'<a href="#s{i+1}">{i+1}. {E(sct["heading"])}</a>' for i, sct in enumerate(g.get("sections", []))) + '</nav>'
+    toc = '<div class="toc" role="navigation" aria-label="इस गाइड में">' + "".join(f'<a href="#s{i+1}">{i+1}. {E(sct["heading"])}</a>' for i, sct in enumerate(g.get("sections", []))) + '</div>'
     faqs = g.get("faqs", [])
     faq_html = "".join(f"<details><summary>{E(q['q'])}</summary><p>{E(q['a'])}</p></details>" for q in faqs)
     ours = "".join(f'<a href="{E(o["url"])}">{E(o["title"])} <span>→</span></a>' for o in g.get("ours", []))
     off = f'<a class="off" href="{E(g["official"])}" rel="nofollow">आधिकारिक वेबसाइट: {E(g.get("official_name", g["official"]))} <span>→</span></a>' if g.get("official") else ""
     rel = [v for v in VACANCIES if v.get("cat") == g.get("cat")][:6]
     others = [x for x in GUIDES if x["slug"] != g["slug"]][:6]
-    body = f'''{GCSS}<div class="hero-in"><div class="wrap">{ch}<h1>{E(g["title"])}</h1><p class="lead">{E(g.get("intro", ""))}</p>
+    body = f'''{GCSS}{SEC_CSS}<div class="hero-in"><div class="wrap">{ch}<h1>{E(g["title"])}</h1><p class="lead">{E(g.get("intro", ""))}</p>
 <div class="meta"><span>अपडेट: {_gdate(g.get("updated"))}</span><span>· Target with Ankit टीम</span></div></div></div>
-<main class="wrap" style="max-width:920px">{toc}{secs}
+<main class="wrap" style="max-width:920px">{toc}{secs}{hub_btn(_HUBG.get(g['slug']), p)}{byline(g.get('cat'), p, _gdate(g.get('updated')))}
 {('<h2>अक्सर पूछे जाने वाले प्रश्न</h2>' + faq_html) if faqs else ''}
 {('<h2>तैयारी व आधिकारिक लिंक</h2><div class="links">' + off + ours + '</div>') if (off or ours) else ''}
 {('<h2>इससे जुड़ी भर्ती सूचनाएँ</h2><div class="cards">' + "".join(vcard(v, p) for v in rel) + '</div>') if rel else ''}
 {('<h2>अन्य परीक्षा गाइड</h2><div class="glist">' + "".join(f'<a href="{x["slug"]}.html"><b>{E(x["title"])}</b><span>{E(x.get("exam", ""))}</span></a>' for x in others) + '</div>') if others else ''}
 <div class="note">यह गाइड आधिकारिक अधिसूचना / सूचना-पुस्तिका के आधार पर हमारी टीम ने अपने शब्दों में तैयार की है। अंतिम निर्णय के लिए आधिकारिक वेबसाइट देखें।</div></main>'''
     lds = [cj, {"@context": "https://schema.org", "@type": "Article", "headline": g["title"], "inLanguage": "hi", "dateModified": str(g.get("updated", UPDATED))[:10],
-                "author": {"@type": "Organization", "name": "Target with Ankit"}, "publisher": {"@type": "Organization", "name": "Target with Ankit", "logo": {"@type": "ImageObject", "url": SITE + "/assets/logo.jpg"}},
+                "author": ORG_AUTHOR, "publisher": {"@type": "Organization", "name": "Target with Ankit", "logo": {"@type": "ImageObject", "url": SITE + "/assets/logo.jpg"}},
                 "mainEntityOfPage": f"{SITE}/guide/{g['slug']}.html"}]
     if faqs: lds.append({"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": q["q"], "acceptedAnswer": {"@type": "Answer", "text": q["a"]}} for q in faqs]})
     open(f"{OUT}/guide/{g['slug']}.html", "w").write(page(f"guide/{g['slug']}.html", f'{g["title"]} | Target with Ankit', (g.get("description") or g.get("intro", ""))[:300], body, lds, "", p,
@@ -503,11 +534,13 @@ for g in GUIDES:
 ch, cj = crumbs([("होम", "index.html"), ("परीक्षा गाइड", None)], "../")
 body = f'''{GCSS}<div class="hero-in"><div class="wrap">{ch}<h1>परीक्षा गाइड — सिलेबस, पैटर्न, योग्यता व तैयारी</h1>
 <p class="lead">UPTET, SUPER TET, UP TGT/PGT, UPSSSC, UP Police, अग्निवीर, SSC व अन्य परीक्षाओं की पूरी जानकारी आसान हिंदी में।</p></div></div>
-<main class="wrap"><div class="glist" style="margin-top:22px">{"".join(f'<a href="{x["slug"]}.html"><b>{E(x["title"])}</b><span>{E(x.get("exam", ""))} · {_gdate(x.get("updated"))}</span></a>' for x in GUIDES) or "<p>जल्द ही नई गाइड जुड़ेंगी।</p>"}</div></main>'''
+<main class="wrap"><h2>परीक्षा-वार पूरी तैयारी</h2><div class="links">{"".join(f'<a href="../exam/{x["slug"]}.html">{E(x["name"])} <span>→</span></a>' for x in EXAMS_HUB)}</div><h2>सभी गाइड</h2><div class="glist">{"".join(f'<a href="{x["slug"]}.html"><b>{E(x["title"])}</b><span>{E(x.get("exam", ""))} · {_gdate(x.get("updated"))}</span></a>' for x in GUIDES) or "<p>जल्द ही नई गाइड जुड़ेंगी।</p>"}</div></main>'''
 open(OUT + "/guide/index.html", "w").write(page("guide/index.html", "परीक्षा गाइड: सिलेबस, पैटर्न, योग्यता — UPTET, SUPER TET, UPSSSC, UP Police | Target with Ankit",
     "सरकारी परीक्षाओं की गाइड हिंदी में — सिलेबस, परीक्षा पैटर्न, पासिंग मार्क्स, योग्यता और तैयारी की रणनीति।", body, [cj], "", "../",
     search="Hindi exam guides index page from Target with Ankit: cards linking to exam guide articles."))
 GUIDE_URLS.append(("guide/index.html", UPDATED, 0.8, "weekly"))
+import seo_build
+SEO_URLS = seo_build.build({**globals()})
 YOJANA_URLS = _yb.build({"E": E, "page": page, "crumbs": crumbs, "SITE": SITE, "OUT": OUT, "UPDATED": UPDATED, "UPDATED_HI": UPDATED_HI, "YOJANA": YOJANA, "hidate": _gdate})
 
 # ---------- home page injection ----------
@@ -520,7 +553,7 @@ NOTIF = f'''<!--NOTIF-START-->
 <section class="jobs" aria-labelledby="nh"><div class="wrap">
 <div class="sh"><div><h2 id="nh">Latest Govt Jobs — सरकारी नौकरी अपडेट</h2><p>ऑनलाइन फॉर्म, एडमिट कार्ड, आंसर की और रिज़ल्ट — आधिकारिक लिंक के साथ · अपडेट: {UPDATED_HI}</p></div><a class="all" href="sarkari-naukri.html">All Jobs →</a></div>
 <div class="jb">{board}</div>
-<div class="ql"><a href="yojana.html">🏛️ Govt Schemes</a><a href="pyq.html">📄 Previous Papers</a><a href="ssc-gd-previous-year-paper.html">📝 SSC GD Mock Test</a><a href="guide/index.html">📚 Syllabus &amp; Pattern</a><a href="naukri/c-up.html">🗺️ UP Govt Jobs</a><a href="naukri/c-teaching.html">🎓 Teacher Jobs</a></div>
+<div class="ql">{"".join(f'<a href="exam/{x["slug"]}.html">🎯 {E(x["name"])}</a>' for x in EXAMS_HUB)}<a href="yojana.html">🏛️ Govt Schemes</a><a href="pyq.html">📄 Previous Papers</a><a href="ssc-gd-previous-year-paper.html">📝 SSC GD Mock Test</a><a href="guide/index.html">📚 Syllabus &amp; Pattern</a><a href="naukri/c-up.html">🗺️ UP Govt Jobs</a><a href="naukri/c-teaching.html">🎓 Teacher Jobs</a></div>
 </div></section>
 <!--NOTIF-END-->'''
 UPD = f'''<!--UPD-START-->
@@ -610,8 +643,8 @@ _adm = _adm.replace('<meta name="robots" content="index,follow,max-image-preview
 open(OUT+"/admin.html","w",encoding="utf-8").write(_adm)
 
 # ---------- sitemap / robots ----------
-urls = [(u,UPDATED,p,f) for u,p,f in [("",1.0,"daily"),("sarkari-naukri.html",0.9,"daily"),("current-affairs.html",0.9,"daily"),("pyq.html",0.8,"weekly")]+EXTRA_URLS+[(f"naukri/{v['slug']}.html",0.8,"daily") for v in VACANCIES]] + list(CA_URLS) + GUIDE_URLS + YOJANA_URLS + PYQ_URLS + MOCK_URLS
-sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "".join(f"  <url><loc>{SITE}/{u}</loc><lastmod>{lm}</lastmod><changefreq>{f}</changefreq><priority>{p}</priority></url>\n" for u,lm,p,f in urls) + "</urlset>\n"
+urls = [(u,UPDATED,p,f) for u,p,f in [("",1.0,"daily"),("sarkari-naukri.html",0.9,"daily"),("current-affairs.html",0.9,"daily"),("pyq.html",0.8,"weekly")]+EXTRA_URLS+[(f"naukri/{v['slug']}.html",0.8,"daily") for v in VACANCIES]] + list(CA_URLS) + GUIDE_URLS + YOJANA_URLS + PYQ_URLS + SEO_URLS + MOCK_URLS
+sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "".join(f"  <url><loc>{SITE}/{u}</loc>{f"<lastmod>{lm}</lastmod>" if lm else ""}<changefreq>{f}</changefreq><priority>{p}</priority></url>\n" for u,lm,p,f in urls) + "</urlset>\n"
 # IndexNow: list of URLs changed today (pinged by the deploy workflow)
 json.dump([f"{SITE}/{u}" for u,lm,p,f in urls if lm>=UPDATED or u in ("","current-affairs.html","sarkari-naukri.html")], open(OUT+"/indexnow-urls.json","w"))
 open(OUT+f"/{INDEXNOW_KEY}.txt","w").write(INDEXNOW_KEY)

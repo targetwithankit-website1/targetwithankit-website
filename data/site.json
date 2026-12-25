@@ -1,0 +1,11 @@
+{
+ "_help": "यहाँ लिंक/ईमेल भरते ही वेबसाइट पर दिखने लगेंगे; खाली रहने पर कुछ नहीं दिखता।",
+ "whatsapp_channel": "",
+ "telegram": "",
+ "email": "",
+ "address": "",
+ "teachers": {
+  "ankit-sir": {"qualification": "", "experience": "", "about": ""},
+  "gargi-maam": {"qualification": "", "experience": "", "about": ""}
+ }
+}

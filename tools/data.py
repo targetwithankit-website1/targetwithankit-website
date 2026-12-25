@@ -40,6 +40,11 @@ def _latest(v):
 for v in VACANCIES:
     v["_latest"] = _latest(v)
     v["_new"] = bool(v["_latest"] and (_now - v["_latest"]).days <= 3)
+def cats_of(v):
+    """A notice can appear in more than one category: its own, any in "also", and UP teaching/police notices also under UP Govt Jobs."""
+    c = [v.get("cat", "")] + list(v.get("also") or [])
+    if v.get("cat") in ("teaching", "police") and _re.search(r"उत्तर प्रदेश|इलाहाबाद", v.get("org", "")): c.append("up")
+    return set(c)
 VACANCIES.sort(key=lambda v: (-(v["_latest"].toordinal() if v["_latest"] else 0), v.get("order", 99), v["slug"]))
 
 _p = _j("pyq.json")

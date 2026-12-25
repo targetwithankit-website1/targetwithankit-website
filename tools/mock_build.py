@@ -1,6 +1,6 @@
 # Date/shift-wise previous-year papers as online mock tests (Hindi + English)
 # data/mock/*.json -> mock/<slug>.html  +  <exam-index>.html (e.g. ssc-gd-previous-year-paper.html)
-import json, os, glob
+import json, os, glob, re
 
 EXAMS = {
     "SSC GD": {"index": "ssc-gd-previous-year-paper.html",
@@ -159,6 +159,21 @@ def _qnum(m, s, i):
         if not x["key"].startswith("D-"): n += len(x["q"])
     return n + i + 1
 
+def seo_keep(root):
+    """Single-question pages that stay in Google: the ones listed in data/seo_keep.json (pages that earn
+    Search Console impressions) and the ones with a long enough explanation. All others: noindex, follow."""
+    try: d = json.load(open(os.path.join(root, "data", "seo_keep.json"), encoding="utf-8"))
+    except Exception: d = {}
+    return set(x.split("targetwithankit.com/")[-1].strip("/ ") for x in d.get("keep", [])), int(d.get("min_words", 45))
+
+KEEP, MIN_WORDS, SEEN = set(), 45, set()
+def _indexable(path, q):
+    if path in KEEP: return True
+    k = re.sub(r"\W+", "", (q["q"].get("hi") or q["q"].get("en"))).lower()
+    if k in SEEN: return False
+    if len((q["x"]["hi"] + " " + q["x"]["en"]).split()) < MIN_WORDS: return False
+    SEEN.add(k); return True
+
 def _list_html(m, E):
     # visible, crawlable list: every question links to its own solved page
     out = []
@@ -209,14 +224,18 @@ def _qpages(m, E, page, crumbs, SITE, OUT, UPDATED, ex):
 <div class="note">{m.get('src_note') or 'प्रश्न आयोग की परीक्षा में पूछा गया है; उत्तर आयोग की उत्तर कुंजी के अनुसार है।'} व्याख्या व अनुवाद Target with Ankit की टीम ने तैयार किया है।</div></main>'''
         html_ = page(f'mock/{m["slug"]}/{fn}', title, desc, body, [cj, quiz], "pyq.html", p,
                      search=f'{lab(m)} {m["year"]} {m["date"]} shift {m["shift"]} question {num} with answer and explanation')
+        path = f'mock/{m["slug"]}/{fn}'
+        if _indexable(path, q): urls.append((path, "", 0.5, "monthly"))
+        else: html_ = html_.replace('content="index,follow,max-image-preview:large"', 'content="noindex,follow"', 1)
         open(f'{base}/{fn}', "w").write(html_)
-        urls.append((f'mock/{m["slug"]}/{fn}', UPDATED, 0.6, "monthly"))
     return urls
 
 def build(ctx):
     E, page, crumbs, SITE, OUT, UPDATED = ctx["E"], ctx["page"], ctx["crumbs"], ctx["SITE"], ctx["OUT"], ctx["UPDATED"]
     M = ctx["MOCKS"]; urls = []; cards = {}
     os.makedirs(OUT + "/mock", exist_ok=True)
+    global KEEP, MIN_WORDS
+    KEEP, MIN_WORDS = seo_keep(os.path.dirname(OUT)); SEEN.clear()
     for m in M:
         ex = EXAMS[m["exam"]]; p = "../"
         nq = sum(len(s["q"]) for s in m["sections"] if not s["key"].startswith("D-")) + max((len(s["q"]) for s in m["sections"] if s["key"].startswith("D-")), default=0)

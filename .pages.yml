@@ -109,6 +109,34 @@ content:
             - { value: railway, label: "रेलवे" }
             - { value: bank, label: "बैंक" }
             - { value: admission, label: "प्रवेश / एडमिशन" }
+      - { name: seo_title, label: "Google शीर्षक (वैकल्पिक)", type: string }
+      - { name: seo_desc, label: "Google विवरण (वैकल्पिक)", type: text }
+      - name: also
+        label: "और किन श्रेणियों में दिखे (जैसे up, police)"
+        type: string
+        list: true
+      - name: sections
+        label: "अतिरिक्त जानकारी (शुल्क, योग्यता, फोटो साइज़ आदि)"
+        type: object
+        list: true
+        fields:
+          - { name: heading, label: शीर्षक, type: string }
+          - { name: paragraphs, label: अनुच्छेद, type: text, list: true }
+          - { name: bullets, label: बिंदु, type: string, list: true }
+          - name: table
+            label: तालिका
+            type: object
+            list: true
+            fields:
+              - { name: label, label: विषय, type: string }
+              - { name: value, label: जानकारी, type: string }
+      - name: faqs
+        label: अक्सर पूछे जाने वाले प्रश्न
+        type: object
+        list: true
+        fields:
+          - { name: q, label: प्रश्न, type: string }
+          - { name: a, label: उत्तर, type: text }
       - { name: short, label: "छोटा नाम (जैसे UPTET 2026)", type: string, required: true }
       - { name: title, label: पूरा शीर्षक, type: string, required: true }
       - { name: key, label: "मुख्य बात (जैसे अंतिम तिथि 23 दिसंबर 2026)", type: string, required: true }
