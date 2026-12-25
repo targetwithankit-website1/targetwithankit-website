@@ -15,5 +15,10 @@
   ],
   "priority": 62,
   "image_query": "IIT Bombay main building",
-  "image_subject": "IIT बॉम्बे का मुख्य भवन"
+  "image_subject": "IIT बॉम्बे का मुख्य भवन",
+  "image_file": "Main_building_in_IIT_Bombay.jpg",
+  "image_auto": true,
+  "image": "/uploads/ca/niti-aayog-irts-report-research-translation-31-institutions.jpg",
+  "image_credit": "प्रतीकात्मक चित्र: Main building in IIT Bombay · फोटो: Shishirdasika, CC BY-SA 4.0, Wikimedia Commons",
+  "image_link": "https://commons.wikimedia.org/wiki/File:Main_building_in_IIT_Bombay.jpg"
 }
