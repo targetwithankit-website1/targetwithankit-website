@@ -15,5 +15,10 @@
   ],
   "priority": 70,
   "image_query": "Gangtok Sikkim",
-  "image_subject": "गंगटोक, सिक्किम"
+  "image_subject": "गंगटोक, सिक्किम",
+  "image_file": "Sikkim_Gangtok.jpg",
+  "image_auto": true,
+  "image": "/uploads/ca/st-human-development-report-2025-sikkim-tops.jpg",
+  "image_credit": "प्रतीकात्मक चित्र: Sikkim Gangtok · फोटो: Kailas98, CC BY-SA 3.0, Wikimedia Commons",
+  "image_link": "https://commons.wikimedia.org/wiki/File:Sikkim_Gangtok.jpg"
 }
