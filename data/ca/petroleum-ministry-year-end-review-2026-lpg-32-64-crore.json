@@ -15,5 +15,10 @@
   ],
   "priority": 60,
   "image_query": "LPG cylinders India",
-  "image_subject": "LPG गैस सिलेंडर"
+  "image_subject": "LPG गैस सिलेंडर",
+  "image_file": "LPG_Cylinders.jpg",
+  "image_auto": true,
+  "image": "/uploads/ca/petroleum-ministry-year-end-review-2026-lpg-32-64-crore.jpg",
+  "image_credit": "प्रतीकात्मक चित्र: LPG Cylinders · फोटो: Kullatan Kin, CC0, Wikimedia Commons",
+  "image_link": "https://commons.wikimedia.org/wiki/File:LPG_Cylinders.jpg"
 }
