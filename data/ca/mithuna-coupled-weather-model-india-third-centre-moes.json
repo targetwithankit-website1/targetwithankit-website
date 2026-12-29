@@ -15,5 +15,10 @@
   ],
   "priority": 66,
   "image_query": "weather radar India",
-  "image_subject": "मौसम रडार (प्रतीकात्मक)"
+  "image_subject": "मौसम रडार (प्रतीकात्मक)",
+  "image_file": "Weather_radar_mosaics_from_Argentina.png",
+  "image_auto": true,
+  "image": "/uploads/ca/mithuna-coupled-weather-model-india-third-centre-moes.jpg",
+  "image_credit": "प्रतीकात्मक चित्र: Weather radar mosaics from Argentina · फोटो: Servicio Meteorológico Nacional (Argentina), CC BY 2.5 ar, Wikimedia Commons",
+  "image_link": "https://commons.wikimedia.org/wiki/File:Weather_radar_mosaics_from_Argentina.png"
 }
