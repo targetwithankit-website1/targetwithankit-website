@@ -15,5 +15,10 @@
   ],
   "priority": 74,
   "image_query": "wheat field India harvest",
-  "image_subject": "भारत में गेहूँ की फ़सल"
+  "image_subject": "भारत में गेहूँ की फ़सल",
+  "image_file": "Wheat_harvest_on_field.jpg",
+  "image_auto": true,
+  "image": "/uploads/ca/record-foodgrain-production-2025-26-378-54-million-tonnes.jpg",
+  "image_credit": "प्रतीकात्मक चित्र: Wheat harvest on field · फोटो: U.S. Department of Agriculture, Public domain, Wikimedia Commons",
+  "image_link": "https://commons.wikimedia.org/wiki/File:Wheat_harvest_on_field.jpg"
 }
